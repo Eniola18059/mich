@@ -3,298 +3,210 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Find x! Hard Mode</title>
+<title>Math Quiz</title>
 <style>
-  :root{
-    --bg:#f4f6fb; --card:#ffffff; --ink:#1f2540; --muted:#6a7094; --accent:#4f46e5; --accent-soft:#eceafd;
-    --good:#16a34a; --good-soft:#dcfce7; --bad:#dc2626; --bad-soft:#fee2e2; --line:#e3e6f0; --hot:#e11d48;
-  }
+  :root{--bg:#fff8e7;--card:#ffffff;--ink:#2d2a4a;--purple:#7c4dff;--purple-d:#5b34d6;--green:#2ecc71;--red:#ff5c6c;--yellow:#ffd23f;--blue:#4dabf7;--line:#e8e2ff}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.45;min-height:100vh;display:flex;justify-content:center;padding:24px 14px}
-  .wrap{width:100%;max-width:660px}
-  .card{background:var(--card);border-radius:20px;padding:28px;box-shadow:0 8px 30px rgba(40,50,110,.10)}
-  h1{margin:0 0 6px;font-size:2rem}
-  h1 span{color:var(--accent)}
-  .badge{display:inline-block;background:var(--hot);color:#fff;font-size:.8rem;font-weight:800;letter-spacing:1px;padding:3px 10px;border-radius:99px;vertical-align:middle;margin-left:8px}
-  .sub{color:var(--muted);margin:0 0 20px}
-  .tip{background:var(--accent-soft);border-radius:14px;padding:14px 16px;margin:18px 0 24px}
-  .tip b{color:var(--accent)}
-  .tip ul{margin:8px 0 0;padding-left:20px}
-  button{font:inherit;cursor:pointer}
-  .primary{background:var(--accent);color:#fff;border:0;border-radius:14px;padding:14px 26px;font-weight:700;font-size:1.05rem;transition:transform .1s,opacity .2s}
-  .primary:hover{transform:translateY(-1px)}
-  .hidden{display:none}
-  .top{display:flex;justify-content:space-between;color:var(--muted);font-size:.95rem;margin-bottom:8px;font-weight:600}
-  .bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:24px}
-  .bar>div{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .3s}
-  .prompt{color:var(--muted);font-weight:600;margin-bottom:8px}
-  .eq{font-size:2.1rem;font-weight:800;text-align:center;background:var(--accent-soft);border-radius:16px;padding:24px 10px;margin-bottom:22px;letter-spacing:.5px;overflow-wrap:anywhere}
-  .eq.word{font-size:1.15rem;font-weight:600;text-align:left;padding:20px;line-height:1.55;letter-spacing:0}
-  .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.15;font-size:.9em}
-  .frac>span:first-child{border-bottom:2.5px solid currentColor;padding:0 6px 2px}
-  .frac>span:last-child{padding:2px 6px 0}
-  .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .opt{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px;font-size:1.2rem;font-weight:700;text-align:left;color:var(--ink);transition:border-color .15s,background .15s}
-  .opt:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
-  .opt .k{flex:none;width:30px;height:30px;border-radius:9px;background:var(--line);display:grid;place-items:center;font-size:.9rem;color:var(--muted)}
-  .opt.good{border-color:var(--good);background:var(--good-soft)}
-  .opt.good .k{background:var(--good);color:#fff}
-  .opt.bad{border-color:var(--bad);background:var(--bad-soft)}
-  .opt.bad .k{background:var(--bad);color:#fff}
+  body{margin:0;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;background:linear-gradient(160deg,#fff8e7,#e9f4ff 60%,#f3e8ff);color:var(--ink);min-height:100vh;display:flex;justify-content:center;padding:20px 14px}
+  .app{width:100%;max-width:680px}
+  .card{background:var(--card);border-radius:26px;padding:26px 24px;box-shadow:0 10px 30px rgba(92,60,200,.15);border:3px solid var(--line)}
+  h1{margin:0 0 6px;font-size:2.2rem;color:var(--purple)}
+  .sub{margin:0 0 18px;font-size:1.05rem;opacity:.85}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+  .chip{background:#f3ecff;color:var(--purple-d);padding:7px 14px;border-radius:999px;font-weight:700;font-size:.9rem}
+  .btn{background:var(--purple);color:#fff;border:0;border-radius:16px;padding:14px 28px;font-size:1.15rem;font-weight:800;cursor:pointer;box-shadow:0 5px 0 var(--purple-d);transition:transform .08s}
+  .btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--purple-d)}
+  .btn.alt{background:var(--blue);box-shadow:0 5px 0 #2b87d6}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:800}
+  .bar{height:14px;background:#efeaff;border-radius:999px;overflow:hidden;margin-bottom:20px}
+  .bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--purple));border-radius:999px;transition:width .3s}
+  .topic{display:inline-block;background:var(--yellow);padding:5px 12px;border-radius:999px;font-weight:800;font-size:.8rem;margin-bottom:12px}
+  .q{font-size:1.5rem;line-height:1.45;font-weight:800;margin:0 0 20px}
+  .arr{display:block;font-size:1.8rem;line-height:1.5;margin-top:8px;letter-spacing:3px}
+  .opts{display:grid;gap:12px}
+  .opt{background:#faf8ff;border:3px solid var(--line);border-radius:18px;padding:15px 18px;font-size:1.25rem;font-weight:700;text-align:left;cursor:pointer;color:var(--ink);font-family:inherit;transition:transform .08s,border-color .15s}
+  .opt:hover:not(:disabled){border-color:var(--purple);transform:translateY(-2px)}
   .opt:disabled{cursor:default}
-  .fb{margin-top:20px;border-radius:14px;padding:14px 16px}
-  .fb.good{background:var(--good-soft)} .fb.bad{background:var(--bad-soft)}
-  .fb strong{display:block;margin-bottom:4px}
-  .fb .frac{font-size:.85em}
-  .next{margin-top:18px;text-align:right}
-  .score-big{font-size:3.2rem;font-weight:800;color:var(--accent);margin:4px 0}
-  .review{margin-top:22px;border-top:1px solid var(--line);padding-top:6px}
-  .ri{padding:12px 0;border-bottom:1px solid var(--line)}
-  .ri .e{font-weight:800;font-size:1.1rem}
-  .ri .x{color:var(--muted);font-size:.95rem}
-  .ri .bad{color:var(--bad);font-weight:700} .ri .good{color:var(--good);font-weight:700}
-  @media(max-width:480px){.opts{grid-template-columns:1fr}.eq{font-size:1.6rem}.card{padding:20px}}
+  .opt.right{background:#e3fbec;border-color:var(--green)}
+  .opt.wrong{background:#ffe8eb;border-color:var(--red)}
+  .fb{margin-top:18px;padding:14px 16px;border-radius:16px;font-size:1.05rem;line-height:1.5;display:none}
+  .fb.ok{display:block;background:#e3fbec;border:2px solid var(--green)}
+  .fb.no{display:block;background:#fff0f1;border:2px solid var(--red)}
+  .next{margin-top:18px;text-align:right;display:none}
+  .score-big{font-size:4rem;font-weight:900;color:var(--purple);margin:4px 0}
+  .msg{font-size:1.25rem;font-weight:800;margin-bottom:18px}
+  .rev{margin:18px 0 0;padding:0;list-style:none}
+  .rev li{background:#faf8ff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;font-size:1rem;line-height:1.45}
+  .rev b{color:var(--green)}
+  .hidden{display:none}
+  @media(max-width:480px){.q{font-size:1.25rem}.opt{font-size:1.1rem}h1{font-size:1.8rem}}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="app">
 
   <div id="start" class="card">
-    <h1>Find <span>x</span>! <span class="badge">HARD</span></h1>
-    <p class="sub">50 challenge questions &middot; no shortcuts</p>
-    <div class="tip"><b>What to expect</b>
-      <ul>
-        <li>Variables on both sides of the equals sign</li>
-        <li>Brackets, like terms, fractions and decimals</li>
-        <li>Negative numbers, in the equation and in the answer</li>
-        <li>Word problems you must turn into an equation</li>
-      </ul>
-      <p style="margin:10px 0 0">Work each one out on paper first. The wrong choices are the classic slip-ups!</p>
+    <h1>⭐ Math Quiz</h1>
+    <p class="sub">Operations and Algebraic Thinking. 50 questions. Pick the best answer for each one!</p>
+    <div class="chips">
+      <span class="chip">➕ Word problems</span>
+      <span class="chip">🔟 Facts within 20</span>
+      <span class="chip">⚖️ Odd and even</span>
+      <span class="chip">🟦 Groups and arrays</span>
     </div>
-    <button class="primary" id="startBtn">Start quiz</button>
+    <button class="btn" id="startBtn">Start Quiz</button>
   </div>
 
-  <div id="quiz" class="card hidden">
-    <div class="top"><span id="qnum"></span><span id="score"></span></div>
-    <div class="bar"><div id="prog"></div></div>
-    <div class="prompt" id="prompt"></div>
-    <div class="eq" id="eq"></div>
+  <div id="play" class="card hidden">
+    <div class="top"><span id="count">Question 1 of 50</span><span id="score">⭐ 0</span></div>
+    <div class="bar"><div id="fill"></div></div>
+    <div class="topic" id="topic"></div>
+    <p class="q" id="q"></p>
     <div class="opts" id="opts"></div>
-    <div class="fb hidden" id="fb"></div>
-    <div class="next"><button class="primary hidden" id="nextBtn">Next</button></div>
+    <div class="fb" id="fb"></div>
+    <div class="next" id="next"><button class="btn" id="nextBtn">Next ➜</button></div>
   </div>
 
-  <div id="result" class="card hidden">
-    <h1>Quiz complete!</h1>
+  <div id="end" class="card hidden" style="text-align:center">
+    <h1>🎉 All done!</h1>
     <div class="score-big" id="finalScore"></div>
-    <p class="sub" id="finalMsg"></p>
-    <button class="primary" id="againBtn">Try again</button>
-    <div class="review" id="review"></div>
+    <div class="msg" id="finalMsg"></div>
+    <button class="btn" id="againBtn">Play Again</button>
+    <div id="reviewWrap" class="hidden" style="text-align:left;margin-top:26px">
+      <h3>Questions to practise</h3>
+      <ul class="rev" id="rev"></ul>
+    </div>
   </div>
 
 </div>
 
 <script>
-const MINUS = '&minus;';
-function r2(v){ return Math.round(v*100)/100; }
-function num(n){ n=r2(n); return n<0 ? MINUS+String(-n) : String(n); }
-function sg(n){ n=r2(n); return n<0 ? ` ${MINUS} ${-n}` : ` + ${n}`; }
-function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
-function cx(a,X){ X=X||'x'; a=r2(a);
-  if(X==='x'){ if(a===1) return 'x'; if(a===-1) return MINUS+'x'; return num(a)+'x'; }
-  if(a===1) return X; if(a===-1) return MINUS+'('+X+')'; return num(a)+'('+X+')'; }
-function px(X){ return X==='x' ? 'x' : '('+X+')'; }
-function fr(n,d){ return `<span class="frac"><span>${n}</span><span>${d}</span></span>`; }
-function addTo(b){ return b>0 ? `Subtract ${num(b)} from` : `Add ${num(-b)} to`; }
+const WP="Word Problem", FL="Facts within 20", OE="Odd and Even", AR="Groups and Arrays";
+const Q=[
+/* ---------- Word problems within 100 ---------- */
+{t:WP,q:"Maya has 45 stickers. Her friend gives her 28 more. How many stickers does Maya have now?",a:"73",w:["63","17","83"],e:"45 + 28 = 73. Add the ones (5 + 8 = 13), then the tens plus the 1 you carried."},
+{t:WP,q:"A bus has 62 children. At the school, 37 children get off. How many children are still on the bus?",a:"25",w:["35","99","15"],e:"62 − 37 = 25. You need to regroup a ten to take 7 from 2."},
+{t:WP,q:"Sam read 34 pages on Monday and 29 pages on Tuesday. How many pages did he read in all?",a:"63",w:["53","65","62"],e:"34 + 29 = 63. 4 + 9 = 13, so write 3 and carry 1 ten."},
+{t:WP,q:"A shop has 80 apples. It sells 46 of them. How many apples are left?",a:"34",w:["44","126","36"],e:"80 − 46 = 34. Take 4 tens and 6 ones away from 8 tens."},
+{t:WP,q:"Tom has 27 marbles. Lily has 15 more marbles than Tom. How many marbles does Lily have?",a:"42",w:["12","32","41"],e:"\"15 more than\" means add: 27 + 15 = 42."},
+{t:WP,q:"There are 53 birds in a tree. Some fly away and 21 birds stay. How many birds flew away?",a:"32",w:["74","42","34"],e:"53 − 21 = 32 birds flew away."},
+{t:WP,q:"Ben had some crayons. He got 18 more and now has 50 crayons. How many crayons did Ben have at first?",a:"32",w:["68","42","38"],e:"? + 18 = 50, so 50 − 18 = 32."},
+{t:WP,q:"Ava scored 36 points in a game. Noah scored 48 points. How many more points did Noah score than Ava?",a:"12",w:["84","22","14"],e:"Find the difference: 48 − 36 = 12."},
+{t:WP,q:"A party has 19 red balloons, 24 blue balloons and 17 green balloons. How many balloons are there in all?",a:"60",w:["50","70","59"],e:"19 + 24 = 43, then 43 + 17 = 60."},
+{t:WP,q:"A library has 90 books. It lends out 35 books on Friday and 20 more on Saturday. How many books are left?",a:"35",w:["55","70","45"],e:"90 − 35 = 55, then 55 − 20 = 35."},
+{t:WP,q:"A farm has 64 cows and 29 sheep. How many fewer sheep than cows are there?",a:"35",w:["93","45","25"],e:"\"Fewer\" compares two numbers: 64 − 29 = 35."},
+{t:WP,q:"Zoe has 25 dollars. She earns 25 more dollars and then spends 18 dollars. How many dollars does she have now?",a:"32",w:["50","68","43"],e:"25 + 25 = 50, then 50 − 18 = 32."},
+{t:WP,q:"Pam has 71 cards. She gives some away and has 46 cards left. How many cards did she give away?",a:"25",w:["117","35","24"],e:"71 − 46 = 25 cards were given away."},
+{t:WP,q:"One class has 38 students and another class has 45 students. How many students are in the two classes together?",a:"83",w:["73","93","87"],e:"38 + 45 = 83. 8 + 5 = 13, so carry 1 ten."},
 
-const T = {
-  // a x + b = c
-  lin: { text:(p,X)=>`${cx(p[0],X)}${sg(p[1])} = ${num(p[2])}`,
-    f:(x,p)=>p[0]*x+p[1], g:(x,p)=>p[2], ans:p=>(p[2]-p[1])/p[0],
-    M:p=>[(p[2]+p[1])/p[0], p[2]-p[1], (p[2]-p[1])*p[0], p[2]/p[0]-p[1], p[2]/p[0]+p[1]],
-    steps:(p,a)=>`${addTo(p[1])} both sides: ${cx(p[0])} = ${num(p[2]-p[1])}. Divide both sides by ${num(p[0])}: x = ${num(p[2]-p[1])} &divide; ${p[0]<0?'('+num(p[0])+')':num(p[0])} = ${num(a)}.` },
-  // a x + b = c x + d   (a > c)
-  both: { text:(p,X)=>`${cx(p[0],X)}${sg(p[1])} = ${cx(p[2],X)}${sg(p[3])}`,
-    f:(x,p)=>p[0]*x+p[1], g:(x,p)=>p[2]*x+p[3], ans:p=>(p[3]-p[1])/(p[0]-p[2]),
-    M:p=>[(p[3]+p[1])/(p[0]-p[2]), (p[3]-p[1])/(p[0]+p[2]), (p[3]-p[1])/p[0], (p[3]-p[1])/(p[0]-p[2])+p[2]],
-    steps:(p,a)=>`Subtract ${cx(p[2])} from both sides to collect the x terms: ${cx(p[0]-p[2])}${sg(p[1])} = ${num(p[3])}. ${addTo(p[1])} both sides: ${cx(p[0]-p[2])} = ${num(p[3]-p[1])}. Divide by ${p[0]-p[2]}: x = ${num(p[3]-p[1])} &divide; ${p[0]-p[2]} = ${num(a)}.` },
-  // a(x + b) + d = c   params [a,b,d,c]
-  dist: { text:(p,X)=>`${p[0]}(${X}${sg(p[1])})${sg(p[2])} = ${num(p[3])}`,
-    f:(x,p)=>p[0]*(x+p[1])+p[2], g:(x,p)=>p[3], ans:p=>(p[3]-p[2])/p[0]-p[1],
-    M:p=>[(p[3]-p[2]-p[1])/p[0], (p[3]-p[2])/p[0]+p[1], (p[3]+p[2])/p[0]-p[1], p[3]-p[2]-p[1], (p[3]-p[2])/p[0]],
-    steps:(p,a)=>`${addTo(p[2])} both sides: ${p[0]}(x${sg(p[1])}) = ${num(p[3]-p[2])}. Divide by ${p[0]}: x${sg(p[1])} = ${num((p[3]-p[2])/p[0])}. ${addTo(p[1])} both sides: x = ${num(a)}.` },
-  // a(x + b) = c x + d   params [a,b,c,d]
-  dist2: { text:(p,X)=>`${p[0]}(${X}${sg(p[1])}) = ${cx(p[2],X)}${sg(p[3])}`,
-    f:(x,p)=>p[0]*(x+p[1]), g:(x,p)=>p[2]*x+p[3], ans:p=>(p[3]-p[0]*p[1])/(p[0]-p[2]),
-    M:p=>[(p[3]-p[1])/(p[0]-p[2]), (p[3]+p[0]*p[1])/(p[0]-p[2]), (p[3]-p[0]*p[1])/(p[0]+p[2]), (p[3]-p[0]*p[1])/p[0]],
-    steps:(p,a)=>`Distribute the ${p[0]}: ${p[0]}x${sg(p[0]*p[1])} = ${cx(p[2])}${sg(p[3])}. Subtract ${cx(p[2])} from both sides: ${cx(p[0]-p[2])}${sg(p[0]*p[1])} = ${num(p[3])}. ${addTo(p[0]*p[1])} both sides: ${cx(p[0]-p[2])} = ${num(p[3]-p[0]*p[1])}. Divide by ${p[0]-p[2]}: x = ${num(a)}.` },
-  // a x + b x + e = d   params [a,b,e,d]
-  like: { text:(p,X)=>X==='x' ? `${p[0]}x ${p[1]>=0?'+':MINUS} ${Math.abs(p[1])}x${sg(p[2])} = ${num(p[3])}` : `${p[0]}(${X}) ${p[1]>=0?'+':MINUS} ${Math.abs(p[1])}(${X})${sg(p[2])} = ${num(p[3])}`,
-    f:(x,p)=>(p[0]+p[1])*x+p[2], g:(x,p)=>p[3], ans:p=>(p[3]-p[2])/(p[0]+p[1]),
-    M:p=>[(p[3]-p[2])/p[0], (p[3]-p[2])/(p[0]-p[1]), (p[3]+p[2])/(p[0]+p[1]), (p[3]-p[2])/p[1], (p[3]-p[2])/(p[0]*p[1])],
-    steps:(p,a)=>`Combine like terms: ${p[0]}x ${p[1]>=0?'+':MINUS} ${Math.abs(p[1])}x = ${cx(p[0]+p[1])}. So ${cx(p[0]+p[1])}${sg(p[2])} = ${num(p[3])}. ${addTo(p[2])} both sides: ${cx(p[0]+p[1])} = ${num(p[3]-p[2])}. Divide by ${p[0]+p[1]}: x = ${num(a)}.` },
-  // (x + b) / a = c   params [a,b,c]
-  fracdiv: { text:(p,X)=>`${fr(X+sg(p[1]),p[0])} = ${num(p[2])}`,
-    f:(x,p)=>(x+p[1])/p[0], g:(x,p)=>p[2], ans:p=>p[0]*p[2]-p[1],
-    M:p=>[p[0]*p[2]+p[1], p[0]*p[2], p[2]-p[1], p[0]*p[2]-p[0]*p[1], p[2]+p[1]],
-    steps:(p,a)=>`Multiply both sides by ${p[0]}: x${sg(p[1])} = ${num(p[0]*p[2])}. ${addTo(p[1])} both sides: x = ${num(a)}.` },
-  // (p/q) x = c   params [p,q,c]
-  fraccoef: { text:(p,X)=>`${fr(p[0],p[1])}${px(X)} = ${num(p[2])}`,
-    f:(x,p)=>p[0]/p[1]*x, g:(x,p)=>p[2], ans:p=>p[2]*p[1]/p[0],
-    M:p=>[p[2]*p[0], p[2]*p[1], p[2]*p[0]*p[1], p[2]*p[0]/p[1], p[2]*p[1]/p[0]+p[1], p[2]+p[1]-p[0]],
-    steps:(p,a)=>`Multiply both sides by the reciprocal, ${fr(p[1],p[0])}: x = ${num(p[2])} &times; ${fr(p[1],p[0])} = ${num(a)}.` },
-  // (p/q) x + b = c   params [p,q,b,c]
-  fraccoef2: { text:(p,X)=>`${fr(p[0],p[1])}${px(X)}${sg(p[2])} = ${num(p[3])}`,
-    f:(x,p)=>p[0]/p[1]*x+p[2], g:(x,p)=>p[3], ans:p=>(p[3]-p[2])*p[1]/p[0],
-    M:p=>[p[3]-p[2], (p[3]-p[2])*p[1], (p[3]-p[2])*p[0], (p[3]+p[2])*p[1]/p[0], (p[3]-p[2])*p[0]/p[1], p[3]*p[1]/p[0]-p[2]],
-    steps:(p,a)=>`${addTo(p[2])} both sides: ${fr(p[0],p[1])}x = ${num(p[3]-p[2])}. Multiply by the reciprocal, ${fr(p[1],p[0])}: x = ${num(p[3]-p[2])} &times; ${fr(p[1],p[0])} = ${num(a)}.` }
-};
+/* ---------- Facts within 20 ---------- */
+{t:FL,q:"8 + 7 = ?",a:"15",w:["14","16","13"],e:"Make a ten: 8 + 2 = 10, then 10 + 5 = 15."},
+{t:FL,q:"13 − 6 = ?",a:"7",w:["8","9","19"],e:"13 − 3 = 10, then 10 − 3 = 7."},
+{t:FL,q:"9 + 8 = ?",a:"17",w:["16","18","15"],e:"9 + 1 = 10, then 10 + 7 = 17."},
+{t:FL,q:"15 − 9 = ?",a:"6",w:["7","5","24"],e:"15 − 5 = 10, then 10 − 4 = 6."},
+{t:FL,q:"7 + 7 = ?",a:"14",w:["15","13","12"],e:"7 + 7 is a doubles fact. Double 7 is 14."},
+{t:FL,q:"16 − 8 = ?",a:"8",w:["7","9","24"],e:"8 + 8 = 16, so 16 − 8 = 8."},
+{t:FL,q:"9 + ? = 14. What is the missing number?",a:"5",w:["4","6","23"],e:"9 + 5 = 14. Count up from 9 to 14."},
+{t:FL,q:"17 − ? = 9. What is the missing number?",a:"8",w:["7","9","26"],e:"17 − 8 = 9, because 9 + 8 = 17."},
+{t:FL,q:"18 − 9 = ?",a:"9",w:["8","10","27"],e:"9 + 9 = 18, so 18 − 9 = 9."},
+{t:FL,q:"9 + 6 = 10 + ?. What number goes in the box?",a:"5",w:["6","4","16"],e:"Move 1 from the 6 to the 9: 9 + 6 = 10 + 5 = 15."},
+{t:FL,q:"6 + 7 = ?",a:"13",w:["12","14","11"],e:"Doubles plus one: 6 + 6 = 12, then 12 + 1 = 13."},
+{t:FL,q:"Which fact does NOT equal 12?",a:"8 + 5",w:["5 + 7","6 + 6","9 + 3"],e:"8 + 5 = 13. The others all equal 12."},
+{t:FL,q:"Finish the fact family:<br>7 + 8 = 15<br>15 − 7 = 8<br>15 − 8 = ?",a:"7",w:["15","8","23"],e:"15 − 8 = 7, because 7 + 8 = 15."},
 
-const SPECS = [
-  // big coefficients (lin)
-  ['lin',[12,17,149]],['lin',[9,-23,175]],['lin',[15,8,143]],['lin',[14,-6,92]],['lin',[16,12,172]],['lin',[25,-10,115]],
-  // negative coefficients / negative answers (lin)
-  ['lin',[-3,7,-11]],['lin',[-4,2,-34]],['lin',[-5,-3,22]],['lin',[3,20,2]],['lin',[7,50,1]],
-  // decimals (lin)
-  ['lin',[2,0.5,7.3]],['lin',[4,-1.2,5.2]],['lin',[0.5,2.4,5.1]],['lin',[3,1.5,9]],
-  // variables on both sides
-  ['both',[5,3,2,18]],['both',[7,-4,3,20]],['both',[9,2,4,37]],['both',[8,-5,3,25]],
-  ['both',[6,14,2,2]],['both',[10,-9,4,15]],['both',[11,6,5,-12]],['both',[12,-7,7,28]],
-  // brackets
-  ['dist',[3,4,5,32]],['dist',[4,-3,6,34]],['dist',[2,5,-4,12]],['dist',[5,-2,3,48]],['dist',[6,1,-10,32]],
-  // brackets with x on both sides
-  ['dist2',[3,4,1,20]],['dist2',[5,-2,2,11]],['dist2',[4,3,2,4]],
-  // like terms
-  ['like',[3,2,-4,21]],['like',[7,-3,8,32]],['like',[9,-4,6,41]],['like',[5,6,-10,56]],
-  // fractions
-  ['fracdiv',[4,3,5]],['fracdiv',[3,-2,6]],['fracdiv',[2,5,9]],
-  ['fraccoef',[2,3,8]],['fraccoef',[3,4,15]],['fraccoef',[5,6,35]],
-  ['fraccoef2',[3,4,-2,7]],['fraccoef2',[2,5,3,11]],['fraccoef2',[3,2,-4,5]],
-  // word problems
-  ['lin',[6,-14,52],'Maya thinks of a number. She multiplies it by 6, then subtracts 14. The result is 52. What is her number?'],
-  ['lin',[3,4,31],'A taxi charges a flat fee of $4 plus $3 for every kilometre. One trip cost $31 in total. How many kilometres was the trip?'],
-  ['both',[5,-7,3,9],'Five times a number, minus 7, is equal to three times the same number, plus 9. What is the number?'],
-  ['both',[15,10,12,25],'Gym A charges a $10 joining fee plus $15 per month. Gym B charges a $25 joining fee plus $12 per month. After how many months do both gyms cost the same?'],
-  ['fracdiv',[4,-8,13],'Four friends share a bill equally after an $8 discount is taken off. Each friend pays $13. What was the bill before the discount?'],
-  ['dist',[4,3,6,50],'Four friends each buy a ticket that costs x dollars plus a $3 fee. They also add a $6 donation. They pay $50 in total. What is the price x of one ticket?']
+/* ---------- Odd and even ---------- */
+{t:OE,q:"Which of these numbers is even?",a:"38",w:["17","23","45"],e:"38 ends in 8, so it can be split into two equal groups. It is even."},
+{t:OE,q:"Which of these numbers is odd?",a:"31",w:["14","26","40"],e:"31 ends in 1. When you pair them up, one is left over, so it is odd."},
+{t:OE,q:"Mia puts 13 shoes into pairs. What happens?",a:"One shoe is left over, so 13 is odd",w:["Every shoe has a partner, so 13 is even","Two shoes are left over, so 13 is odd","Every shoe has a partner, so 13 is odd"],e:"13 shoes make 6 pairs with 1 left over, so 13 is odd."},
+{t:OE,q:"Which addition sentence shows 16 as the sum of two equal numbers?",a:"8 + 8",w:["9 + 7","10 + 6","12 + 4"],e:"8 + 8 = 16. Two equal addends mean the number is even."},
+{t:OE,q:"Which list has only even numbers?",a:"12, 18, 24, 30",w:["2, 4, 7, 8","10, 16, 21, 22","6, 14, 19, 20"],e:"Even numbers end in 0, 2, 4, 6 or 8."},
+{t:OE,q:"Which list has only odd numbers?",a:"5, 11, 19, 27",w:["3, 9, 14, 21","7, 13, 22, 25","1, 6, 15, 33"],e:"Odd numbers end in 1, 3, 5, 7 or 9."},
+{t:OE,q:"Is 50 odd or even?",a:"Even, because it can be split into two equal groups",w:["Odd, because it ends in 0","Odd, because it is a big number","Even, because it ends in 5"],e:"50 = 25 + 25, so it is even. Numbers ending in 0 are always even."},
+{t:OE,q:"What is the next even number after 46?",a:"48",w:["47","50","56"],e:"Even numbers count by 2s: 46, 48, 50."},
+{t:OE,q:"What is the next odd number after 39?",a:"41",w:["40","42","43"],e:"Odd numbers count by 2s: 37, 39, 41."},
+{t:OE,q:"Which equation shows that 14 is an even number?",a:"7 + 7 = 14",w:["7 + 6 = 13","8 + 7 = 15","9 + 4 = 13"],e:"7 + 7 = 14 uses two equal addends, so 14 is even."},
+{t:OE,q:"Which number can NOT be made by adding two equal numbers?",a:"15",w:["12","18","20"],e:"15 is odd, so it can't be split into two equal groups. 6 + 6 = 12, 9 + 9 = 18 and 10 + 10 = 20."},
+
+/* ---------- Equal groups and arrays ---------- */
+{t:AR,q:"Which addition sentence matches 3 groups of 5?",a:"5 + 5 + 5",w:["3 + 3 + 3 + 3 + 3","3 + 5","5 + 5 + 5 + 5"],e:"3 groups of 5 means add 5 three times: 5 + 5 + 5 = 15."},
+{t:AR,q:"How many dots are in this array?<span class='arr'>🔴🔴🔴🔴<br>🔴🔴🔴🔴<br>🔴🔴🔴🔴</span>",a:"12",w:["7","9","16"],e:"3 rows of 4: 4 + 4 + 4 = 12."},
+{t:AR,q:"An array has 2 rows with 6 stars in each row. Which addition sentence matches it?",a:"6 + 6 = 12",w:["2 + 6 = 8","6 + 6 + 6 = 18","2 + 2 = 4"],e:"One 6 for each row: 6 + 6 = 12."},
+{t:AR,q:"There are 4 plates with 5 cookies on each plate. How many cookies are there in all?",a:"20",w:["9","16","25"],e:"5 + 5 + 5 + 5 = 20."},
+{t:AR,q:"How many apples are in this array?<span class='arr'>🍎🍎🍎<br>🍎🍎🍎<br>🍎🍎🍎</span>",a:"9",w:["6","12","8"],e:"3 rows of 3: 3 + 3 + 3 = 9."},
+{t:AR,q:"Which addition sentence matches 4 groups of 2?",a:"2 + 2 + 2 + 2 = 8",w:["4 + 2 = 6","2 + 2 + 2 = 6","2 + 2 + 2 + 2 + 2 = 10"],e:"4 groups of 2: write 2 four times. 2 + 2 + 2 + 2 = 8."},
+{t:AR,q:"An array has 2 rows and 5 columns. How many are there in all?",a:"10",w:["7","25","12"],e:"2 rows of 5: 5 + 5 = 10."},
+{t:AR,q:"Each row of an array has 3 objects. There are 4 rows. Which addition sentence matches?",a:"3 + 3 + 3 + 3",w:["4 + 3","3 + 3 + 3","4 + 4 + 4 + 4"],e:"One 3 for each of the 4 rows: 3 + 3 + 3 + 3 = 12."},
+{t:AR,q:"What is the total for 5 groups of 2?",a:"10",w:["7","12","25"],e:"2 + 2 + 2 + 2 + 2 = 10."},
+{t:AR,q:"An array has 2 equal rows of 8 squares. Which doubles fact tells the total?",a:"8 + 8 = 16",w:["8 + 2 = 10","2 + 2 + 2 + 2 = 8","8 + 8 + 8 = 24"],e:"2 equal rows of 8 is a doubles fact: 8 + 8 = 16."},
+{t:AR,q:"Ella has 6 bags with 2 apples in each bag. Which addition sentence shows the total number of apples?",a:"2 + 2 + 2 + 2 + 2 + 2",w:["6 + 2","2 + 2 + 2 + 2 + 2","6 + 6 + 6"],e:"6 bags with 2 apples each: write 2 six times. The total is 12."},
+{t:AR,q:"There are 10 dots in an array with 2 equal rows. How many dots are in each row?",a:"5",w:["8","12","20"],e:"5 + 5 = 10, so each row has 5 dots."}
 ];
 
-const PROMPTS = ['Solve for x:','Find the value of x:','What is x?','Solve the equation:'];
-const NEAR_INT = [1,2,3,4,5,6,10];
-const NEAR_DEC = [0.1,0.2,0.3,0.5,0.6,1.1,1.2,2.2];
+/* ---------- Quiz engine ---------- */
+const $=id=>document.getElementById(id);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
-function pickDistractors(M, ans, isDec, k){
-  // k = how many wrong options sit BELOW the right answer (0..3), so its rank is controlled
-  const cap = Math.max(4*Math.abs(ans), 40);
-  const valid = v => { v=r2(v); return isFinite(v) && v!==0 && v!==r2(ans) && Math.abs(v)<=cap && (isDec ? !Number.isInteger(v) : Number.isInteger(v)); };
-  const pool = shuffle(M.map(v => ans<0 ? -Math.abs(v) : Math.abs(v)).concat([-ans])).map(r2).filter(valid);
-  const steps = shuffle(isDec ? NEAR_DEC : NEAR_INT);
-  const out = [];
-  const take = (cands, need) => { let got=0; for(const v of cands){ if(got>=need) break; if(valid(v) && !out.includes(r2(v))){ out.push(r2(v)); got++; } } };
-  // below the answer: method mistakes first, then near misses
-  take(pool.filter(v=>v<ans), k);
-  take(steps.map(s=>ans-s), k-out.length);
-  const below = out.length;
-  // above the answer
-  take(pool.filter(v=>v>ans), 3-k);
-  take(steps.map(s=>ans+s), 3-k-(out.length-below));
-  return out.slice(0,3);
+let order,idx,score,missed,answered;
+
+function start(){
+  order=shuffle(Q);idx=0;score=0;missed=[];
+  $("start").classList.add("hidden");$("end").classList.add("hidden");$("play").classList.remove("hidden");
+  show();
 }
 
-function buildQuestions(){
-  // balanced target positions (smallest..largest) so the right answer is never "the middle one"
-  const targets = shuffle(SPECS.map((_,k)=>k%4));
-  return shuffle(SPECS).map((spec,i)=>{
-    const [t,p,story] = spec, X = T[t];
-    const ans = r2(X.ans(p));
-    const isDec = !Number.isInteger(ans);
-    let dis = [];
-    for(let tries=0; tries<5; tries++){
-      dis = pickDistractors(X.M(p), ans, isDec, targets[i]);
-      if(dis.length===3) break;
-    }
-    const eqText = X.text(p,'x');
-    return {
-      eq: story ? story : eqText,
-      word: !!story,
-      prompt: story ? 'Solve the problem:' : PROMPTS[i%PROMPTS.length],
-      check: X.text(p, num(ans)),
-      ans: ans,
-      opts: shuffle([ans].concat(dis)),
-      expl: (story ? `Let x be the unknown. Equation: ${eqText}.<br>` : '') + X.steps(p, ans),
-      ok: Math.abs(X.f(ans,p)-X.g(ans,p)) < 1e-6 && dis.length===3
-    };
+function show(){
+  answered=false;
+  const item=order[idx];
+  $("count").textContent="Question "+(idx+1)+" of "+order.length;
+  $("score").textContent="⭐ "+score;
+  $("fill").style.width=(idx/order.length*100)+"%";
+  $("topic").textContent=item.t;
+  $("q").innerHTML=item.q;
+  $("fb").className="fb";$("fb").innerHTML="";
+  $("next").style.display="none";
+  $("nextBtn").textContent=idx===order.length-1?"See my score 🏆":"Next ➜";
+  const box=$("opts");box.innerHTML="";
+  shuffle([item.a,...item.w]).forEach(text=>{
+    const b=document.createElement("button");
+    b.className="opt";b.textContent=text;
+    b.onclick=()=>pick(b,text===item.a);
+    box.appendChild(b);
   });
 }
 
-if (typeof document !== 'undefined') {
-  const $ = id => document.getElementById(id);
-  let Q=[], i=0, score=0, locked=false, missed=[];
-
-  function start(){
-    Q = buildQuestions(); i=0; score=0; missed=[];
-    $('start').classList.add('hidden'); $('result').classList.add('hidden'); $('quiz').classList.remove('hidden');
-    show();
-  }
-  function show(){
-    const q=Q[i]; locked=false;
-    $('qnum').textContent = `Question ${i+1} of ${Q.length}`;
-    $('score').textContent = `Score: ${score}`;
-    $('prog').style.width = (i/Q.length*100)+'%';
-    $('prompt').textContent = q.prompt;
-    $('eq').className = 'eq' + (q.word ? ' word' : '');
-    $('eq').innerHTML = q.eq;
-    $('fb').classList.add('hidden'); $('nextBtn').classList.add('hidden');
-    $('opts').innerHTML='';
-    q.opts.forEach((v,k)=>{
-      const b=document.createElement('button');
-      b.className='opt'; b.innerHTML=`<span class="k">${'ABCD'[k]}</span><span>x = ${num(v)}</span>`;
-      b.onclick=()=>choose(k);
-      $('opts').appendChild(b);
-    });
-  }
-  function choose(k){
-    if(locked) return; locked=true;
-    const q=Q[i], picked=q.opts[k], right = picked===q.ans;
-    const btns=$('opts').children;
-    q.opts.forEach((v,idx)=>{ btns[idx].disabled=true; if(v===q.ans) btns[idx].classList.add('good'); });
-    if(right){ score++; } else { btns[k].classList.add('bad'); missed.push({q,picked}); }
-    $('score').textContent = `Score: ${score}`;
-    const fb=$('fb'); fb.className='fb '+(right?'good':'bad');
-    fb.innerHTML = `<strong>${right?'Correct!':'Not quite.'}</strong>${q.expl}<br><span style="color:#6a7094">Check: ${q.check} &#10003;</span>`;
-    $('nextBtn').textContent = (i===Q.length-1) ? 'See results' : 'Next';
-    $('nextBtn').classList.remove('hidden');
-    $('nextBtn').focus();
-  }
-  function next(){
-    if(!locked) return;
-    if(i===Q.length-1) return finish();
-    i++; show();
-  }
-  function finish(){
-    $('quiz').classList.add('hidden'); $('result').classList.remove('hidden');
-    $('finalScore').textContent = `${score} / ${Q.length}`;
-    const pct=score/Q.length;
-    $('finalMsg').textContent = pct>=0.9 ? 'Algebra champion! Hard mode conquered.' :
-      pct>=0.7 ? 'Strong work. Check the ones you missed and go again.' :
-      pct>=0.5 ? 'Solid effort on a tough quiz. Study the worked steps below, then retry.' :
-      'This one is tough. Go through the worked steps below and try again.';
-    const rv=$('review');
-    if(!missed.length){ rv.innerHTML='<p><b>Perfect score &mdash; nothing to review!</b></p>'; }
-    else rv.innerHTML = '<h3>Questions to review</h3>' + missed.map(m=>
-      `<div class="ri"><div class="e">${m.q.eq}</div>
-       <div class="x">Your answer: <span class="bad">x = ${num(m.picked)}</span> &middot; Correct: <span class="good">x = ${num(m.q.ans)}</span></div>
-       <div class="x">${m.q.expl}</div></div>`).join('');
-    window.scrollTo(0,0);
-  }
-  $('startBtn').onclick=start; $('againBtn').onclick=start; $('nextBtn').onclick=next;
-  document.addEventListener('keydown',e=>{
-    if($('quiz').classList.contains('hidden')) return;
-    if(!locked && e.key>='1' && e.key<='4'){ choose(+e.key-1); }
-    else if(!locked && e.key.length===1 && 'abcd'.includes(e.key.toLowerCase())){ choose('abcd'.indexOf(e.key.toLowerCase())); }
-    else if(locked && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); next(); }
+function pick(btn,ok){
+  if(answered)return;answered=true;
+  const item=order[idx];
+  document.querySelectorAll(".opt").forEach(b=>{
+    b.disabled=true;
+    if(b.textContent===item.a)b.classList.add("right");
   });
+  if(ok){score++;$("fb").className="fb ok";$("fb").innerHTML="✅ <b>Great job!</b> "+item.e}
+  else{btn.classList.add("wrong");missed.push(item);$("fb").className="fb no";$("fb").innerHTML="❌ <b>Not quite.</b> The answer is <b>"+item.a+"</b>. "+item.e}
+  $("score").textContent="⭐ "+score;
+  $("next").style.display="block";
 }
+
+function next(){
+  idx++;
+  if(idx>=order.length)finish();else show();
+}
+
+function finish(){
+  $("play").classList.add("hidden");$("end").classList.remove("hidden");
+  const n=order.length,pct=Math.round(score/n*100);
+  $("finalScore").textContent=score+" / "+n;
+  $("finalMsg").textContent=pct>=90?"Superstar! Amazing work! 🌟":pct>=75?"Great job! Keep it up! 👏":pct>=50?"Good effort! A little more practice will help. 💪":"Nice try! Practise the questions below and play again. 😊";
+  const wrap=$("reviewWrap"),rev=$("rev");rev.innerHTML="";
+  if(missed.length){
+    wrap.classList.remove("hidden");
+    missed.forEach(m=>{const li=document.createElement("li");li.innerHTML=m.q+"<br><b>Answer: "+m.a+"</b> — "+m.e;rev.appendChild(li)});
+  }else wrap.classList.add("hidden");
+}
+
+$("startBtn").onclick=start;
+$("nextBtn").onclick=next;
+$("againBtn").onclick=start;
 </script>
 </body>
 </html>
