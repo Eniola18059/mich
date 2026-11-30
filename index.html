@@ -1,212 +1,547 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Math Quiz</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numbers to 20 – Grade 1 Maths</title>
 <style>
-  :root{--bg:#fff8e7;--card:#ffffff;--ink:#2d2a4a;--purple:#7c4dff;--purple-d:#5b34d6;--green:#2ecc71;--red:#ff5c6c;--yellow:#ffd23f;--blue:#4dabf7;--line:#e8e2ff}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;background:linear-gradient(160deg,#fff8e7,#e9f4ff 60%,#f3e8ff);color:var(--ink);min-height:100vh;display:flex;justify-content:center;padding:20px 14px}
-  .app{width:100%;max-width:680px}
-  .card{background:var(--card);border-radius:26px;padding:26px 24px;box-shadow:0 10px 30px rgba(92,60,200,.15);border:3px solid var(--line)}
-  h1{margin:0 0 6px;font-size:2.2rem;color:var(--purple)}
-  .sub{margin:0 0 18px;font-size:1.05rem;opacity:.85}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
-  .chip{background:#f3ecff;color:var(--purple-d);padding:7px 14px;border-radius:999px;font-weight:700;font-size:.9rem}
-  .btn{background:var(--purple);color:#fff;border:0;border-radius:16px;padding:14px 28px;font-size:1.15rem;font-weight:800;cursor:pointer;box-shadow:0 5px 0 var(--purple-d);transition:transform .08s}
-  .btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--purple-d)}
-  .btn.alt{background:var(--blue);box-shadow:0 5px 0 #2b87d6}
-  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:800}
-  .bar{height:14px;background:#efeaff;border-radius:999px;overflow:hidden;margin-bottom:20px}
-  .bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--purple));border-radius:999px;transition:width .3s}
-  .topic{display:inline-block;background:var(--yellow);padding:5px 12px;border-radius:999px;font-weight:800;font-size:.8rem;margin-bottom:12px}
-  .q{font-size:1.5rem;line-height:1.45;font-weight:800;margin:0 0 20px}
-  .arr{display:block;font-size:1.8rem;line-height:1.5;margin-top:8px;letter-spacing:3px}
-  .opts{display:grid;gap:12px}
-  .opt{background:#faf8ff;border:3px solid var(--line);border-radius:18px;padding:15px 18px;font-size:1.25rem;font-weight:700;text-align:left;cursor:pointer;color:var(--ink);font-family:inherit;transition:transform .08s,border-color .15s}
-  .opt:hover:not(:disabled){border-color:var(--purple);transform:translateY(-2px)}
-  .opt:disabled{cursor:default}
-  .opt.right{background:#e3fbec;border-color:var(--green)}
-  .opt.wrong{background:#ffe8eb;border-color:var(--red)}
-  .fb{margin-top:18px;padding:14px 16px;border-radius:16px;font-size:1.05rem;line-height:1.5;display:none}
-  .fb.ok{display:block;background:#e3fbec;border:2px solid var(--green)}
-  .fb.no{display:block;background:#fff0f1;border:2px solid var(--red)}
-  .next{margin-top:18px;text-align:right;display:none}
-  .score-big{font-size:4rem;font-weight:900;color:var(--purple);margin:4px 0}
-  .msg{font-size:1.25rem;font-weight:800;margin-bottom:18px}
-  .rev{margin:18px 0 0;padding:0;list-style:none}
-  .rev li{background:#faf8ff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;font-size:1rem;line-height:1.45}
-  .rev b{color:var(--green)}
-  .hidden{display:none}
-  @media(max-width:480px){.q{font-size:1.25rem}.opt{font-size:1.1rem}h1{font-size:1.8rem}}
+:root{--blue:#2563eb;--lblue:#dbeafe;--orange:#f97316;--lorange:#ffedd5;--green:#16a34a;--lgreen:#dcfce7;--red:#dc2626;--lred:#fee2e2;--ink:#1e293b;--mut:#64748b;--bg:#f8fafc;--card:#fff;--line:#e2e8f0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:18px}
+header.hero{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;text-align:center;padding:48px 20px 40px}
+header.hero h1{margin:0 0 6px;font-size:2.4rem}
+header.hero p{margin:0;opacity:.92;font-size:1.1rem}
+.badge{display:inline-block;background:rgba(255,255,255,.2);padding:4px 14px;border-radius:99px;font-size:.85rem;margin-bottom:12px}
+nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px 14px;white-space:nowrap}
+nav a{text-decoration:none;color:var(--ink);font-size:.82rem;font-weight:600;padding:6px 12px;border-radius:99px;background:#f1f5f9}
+nav a:hover{background:var(--lblue)}
+nav a.q{background:var(--orange);color:#fff}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin:20px 0;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+h2{margin:0 0 4px;font-size:1.55rem}
+h2 .n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-size:1rem;margin-right:8px;vertical-align:middle}
+h3{margin:22px 0 8px;font-size:1.15rem;color:var(--blue)}
+.sub{color:var(--mut);margin:0 0 14px}
+.tip{background:var(--lorange);border-left:5px solid var(--orange);padding:12px 16px;border-radius:10px;margin:14px 0}
+.key{background:var(--lblue);border-left:5px solid var(--blue);padding:12px 16px;border-radius:10px;margin:14px 0}
+.ex{background:#f8fafc;border:2px dashed #cbd5e1;border-radius:14px;padding:14px 18px;margin:14px 0}
+.ex b.t{display:block;color:var(--green);margin-bottom:4px}
+.fill{display:inline-block;min-width:34px;text-align:center;background:var(--lgreen);color:#166534;font-weight:800;border-bottom:3px solid var(--green);padding:0 8px;border-radius:6px}
+.strip{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.box{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:10px;font-weight:800;background:var(--lblue);border:2px solid #93c5fd}
+.box.u{background:var(--lorange);border-color:#fdba74}
+.box.hi{background:var(--green);color:#fff;border-color:#15803d}
+.box.blank{background:#fff;border:2px dashed var(--green);color:var(--green)}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:center}
+th{background:#f1f5f9}
+td.big{font-size:1.3rem;font-weight:800;color:var(--blue)}
+.rod{display:inline-flex;gap:2px;padding:3px;border:2px solid var(--blue);border-radius:6px;background:var(--lblue);margin:4px}
+.rod i{width:16px;height:16px;background:var(--blue);border-radius:3px;display:block}
+.cube{display:inline-block;width:16px;height:16px;background:var(--orange);border-radius:3px;margin:2px}
+.frames{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0}
+.frame{display:grid;grid-template-columns:repeat(5,30px);gap:3px;padding:5px;background:#e2e8f0;border-radius:8px}
+.frame b{width:30px;height:30px;background:#fff;border-radius:5px;display:block;position:relative}
+.frame b.f::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--blue)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pills button{font:inherit;font-weight:700;border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:12px;width:48px;height:44px;cursor:pointer}
+.pills button.on{background:var(--blue);color:#fff}
+.explore{background:#f8fafc;border-radius:14px;padding:16px;border:1px solid var(--line)}
+.explore .eq{font-size:1.3rem;font-weight:800;margin-top:8px}
+.dots span{display:inline-block;width:22px;height:22px;border-radius:50%;margin:3px}
+.dots.b span{background:var(--blue)}.dots.o span{background:var(--orange)}
+.cmp{display:flex;gap:10px;align-items:flex-start;margin:6px 0}
+.cmp .lab{min-width:42px;font-weight:800;font-size:1.2rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;align-items:center}
+.chip{background:var(--lblue);border:2px solid #93c5fd;border-radius:10px;padding:4px 14px;font-weight:800}
+.chip.g{background:var(--lgreen);border-color:#86efac}
+.arrow{color:var(--mut);font-weight:800}
+/* quiz */
+#quiz .card{margin-top:0}
+.qwrap{max-width:860px;margin:0 auto}
+.bar{height:12px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.bar div{height:100%;width:0;background:linear-gradient(90deg,var(--blue),#7c3aed);transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:.9rem;color:var(--mut);font-weight:600}
+.sect{display:inline-block;background:var(--lblue);color:var(--blue);padding:2px 12px;border-radius:99px;font-size:.8rem;font-weight:700;margin:14px 0 6px}
+.qtext{font-size:1.3rem;font-weight:700;margin:6px 0 10px}
+.vis{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;min-height:50px}
+.vis .em{font-size:1.9rem;line-height:1.3}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+@media(max-width:560px){.opts{grid-template-columns:1fr}body{font-size:17px}header.hero h1{font-size:1.9rem}}
+.opt{font:inherit;font-weight:700;font-size:1.1rem;text-align:left;padding:14px 16px;border:2px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--blue);background:#eff6ff}
+.opt.ok{background:var(--lgreen);border-color:var(--green)}
+.opt.no{background:var(--lred);border-color:var(--red)}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;padding:12px 16px;border-radius:12px;display:none}
+.fb.ok{background:var(--lgreen);display:block}.fb.no{background:var(--lred);display:block}
+.btn{font:inherit;font-weight:800;background:var(--blue);color:#fff;border:0;border-radius:12px;padding:12px 26px;cursor:pointer;margin-top:14px}
+.btn.alt{background:#fff;color:var(--blue);border:2px solid var(--blue);margin-left:8px}
+.score{font-size:3rem;font-weight:900;color:var(--blue);text-align:center}
+.center{text-align:center}
+.miss{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:.95rem}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:20px}
 </style>
 </head>
 <body>
-<div class="app">
 
-  <div id="start" class="card">
-    <h1>⭐ Math Quiz</h1>
-    <p class="sub">Operations and Algebraic Thinking. 50 questions. Pick the best answer for each one!</p>
-    <div class="chips">
-      <span class="chip">➕ Word problems</span>
-      <span class="chip">🔟 Facts within 20</span>
-      <span class="chip">⚖️ Odd and even</span>
-      <span class="chip">🟦 Groups and arrays</span>
-    </div>
-    <button class="btn" id="startBtn">Start Quiz</button>
+<header class="hero">
+  <div class="badge">Grade 1 · Singapore Maths · Topic 5</div>
+  <h1>Numbers to 20</h1>
+  <p>Count, read, write, compare and order numbers up to 20</p>
+</header>
+
+<nav>
+  <a href="#goals">Goals</a>
+  <a href="#counting">1 Counting</a>
+  <a href="#words">2 Number words</a>
+  <a href="#tens">3 Tens &amp; ones</a>
+  <a href="#before">4 Before &amp; after</a>
+  <a href="#compare">5 Comparing</a>
+  <a href="#order">6 Ordering</a>
+  <a href="#patterns">7 Patterns</a>
+  <a href="#remember">Remember</a>
+  <a href="#quiz" class="q">Quiz (60)</a>
+</nav>
+
+<main>
+
+<section class="card" id="goals">
+  <h2>What you will learn</h2>
+  <p class="sub">By the end of this lesson you can do all of these.</p>
+  <ul>
+    <li>Count objects up to 20 and say how many there are.</li>
+    <li>Read and write the numbers 11 to 20 in digits and in words.</li>
+    <li>Show a number as <b>tens and ones</b> (for example 14 = 1 ten and 4 ones).</li>
+    <li>Say which number comes <b>before</b>, <b>after</b> and <b>between</b>.</li>
+    <li>Compare numbers: <b>greater than</b>, <b>less than</b>, <b>the same as</b>.</li>
+    <li>Put numbers in order from smallest to greatest and from greatest to smallest.</li>
+    <li>Continue simple number patterns.</li>
+  </ul>
+  <div class="tip">🧠 <b>Look for the green boxes.</b> Green boxes show the answers already filled in, so you can follow each example step by step.</div>
+</section>
+
+<!-- 1 COUNTING -->
+<section class="card" id="counting">
+  <h2><span class="n">1</span>Counting to 20</h2>
+  <p class="sub">Every number is one more than the number before it.</p>
+  <div class="strip" id="nl"></div>
+  <p>The numbers <b style="color:var(--blue)">1 to 10</b> are blue. The numbers <b style="color:var(--orange)">11 to 20</b> are orange. After 10, we keep counting on: 11, 12, 13 … up to 20.</p>
+
+  <h3>How to count objects</h3>
+  <ol>
+    <li><b>Touch</b> each object as you say a number.</li>
+    <li>Say the numbers <b>in order</b>: 1, 2, 3 …</li>
+    <li>Count each object <b>only once</b>. Move it or cross it out so you do not count it again.</li>
+    <li>The <b>last number you say</b> tells how many there are.</li>
+  </ol>
+  <div class="ex"><b class="t">Worked example</b>
+    How many stars are there?
+    <div class="dots o" data-dots="13"></div>
+    Count: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13. The last number is 13, so there are <span class="fill">13</span> stars.
+  </div>
+  <div class="tip">💡 It is easier to count in groups. Make a group of 10 first, then count on: 10, 11, 12, 13.</div>
+</section>
+
+<!-- 2 WORDS -->
+<section class="card" id="words">
+  <h2><span class="n">2</span>Reading and writing numbers</h2>
+  <p class="sub">Each number has a digit form and a word form.</p>
+  <table id="wordtable">
+    <thead><tr><th>Number</th><th>Word</th><th>Ten and ones</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <div class="key">🔑 <b>Look for the clue.</b> The numbers 13 to 19 all end in <b>“teen”</b>. Thirteen is “three + teen”, fourteen is “four + teen”, and so on. Eleven and twelve are special names. Twenty is 2 tens.</div>
+  <div class="tip">⚠️ <b>Careful!</b> Sixteen (16) and six (6) sound alike at the start, but 16 is a much bigger number. Eighteen (18) and eight (8) are different too.</div>
+  <div class="ex"><b class="t">Worked example</b>
+    Write 15 in words: <span class="fill">fifteen</span>.<br>
+    Write “nineteen” as a number: <span class="fill">19</span>.
+  </div>
+</section>
+
+<!-- 3 TENS AND ONES -->
+<section class="card" id="tens">
+  <h2><span class="n">3</span>Tens and ones</h2>
+  <p class="sub">10 ones make 1 ten. Numbers from 11 to 19 are 1 ten and some ones.</p>
+  <div class="key">🔑 When we have <b>10 ones</b>, we bundle them into <b>1 ten</b>.<br>
+    <span class="rod"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span> is 1 ten (the same as 10 ones).</div>
+
+  <h3>Try the number explorer</h3>
+  <p>Tap a number to see its tens and ones.</p>
+  <div class="pills" id="pills"></div>
+  <div class="explore" id="explore"></div>
+
+  <h3>Ten-frames</h3>
+  <p>A ten-frame holds 10. When the first frame is full, we use a second frame for the extra ones.</p>
+  <div class="ex"><b class="t">Worked example: 14</b>
+    <div id="frame14"></div>
+    The first frame is full: <span class="fill">10</span>. The second frame has <span class="fill">4</span> dots.<br>
+    So 14 = <span class="fill">1</span> ten and <span class="fill">4</span> ones, and 14 = 10 + <span class="fill">4</span>.
   </div>
 
-  <div id="play" class="card hidden">
-    <div class="top"><span id="count">Question 1 of 50</span><span id="score">⭐ 0</span></div>
-    <div class="bar"><div id="fill"></div></div>
-    <div class="topic" id="topic"></div>
-    <p class="q" id="q"></p>
-    <div class="opts" id="opts"></div>
-    <div class="fb" id="fb"></div>
-    <div class="next" id="next"><button class="btn" id="nextBtn">Next ➜</button></div>
+  <h3>Place value table</h3>
+  <table>
+    <tr><th>Number</th><th>Tens</th><th>Ones</th><th>Number sentence</th></tr>
+    <tr><td class="big">12</td><td><span class="fill">1</span></td><td><span class="fill">2</span></td><td>10 + 2 = 12</td></tr>
+    <tr><td class="big">17</td><td><span class="fill">1</span></td><td><span class="fill">7</span></td><td>10 + 7 = 17</td></tr>
+    <tr><td class="big">19</td><td><span class="fill">1</span></td><td><span class="fill">9</span></td><td>10 + 9 = 19</td></tr>
+    <tr><td class="big">10</td><td><span class="fill">1</span></td><td><span class="fill">0</span></td><td>10 + 0 = 10</td></tr>
+    <tr><td class="big">20</td><td><span class="fill">2</span></td><td><span class="fill">0</span></td><td>10 + 10 = 20</td></tr>
+  </table>
+  <div class="tip">💡 In a number like <b>16</b>, the <b>1</b> is on the <b>tens</b> side and means 1 ten (10). The <b>6</b> is on the <b>ones</b> side and means 6 ones.</div>
+</section>
+
+<!-- 4 BEFORE AFTER -->
+<section class="card" id="before">
+  <h2><span class="n">4</span>Before, after and between</h2>
+  <p class="sub">Use the counting order to find neighbours.</p>
+  <ul>
+    <li><b>After</b> means 1 more. The number after 15 is 16.</li>
+    <li><b>Before</b> means 1 less. The number before 15 is 14.</li>
+    <li><b>Between</b> means in the middle of two numbers. The number between 14 and 16 is 15.</li>
+  </ul>
+  <div class="ex"><b class="t">Worked example: neighbours of 15</b>
+    <div class="strip" id="st15"></div>
+    Before 15 is <span class="fill">14</span>. After 15 is <span class="fill">16</span>. Between 14 and 16 is <span class="fill">15</span>.
+  </div>
+  <div class="ex"><b class="t">Worked example: missing numbers</b>
+    <div class="strip" id="st12"></div>
+    The numbers go up by 1 each time, so the missing number is <span class="fill">13</span>.<br>
+    <div class="strip" id="st20"></div>
+    Counting backwards, the numbers go down by 1, so the missing number is <span class="fill">18</span>.
+  </div>
+  <div class="tip">💡 Not sure? Say the counting words from the start in your head: “…15, 16, 17…”. The neighbour will pop out.</div>
+</section>
+
+<!-- 5 COMPARING -->
+<section class="card" id="compare">
+  <h2><span class="n">5</span>Comparing numbers</h2>
+  <p class="sub">Find which number is more, fewer or the same.</p>
+  <div class="ex"><b class="t">Match and compare</b>
+    <div class="cmp"><div class="lab">13</div><div class="dots b" data-dots="13"></div></div>
+    <div class="cmp"><div class="lab">16</div><div class="dots o" data-dots="16"></div></div>
+    16 has <span class="fill">3</span> more dots. So <b>16 is greater than 13</b> and <b>13 is less than 16</b>.
   </div>
 
-  <div id="end" class="card hidden" style="text-align:center">
-    <h1>🎉 All done!</h1>
-    <div class="score-big" id="finalScore"></div>
-    <div class="msg" id="finalMsg"></div>
-    <button class="btn" id="againBtn">Play Again</button>
-    <div id="reviewWrap" class="hidden" style="text-align:left;margin-top:26px">
-      <h3>Questions to practise</h3>
-      <ul class="rev" id="rev"></ul>
-    </div>
-  </div>
+  <h3>Words to know</h3>
+  <table>
+    <tr><th>Words</th><th>Meaning</th><th>Example</th></tr>
+    <tr><td><b>greater than</b> (more than)</td><td>the bigger number</td><td>18 is greater than 12</td></tr>
+    <tr><td><b>less than</b> (fewer than)</td><td>the smaller number</td><td>12 is less than 18</td></tr>
+    <tr><td><b>the same as</b> (equal to)</td><td>exactly equal</td><td>15 is the same as 15</td></tr>
+  </table>
 
-</div>
+  <h3>The signs &gt; &lt; =</h3>
+  <p>The sign opens its mouth toward the <b>greater</b> number, like a hungry crocodile 🐊.</p>
+  <table>
+    <tr><td class="big">17 &gt; 12</td><td class="big">12 &lt; 17</td><td class="big">14 = 14</td></tr>
+    <tr><td>17 is greater than 12</td><td>12 is less than 17</td><td>14 is equal to 14</td></tr>
+  </table>
+
+  <h3>Two steps to compare</h3>
+  <ol>
+    <li>Compare the <b>tens</b> first. More tens means the greater number.</li>
+    <li>If the tens are the same, compare the <b>ones</b>.</li>
+  </ol>
+  <div class="ex"><b class="t">Worked example</b>
+    Compare 12 and 15: both have <span class="fill">1</span> ten. Ones: 2 and 5, and 5 is more. So <span class="fill">15</span> is greater.<br>
+    Compare 9 and 13: 9 has <span class="fill">0</span> tens and 13 has <span class="fill">1</span> ten. So <span class="fill">13</span> is greater.
+  </div>
+  <div class="tip">⚠️ <b>Trap!</b> The digit 9 looks big, but 9 is only 9 ones. The number 13 has 1 whole ten, so 13 &gt; 9.</div>
+  <div class="key">🔑 <b>1 more than</b> 14 is 15. <b>1 less than</b> 14 is 13.</div>
+</section>
+
+<!-- 6 ORDERING -->
+<section class="card" id="order">
+  <h2><span class="n">6</span>Ordering numbers</h2>
+  <p class="sub">Put numbers in a row from smallest to greatest, or the other way round.</p>
+  <div class="ex"><b class="t">Smallest to greatest: 15, 11, 19, 13</b>
+    <ol>
+      <li>Find the smallest: <span class="fill">11</span></li>
+      <li>Next smallest: <span class="fill">13</span></li>
+      <li>Next: <span class="fill">15</span></li>
+      <li>The greatest is last: <span class="fill">19</span></li>
+    </ol>
+    <div class="chips"><span class="chip g">11</span><span class="arrow">→</span><span class="chip g">13</span><span class="arrow">→</span><span class="chip g">15</span><span class="arrow">→</span><span class="chip g">19</span></div>
+  </div>
+  <div class="ex"><b class="t">Greatest to smallest: 12, 18, 14, 20</b>
+    <div class="chips"><span class="chip g">20</span><span class="arrow">→</span><span class="chip g">18</span><span class="arrow">→</span><span class="chip g">14</span><span class="arrow">→</span><span class="chip g">12</span></div>
+    Start with the biggest (<span class="fill">20</span>) and end with the smallest (<span class="fill">12</span>).
+  </div>
+  <div class="tip">💡 Cross off each number after you place it, so you do not forget any.<br>
+    <b>Smallest, least, fewest</b> mean the lowest number. <b>Greatest, biggest, most</b> mean the highest number.</div>
+</section>
+
+<!-- 7 PATTERNS -->
+<section class="card" id="patterns">
+  <h2><span class="n">7</span>Number patterns</h2>
+  <p class="sub">A pattern follows a rule. Find the rule, then continue it.</p>
+  <div class="ex"><b class="t">Pattern 1: count on by 1</b>
+    11, 12, 13, 14, <span class="fill">15</span>, <span class="fill">16</span>. The rule is <b>+1</b>.
+  </div>
+  <div class="ex"><b class="t">Pattern 2: count back by 1</b>
+    20, 19, 18, <span class="fill">17</span>, <span class="fill">16</span>. The rule is <b>−1</b>.
+  </div>
+  <div class="ex"><b class="t">Pattern 3: count by 2s</b>
+    2, 4, 6, <span class="fill">8</span>, 10, <span class="fill">12</span>, 14, 16, 18, 20. The rule is <b>+2</b>.
+  </div>
+  <div class="ex"><b class="t">Pattern 4: count by 5s</b>
+    5, 10, <span class="fill">15</span>, 20. The rule is <b>+5</b>.
+  </div>
+  <div class="ex"><b class="t">Pattern 5: count by 10s</b>
+    0, 10, <span class="fill">20</span>. The rule is <b>+10</b>.
+  </div>
+  <div class="tip">💡 To find the rule, look at the first two numbers and ask: “How did it change?”</div>
+</section>
+
+<section class="card" id="remember">
+  <h2>Remember</h2>
+  <ul>
+    <li>Count each object <b>once</b>. The last number said is the total.</li>
+    <li>11 to 19 are <b>1 ten and some ones</b>. 20 is <b>2 tens</b>.</li>
+    <li>13 to 19 end in <b>“teen”</b>.</li>
+    <li><b>After</b> = 1 more. <b>Before</b> = 1 less. <b>Between</b> = in the middle.</li>
+    <li>To compare, look at the <b>tens</b> first, then the <b>ones</b>.</li>
+    <li>The sign &gt; opens toward the <b>greater</b> number.</li>
+    <li>Ordering: smallest to greatest goes <b>up</b>. Greatest to smallest goes <b>down</b>.</li>
+  </ul>
+  <div class="center"><a href="#quiz"><button class="btn">Ready? Start the quiz ▶</button></a></div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="qwrap">
+    <div class="card" id="qcard"></div>
+  </div>
+</section>
+
+</main>
+<footer>Numbers to 20 · Grade 1 Maths (Singapore syllabus)</footer>
 
 <script>
-const WP="Word Problem", FL="Facts within 20", OE="Odd and Even", AR="Groups and Arrays";
-const Q=[
-/* ---------- Word problems within 100 ---------- */
-{t:WP,q:"Maya has 45 stickers. Her friend gives her 28 more. How many stickers does Maya have now?",a:"73",w:["63","17","83"],e:"45 + 28 = 73. Add the ones (5 + 8 = 13), then the tens plus the 1 you carried."},
-{t:WP,q:"A bus has 62 children. At the school, 37 children get off. How many children are still on the bus?",a:"25",w:["35","99","15"],e:"62 − 37 = 25. You need to regroup a ten to take 7 from 2."},
-{t:WP,q:"Sam read 34 pages on Monday and 29 pages on Tuesday. How many pages did he read in all?",a:"63",w:["53","65","62"],e:"34 + 29 = 63. 4 + 9 = 13, so write 3 and carry 1 ten."},
-{t:WP,q:"A shop has 80 apples. It sells 46 of them. How many apples are left?",a:"34",w:["44","126","36"],e:"80 − 46 = 34. Take 4 tens and 6 ones away from 8 tens."},
-{t:WP,q:"Tom has 27 marbles. Lily has 15 more marbles than Tom. How many marbles does Lily have?",a:"42",w:["12","32","41"],e:"\"15 more than\" means add: 27 + 15 = 42."},
-{t:WP,q:"There are 53 birds in a tree. Some fly away and 21 birds stay. How many birds flew away?",a:"32",w:["74","42","34"],e:"53 − 21 = 32 birds flew away."},
-{t:WP,q:"Ben had some crayons. He got 18 more and now has 50 crayons. How many crayons did Ben have at first?",a:"32",w:["68","42","38"],e:"? + 18 = 50, so 50 − 18 = 32."},
-{t:WP,q:"Ava scored 36 points in a game. Noah scored 48 points. How many more points did Noah score than Ava?",a:"12",w:["84","22","14"],e:"Find the difference: 48 − 36 = 12."},
-{t:WP,q:"A party has 19 red balloons, 24 blue balloons and 17 green balloons. How many balloons are there in all?",a:"60",w:["50","70","59"],e:"19 + 24 = 43, then 43 + 17 = 60."},
-{t:WP,q:"A library has 90 books. It lends out 35 books on Friday and 20 more on Saturday. How many books are left?",a:"35",w:["55","70","45"],e:"90 − 35 = 55, then 55 − 20 = 35."},
-{t:WP,q:"A farm has 64 cows and 29 sheep. How many fewer sheep than cows are there?",a:"35",w:["93","45","25"],e:"\"Fewer\" compares two numbers: 64 − 29 = 35."},
-{t:WP,q:"Zoe has 25 dollars. She earns 25 more dollars and then spends 18 dollars. How many dollars does she have now?",a:"32",w:["50","68","43"],e:"25 + 25 = 50, then 50 − 18 = 32."},
-{t:WP,q:"Pam has 71 cards. She gives some away and has 46 cards left. How many cards did she give away?",a:"25",w:["117","35","24"],e:"71 − 46 = 25 cards were given away."},
-{t:WP,q:"One class has 38 students and another class has 45 students. How many students are in the two classes together?",a:"83",w:["73","93","87"],e:"38 + 45 = 83. 8 + 5 = 13, so carry 1 ten."},
+var W=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty"];
 
-/* ---------- Facts within 20 ---------- */
-{t:FL,q:"8 + 7 = ?",a:"15",w:["14","16","13"],e:"Make a ten: 8 + 2 = 10, then 10 + 5 = 15."},
-{t:FL,q:"13 − 6 = ?",a:"7",w:["8","9","19"],e:"13 − 3 = 10, then 10 − 3 = 7."},
-{t:FL,q:"9 + 8 = ?",a:"17",w:["16","18","15"],e:"9 + 1 = 10, then 10 + 7 = 17."},
-{t:FL,q:"15 − 9 = ?",a:"6",w:["7","5","24"],e:"15 − 5 = 10, then 10 − 4 = 6."},
-{t:FL,q:"7 + 7 = ?",a:"14",w:["15","13","12"],e:"7 + 7 is a doubles fact. Double 7 is 14."},
-{t:FL,q:"16 − 8 = ?",a:"8",w:["7","9","24"],e:"8 + 8 = 16, so 16 − 8 = 8."},
-{t:FL,q:"9 + ? = 14. What is the missing number?",a:"5",w:["4","6","23"],e:"9 + 5 = 14. Count up from 9 to 14."},
-{t:FL,q:"17 − ? = 9. What is the missing number?",a:"8",w:["7","9","26"],e:"17 − 8 = 9, because 9 + 8 = 17."},
-{t:FL,q:"18 − 9 = ?",a:"9",w:["8","10","27"],e:"9 + 9 = 18, so 18 − 9 = 9."},
-{t:FL,q:"9 + 6 = 10 + ?. What number goes in the box?",a:"5",w:["6","4","16"],e:"Move 1 from the 6 to the 9: 9 + 6 = 10 + 5 = 15."},
-{t:FL,q:"6 + 7 = ?",a:"13",w:["12","14","11"],e:"Doubles plus one: 6 + 6 = 12, then 12 + 1 = 13."},
-{t:FL,q:"Which fact does NOT equal 12?",a:"8 + 5",w:["5 + 7","6 + 6","9 + 3"],e:"8 + 5 = 13. The others all equal 12."},
-{t:FL,q:"Finish the fact family:<br>7 + 8 = 15<br>15 − 7 = 8<br>15 − 8 = ?",a:"7",w:["15","8","23"],e:"15 − 8 = 7, because 7 + 8 = 15."},
+/* ---------- helpers ---------- */
+function blocks(t,o){
+  var h="";
+  for(var i=0;i<t;i++){h+='<span class="rod">'+'<i></i>'.repeat(10)+'</span>';}
+  for(var j=0;j<o;j++){h+='<span class="cube"></span>';}
+  return h;
+}
+function frames(n){
+  var h='<div class="frames">',left=n;
+  var count=n>10?2:1;
+  for(var f=0;f<count;f++){
+    var fill=Math.min(10,left);left-=fill;
+    h+='<div class="frame">';
+    for(var c=0;c<10;c++){h+='<b class="'+(c<fill?'f':'')+'"></b>';}
+    h+='</div>';
+  }
+  return h+'</div>';
+}
+function strip(from,to,opts){
+  opts=opts||{};var h="";
+  for(var i=from;i<=to;i++){
+    var cls="box"+(i>10?" u":"");
+    var txt=i;
+    if(opts.blank&&opts.blank.indexOf(i)>-1){cls="box blank";txt="?";}
+    if(opts.hi&&opts.hi.indexOf(i)>-1){cls="box hi";}
+    h+='<div class="'+cls+'">'+txt+'</div>';
+  }
+  return h;
+}
+function put(id,html){var e=document.getElementById(id);if(e)e.innerHTML=html;}
 
-/* ---------- Odd and even ---------- */
-{t:OE,q:"Which of these numbers is even?",a:"38",w:["17","23","45"],e:"38 ends in 8, so it can be split into two equal groups. It is even."},
-{t:OE,q:"Which of these numbers is odd?",a:"31",w:["14","26","40"],e:"31 ends in 1. When you pair them up, one is left over, so it is odd."},
-{t:OE,q:"Mia puts 13 shoes into pairs. What happens?",a:"One shoe is left over, so 13 is odd",w:["Every shoe has a partner, so 13 is even","Two shoes are left over, so 13 is odd","Every shoe has a partner, so 13 is odd"],e:"13 shoes make 6 pairs with 1 left over, so 13 is odd."},
-{t:OE,q:"Which addition sentence shows 16 as the sum of two equal numbers?",a:"8 + 8",w:["9 + 7","10 + 6","12 + 4"],e:"8 + 8 = 16. Two equal addends mean the number is even."},
-{t:OE,q:"Which list has only even numbers?",a:"12, 18, 24, 30",w:["2, 4, 7, 8","10, 16, 21, 22","6, 14, 19, 20"],e:"Even numbers end in 0, 2, 4, 6 or 8."},
-{t:OE,q:"Which list has only odd numbers?",a:"5, 11, 19, 27",w:["3, 9, 14, 21","7, 13, 22, 25","1, 6, 15, 33"],e:"Odd numbers end in 1, 3, 5, 7 or 9."},
-{t:OE,q:"Is 50 odd or even?",a:"Even, because it can be split into two equal groups",w:["Odd, because it ends in 0","Odd, because it is a big number","Even, because it ends in 5"],e:"50 = 25 + 25, so it is even. Numbers ending in 0 are always even."},
-{t:OE,q:"What is the next even number after 46?",a:"48",w:["47","50","56"],e:"Even numbers count by 2s: 46, 48, 50."},
-{t:OE,q:"What is the next odd number after 39?",a:"41",w:["40","42","43"],e:"Odd numbers count by 2s: 37, 39, 41."},
-{t:OE,q:"Which equation shows that 14 is an even number?",a:"7 + 7 = 14",w:["7 + 6 = 13","8 + 7 = 15","9 + 4 = 13"],e:"7 + 7 = 14 uses two equal addends, so 14 is even."},
-{t:OE,q:"Which number can NOT be made by adding two equal numbers?",a:"15",w:["12","18","20"],e:"15 is odd, so it can't be split into two equal groups. 6 + 6 = 12, 9 + 9 = 18 and 10 + 10 = 20."},
+/* ---------- lesson rendering ---------- */
+put("nl",strip(1,20));
+document.querySelectorAll("[data-dots]").forEach(function(el){
+  var n=+el.getAttribute("data-dots"),h="";
+  for(var i=0;i<n;i++)h+="<span></span>";
+  el.innerHTML=h;
+});
+(function(){
+  var rows="";
+  for(var n=11;n<=20;n++){
+    rows+="<tr><td class='big'>"+n+"</td><td><b>"+W[n]+"</b></td><td>"+(n<20?"10 + "+(n-10):"10 + 10")+"</td></tr>";
+  }
+  document.querySelector("#wordtable tbody").innerHTML=rows;
+})();
+put("frame14",frames(14));
+put("st15",strip(13,17,{hi:[15]}));
+put("st12",strip(10,15,{blank:[13]}));
+put("st20",strip(16,20,{blank:[18]}));
 
-/* ---------- Equal groups and arrays ---------- */
-{t:AR,q:"Which addition sentence matches 3 groups of 5?",a:"5 + 5 + 5",w:["3 + 3 + 3 + 3 + 3","3 + 5","5 + 5 + 5 + 5"],e:"3 groups of 5 means add 5 three times: 5 + 5 + 5 = 15."},
-{t:AR,q:"How many dots are in this array?<span class='arr'>🔴🔴🔴🔴<br>🔴🔴🔴🔴<br>🔴🔴🔴🔴</span>",a:"12",w:["7","9","16"],e:"3 rows of 4: 4 + 4 + 4 = 12."},
-{t:AR,q:"An array has 2 rows with 6 stars in each row. Which addition sentence matches it?",a:"6 + 6 = 12",w:["2 + 6 = 8","6 + 6 + 6 = 18","2 + 2 = 4"],e:"One 6 for each row: 6 + 6 = 12."},
-{t:AR,q:"There are 4 plates with 5 cookies on each plate. How many cookies are there in all?",a:"20",w:["9","16","25"],e:"5 + 5 + 5 + 5 = 20."},
-{t:AR,q:"How many apples are in this array?<span class='arr'>🍎🍎🍎<br>🍎🍎🍎<br>🍎🍎🍎</span>",a:"9",w:["6","12","8"],e:"3 rows of 3: 3 + 3 + 3 = 9."},
-{t:AR,q:"Which addition sentence matches 4 groups of 2?",a:"2 + 2 + 2 + 2 = 8",w:["4 + 2 = 6","2 + 2 + 2 = 6","2 + 2 + 2 + 2 + 2 = 10"],e:"4 groups of 2: write 2 four times. 2 + 2 + 2 + 2 = 8."},
-{t:AR,q:"An array has 2 rows and 5 columns. How many are there in all?",a:"10",w:["7","25","12"],e:"2 rows of 5: 5 + 5 = 10."},
-{t:AR,q:"Each row of an array has 3 objects. There are 4 rows. Which addition sentence matches?",a:"3 + 3 + 3 + 3",w:["4 + 3","3 + 3 + 3","4 + 4 + 4 + 4"],e:"One 3 for each of the 4 rows: 3 + 3 + 3 + 3 = 12."},
-{t:AR,q:"What is the total for 5 groups of 2?",a:"10",w:["7","12","25"],e:"2 + 2 + 2 + 2 + 2 = 10."},
-{t:AR,q:"An array has 2 equal rows of 8 squares. Which doubles fact tells the total?",a:"8 + 8 = 16",w:["8 + 2 = 10","2 + 2 + 2 + 2 = 8","8 + 8 + 8 = 24"],e:"2 equal rows of 8 is a doubles fact: 8 + 8 = 16."},
-{t:AR,q:"Ella has 6 bags with 2 apples in each bag. Which addition sentence shows the total number of apples?",a:"2 + 2 + 2 + 2 + 2 + 2",w:["6 + 2","2 + 2 + 2 + 2 + 2","6 + 6 + 6"],e:"6 bags with 2 apples each: write 2 six times. The total is 12."},
-{t:AR,q:"There are 10 dots in an array with 2 equal rows. How many dots are in each row?",a:"5",w:["8","12","20"],e:"5 + 5 = 10, so each row has 5 dots."}
+(function(){
+  var pills=document.getElementById("pills");
+  function show(n){
+    var t=Math.floor(n/10),o=n%10;
+    document.querySelectorAll("#pills button").forEach(function(b){b.classList.toggle("on",+b.textContent===n);});
+    put("explore",
+      "<div>"+blocks(t,o)+"</div>"+frames(n)+
+      "<table><tr><th>Tens</th><th>Ones</th></tr><tr><td class='big'>"+t+"</td><td class='big'>"+o+"</td></tr></table>"+
+      "<div class='eq'>"+n+" = "+t+(t===1?" ten":" tens")+" and "+o+(o===1?" one":" ones")+"</div>"+
+      "<div class='eq'>"+(o===0?"10 + 10 = 20":"10 + "+o+" = "+n)+"</div>"+
+      "<div class='eq' style='color:var(--orange)'>In words: "+W[n]+"</div>");
+  }
+  for(var n=10;n<=20;n++){
+    var b=document.createElement("button");b.textContent=n;
+    b.onclick=(function(k){return function(){show(k);};})(n);
+    pills.appendChild(b);
+  }
+  show(14);
+})();
+
+/* ---------- quiz data ---------- */
+function cnt(n,e,w){return {s:"Counting",q:"Count carefully. How many are there?",v:{k:"count",n:n,e:e},c:String(n),w:w.map(String),x:"Count each object one time. The last number you say is "+n+"."};}
+function tv(t,o,w){var n=t*10+o;return {s:"Tens and ones",q:"How many are there in all? Look at the tens and the ones.",v:{k:"tens",t:t,o:o},c:String(n),w:w.map(String),x:t+" ten and "+o+" ones: 10 + "+o+" = "+n+"."};}
+function Z(s,q,c,w,x){return {s:s,q:q,c:c,w:w,x:x};}
+
+var Q=[
+ /* Counting (10) */
+ cnt(12,"🍎",[10,11,13]),
+ cnt(15,"⭐",[14,16,17]),
+ cnt(17,"🐟",[14,15,16]),
+ cnt(14,"🎈",[12,13,15]),
+ cnt(19,"🍪",[17,18,20]),
+ cnt(16,"🐞",[13,15,17]),
+ cnt(11,"🌼",[9,10,12]),
+ cnt(20,"⚽",[10,18,19]),
+ cnt(13,"🚗",[11,12,14]),
+ cnt(18,"🍓",[15,17,19]),
+
+ /* Number words (6) */
+ Z("Number words","Which number is the word “sixteen”?","16",["6","15","18"],"Sixteen is 16: 1 ten and 6 ones. The number 6 is just “six”."),
+ Z("Number words","Which number is the word “thirteen”?","13",["3","12","14"],"Thirteen is 10 and 3 more, so it is 13."),
+ Z("Number words","Which number is the word “fourteen”?","14",["4","15","17"],"Fourteen is 10 and 4 more, so it is 14."),
+ Z("Number words","How do we write 12 in words?","twelve",["eleven","twenty","two"],"12 is “twelve”. “Twenty” is 20."),
+ Z("Number words","How do we write 20 in words?","twenty",["twelve","ten","two"],"20 is “twenty”. “Twelve” is 12."),
+ Z("Number words","How do we write 18 in words?","eighteen",["eight","eighty","seventeen"],"18 is “eighteen”. “Eight” is only 8."),
+
+ /* Tens and ones (12) */
+ Z("Tens and ones","14 is 1 ten and how many ones?","4",["1","14","5"],"14 = 10 + 4, so there are 4 ones."),
+ Z("Tens and ones","10 + ? = 17","7",["1","6","10"],"10 + 7 = 17, so the missing number is 7."),
+ Z("Tens and ones","1 ten and 8 ones makes which number?","18",["9","17","19"],"10 + 8 = 18."),
+ tv(1,6,[6,7,15]),
+ tv(1,3,[3,12,14]),
+ Z("Tens and ones","10 + 5 = ?","15",["5","14","16"],"10 + 5 = 15."),
+ Z("Tens and ones","How many tens are in 20?","2 tens",["1 ten","0 tens","20 tens"],"20 = 10 + 10, which is 2 tens and 0 ones."),
+ Z("Tens and ones","How many ones are in 11?","1 one",["11 ones","10 ones","0 ones"],"11 = 1 ten and 1 one."),
+ Z("Tens and ones","Which one shows 19?","1 ten and 9 ones",["9 tens and 1 one","1 ten and 8 ones","2 tens and 9 ones"],"19 = 10 + 9, which is 1 ten and 9 ones."),
+ Z("Tens and ones","Ten ones are the same as…","1 ten",["1 one","10 tens","2 tens"],"We bundle 10 ones to make 1 ten."),
+ Z("Tens and ones","Which number is 2 tens and 0 ones?","20",["2","12","10"],"2 tens is 10 + 10 = 20."),
+ Z("Tens and ones","There are 10 beans in a cup and 3 beans on the table. How many beans are there?","13",["7","12","14"],"10 + 3 = 13 beans."),
+
+ /* Before, after, between (8) */
+ Z("Before, after, between","Which number comes just after 15?","16",["14","17","5"],"After means 1 more. 15 + 1 = 16."),
+ Z("Before, after, between","Which number comes just before 12?","11",["13","10","2"],"Before means 1 less. 12 − 1 = 11."),
+ Z("Before, after, between","Which number is between 17 and 19?","18",["16","20","17"],"18 is in the middle of 17 and 19."),
+ Z("Before, after, between","Find the missing number: 11, 12, __, 14","13",["15","10","16"],"The numbers go up by 1. After 12 comes 13."),
+ Z("Before, after, between","Find the missing number: 16, __, 18, 19","17",["15","20","7"],"16, 17, 18, 19. The missing number is 17."),
+ Z("Before, after, between","Which number comes just after 19?","20",["18","10","9"],"After 19 comes 20."),
+ Z("Before, after, between","Find the missing number: 13, 14, 15, __","16",["17","14","18"],"The next number after 15 is 16."),
+ Z("Before, after, between","Count backwards: 20, 19, 18, __","17",["16","19","15"],"Counting back, each number is 1 less. 18 − 1 = 17."),
+
+ /* Comparing (10) */
+ Z("Comparing","Which is the greatest number?","18",["13","11","16"],"18 has the most ones among the numbers with 1 ten, so 18 is greatest."),
+ Z("Comparing","Which is the smallest number?","12",["15","19","14"],"All have 1 ten. Compare the ones: 2 is the least, so 12 is smallest."),
+ Z("Comparing","Look at 16 and 14. Which sentence is true?","16 is greater than 14",["16 is less than 14","16 is the same as 14"],"Both have 1 ten. 6 ones is more than 4 ones, so 16 > 14."),
+ Z("Comparing","Which number is less than 12?","9",["13","14","17"],"9 has 0 tens, so it is less than 12, which has 1 ten."),
+ Z("Comparing","Which number is greater than 15?","18",["5","14","15"],"18 has 8 ones and 15 has 5 ones, so 18 > 15. The number 5 is much smaller."),
+ Z("Comparing","Tom has 13 stickers and Ann has 18 stickers. Who has fewer stickers?","Tom",["Ann","They have the same number"],"13 is less than 18, so Tom has fewer."),
+ Z("Comparing","Which number is 1 more than 14?","15",["13","16","10"],"1 more than 14 is 14 + 1 = 15."),
+ Z("Comparing","Which number is 1 less than 20?","19",["18","10","2"],"1 less than 20 is 19."),
+ Z("Comparing","Which sentence is TRUE?","17 is greater than 15",["12 is greater than 19","11 is greater than 16","20 is less than 18"],"17 and 15 both have 1 ten, and 7 ones is more than 5 ones."),
+ Z("Comparing","Which sign makes it true?  9 __ 13","<",[">","="],"9 has 0 tens and 13 has 1 ten, so 9 < 13."),
+
+ /* Ordering (8) */
+ Z("Ordering","Order from smallest to greatest: 15, 11, 19, 13","11, 13, 15, 19",["19, 15, 13, 11","11, 15, 13, 19","13, 11, 15, 19"],"Start with the smallest (11) and end with the greatest (19)."),
+ Z("Ordering","Order from greatest to smallest: 12, 18, 14, 20","20, 18, 14, 12",["12, 14, 18, 20","20, 14, 18, 12","18, 20, 14, 12"],"Start with the greatest (20) and go down to the smallest (12)."),
+ Z("Ordering","Which row is in order from smallest to greatest?","9, 12, 15, 17",["12, 9, 15, 17","17, 15, 12, 9","9, 15, 12, 17"],"9 < 12 < 15 < 17, so this row goes up in the right order."),
+ Z("Ordering","Which is the 2nd smallest number: 18, 11, 15, 13?","13",["11","15","18"],"In order: 11, 13, 15, 18. The 2nd smallest is 13."),
+ Z("Ordering","Order from greatest to smallest: 8, 17, 11, 14","17, 14, 11, 8",["8, 11, 14, 17","17, 11, 14, 8","17, 14, 8, 11"],"17 is greatest, then 14, then 11, and 8 is smallest."),
+ Z("Ordering","Which is the 2nd greatest number: 13, 19, 16, 11?","16",["19","13","11"],"Greatest to smallest: 19, 16, 13, 11. The 2nd greatest is 16."),
+ Z("Ordering","Order from smallest to greatest: 20, 16, 9, 12","9, 12, 16, 20",["12, 9, 16, 20","20, 16, 12, 9","9, 16, 12, 20"],"9 has no tens so it is the smallest. Then 12, 16 and 20."),
+ Z("Ordering","The numbers go from smallest to greatest. Which number is missing?  12, 14, __, 19","16",["13","20","11"],"The missing number must be greater than 14 and less than 19. Only 16 fits."),
+
+ /* Patterns (6) */
+ Z("Patterns","What comes next?  11, 12, 13, 14, __","15",["16","14","10"],"The rule is +1. 14 + 1 = 15."),
+ Z("Patterns","Count by 2s: 2, 4, 6, __, 10","8",["7","9","12"],"The rule is +2. 6 + 2 = 8."),
+ Z("Patterns","Count by 2s: 10, 12, 14, __, 18","16",["15","17","20"],"The rule is +2. 14 + 2 = 16."),
+ Z("Patterns","Count by 5s: 5, 10, __, 20","15",["14","16","12"],"The rule is +5. 10 + 5 = 15."),
+ Z("Patterns","Count in tens: 0, 10, __","20",["11","12","15"],"The rule is +10. 10 + 10 = 20."),
+ Z("Patterns","Count back by 2s: 20, 18, 16, __, 12","14",["15","13","10"],"The rule is −2. 16 − 2 = 14.")
 ];
 
-/* ---------- Quiz engine ---------- */
-const $=id=>document.getElementById(id);
-function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+/* ---------- quiz engine ---------- */
+var list=[],idx=0,score=0,missed=[],secStats={},locked=false;
+var card=document.getElementById("qcard");
 
-let order,idx,score,missed,answered;
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 
-function start(){
-  order=shuffle(Q);idx=0;score=0;missed=[];
-  $("start").classList.add("hidden");$("end").classList.add("hidden");$("play").classList.remove("hidden");
-  show();
+function intro(){
+  card.innerHTML="<div class='center'><h2>Numbers to 20 Quiz</h2><p class='sub'>"+Q.length+" questions · tap the best answer · you will see why after each one</p>"+
+   "<div style='font-size:3rem'>🎯</div><button class='btn' onclick='startQuiz(Q)'>Start the quiz</button></div>";
 }
-
-function show(){
-  answered=false;
-  const item=order[idx];
-  $("count").textContent="Question "+(idx+1)+" of "+order.length;
-  $("score").textContent="⭐ "+score;
-  $("fill").style.width=(idx/order.length*100)+"%";
-  $("topic").textContent=item.t;
-  $("q").innerHTML=item.q;
-  $("fb").className="fb";$("fb").innerHTML="";
-  $("next").style.display="none";
-  $("nextBtn").textContent=idx===order.length-1?"See my score 🏆":"Next ➜";
-  const box=$("opts");box.innerHTML="";
-  shuffle([item.a,...item.w]).forEach(text=>{
-    const b=document.createElement("button");
-    b.className="opt";b.textContent=text;
-    b.onclick=()=>pick(b,text===item.a);
-    box.appendChild(b);
-  });
+function startQuiz(l){
+  list=l;idx=0;score=0;missed=[];secStats={};
+  showQ();
 }
-
-function pick(btn,ok){
-  if(answered)return;answered=true;
-  const item=order[idx];
-  document.querySelectorAll(".opt").forEach(b=>{
+function visual(v){
+  if(!v)return "";
+  if(v.k==="count"){var h="";for(var i=0;i<v.n;i++)h+=v.e;return "<div class='vis'><div class='em'>"+h+"</div></div>";}
+  if(v.k==="tens"){return "<div class='vis'>"+blocks(v.t,v.o)+"</div>";}
+  return "";
+}
+function showQ(){
+  locked=false;
+  var q=list[idx];
+  q.opts=shuffle([q.c].concat(q.w));
+  var pct=Math.round(idx/list.length*100);
+  var h="<div class='meta'><span>Question "+(idx+1)+" of "+list.length+"</span><span>Score: "+score+"</span></div>"+
+        "<div class='bar'><div style='width:"+pct+"%'></div></div>"+
+        "<span class='sect'>"+q.s+"</span><div class='qtext'>"+q.q+"</div>"+visual(q.v)+"<div class='opts'>";
+  q.opts.forEach(function(o,i){h+="<button class='opt' data-i='"+i+"'>"+o+"</button>";});
+  h+="</div><div class='fb' id='fb'></div><div id='nx'></div>";
+  card.innerHTML=h;
+  card.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){pick(b);};});
+}
+function pick(btn){
+  if(locked)return;locked=true;
+  var q=list[idx],chosen=q.opts[+btn.getAttribute("data-i")],right=chosen===q.c;
+  var st=secStats[q.s]||(secStats[q.s]={r:0,t:0});st.t++;
+  card.querySelectorAll(".opt").forEach(function(b){
     b.disabled=true;
-    if(b.textContent===item.a)b.classList.add("right");
+    if(q.opts[+b.getAttribute("data-i")]===q.c)b.classList.add("ok");
   });
-  if(ok){score++;$("fb").className="fb ok";$("fb").innerHTML="✅ <b>Great job!</b> "+item.e}
-  else{btn.classList.add("wrong");missed.push(item);$("fb").className="fb no";$("fb").innerHTML="❌ <b>Not quite.</b> The answer is <b>"+item.a+"</b>. "+item.e}
-  $("score").textContent="⭐ "+score;
-  $("next").style.display="block";
+  if(right){score++;st.r++;}else{btn.classList.add("no");missed.push(q);}
+  var fb=document.getElementById("fb");
+  fb.className="fb "+(right?"ok":"no");
+  fb.innerHTML="<b>"+(right?"✔ Correct!":"✖ Not quite. The answer is "+q.c+".")+"</b><br>"+q.x;
+  var last=idx===list.length-1;
+  document.getElementById("nx").innerHTML="<button class='btn' id='nb'>"+(last?"See my results":"Next question ▶")+"</button>";
+  document.getElementById("nb").onclick=function(){idx++;if(idx>=list.length)results();else showQ();};
 }
-
-function next(){
-  idx++;
-  if(idx>=order.length)finish();else show();
-}
-
-function finish(){
-  $("play").classList.add("hidden");$("end").classList.remove("hidden");
-  const n=order.length,pct=Math.round(score/n*100);
-  $("finalScore").textContent=score+" / "+n;
-  $("finalMsg").textContent=pct>=90?"Superstar! Amazing work! 🌟":pct>=75?"Great job! Keep it up! 👏":pct>=50?"Good effort! A little more practice will help. 💪":"Nice try! Practise the questions below and play again. 😊";
-  const wrap=$("reviewWrap"),rev=$("rev");rev.innerHTML="";
+function results(){
+  var total=list.length,pct=Math.round(score/total*100);
+  var msg=pct>=90?"Outstanding! You really know Numbers to 20! 🌟":pct>=75?"Great work! Just a little more practice. 👏":pct>=50?"Good try! Read the lesson again and have another go. 💪":"Keep going! Read the lesson slowly, then try again. 🌱";
+  var h="<div class='center'><h2>Quiz complete</h2><div class='score'>"+score+" / "+total+"</div><p><b>"+pct+"%</b> · "+msg+"</p></div>";
+  h+="<h3>By topic</h3><table><tr><th>Topic</th><th>Correct</th></tr>";
+  Object.keys(secStats).forEach(function(k){h+="<tr><td>"+k+"</td><td>"+secStats[k].r+" / "+secStats[k].t+"</td></tr>";});
+  h+="</table>";
   if(missed.length){
-    wrap.classList.remove("hidden");
-    missed.forEach(m=>{const li=document.createElement("li");li.innerHTML=m.q+"<br><b>Answer: "+m.a+"</b> — "+m.e;rev.appendChild(li)});
-  }else wrap.classList.add("hidden");
+    h+="<h3>Questions to review ("+missed.length+")</h3>";
+    missed.forEach(function(q){h+="<div class='miss'><b>"+q.q+"</b><br>Answer: <b style='color:var(--green)'>"+q.c+"</b> · "+q.x+"</div>";});
+  }
+  h+="<div class='center'>";
+  if(missed.length)h+="<button class='btn' id='rm'>Try the missed ones again</button>";
+  h+="<button class='btn alt' id='ra'>Restart all "+Q.length+"</button></div>";
+  card.innerHTML=h;
+  var rm=document.getElementById("rm");if(rm)rm.onclick=function(){startQuiz(missed.slice());};
+  document.getElementById("ra").onclick=function(){startQuiz(Q);};
+  card.scrollIntoView({behavior:"smooth"});
 }
-
-$("startBtn").onclick=start;
-$("nextBtn").onclick=next;
-$("againBtn").onclick=start;
+intro();
 </script>
 </body>
 </html>
