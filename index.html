@@ -2,198 +2,202 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Numbers to 20 Quiz – 50 Questions</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waves and Energy Quiz: Grade 6 Science</title>
 <style>
-:root{--blue:#2563eb;--lblue:#dbeafe;--orange:#f97316;--lorange:#ffedd5;--green:#16a34a;--lgreen:#dcfce7;--red:#dc2626;--lred:#fee2e2;--ink:#1e293b;--mut:#64748b;--bg:#f8fafc;--line:#e2e8f0}
+:root{--bg:#eef6fb;--card:#ffffff;--ink:#13293d;--mute:#51697e;--line:#c9dbe8;--brand:#0b6e99;--brand-ink:#ffffff;--ok:#1b7f4b;--okbg:#e2f5ea;--bad:#b3261e;--badbg:#fdeae8;--accent:#f2a900}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1b27;--card:#14293a;--ink:#eaf3fa;--mute:#9db5c7;--line:#2a4559;--brand:#4fb8e6;--brand-ink:#08202e;--ok:#6fdc9c;--okbg:#12362a;--bad:#ff9a92;--badbg:#3d1d1b;--accent:#f2b933}}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:18px}
-header{background:linear-gradient(135deg,#f97316,#db2777);color:#fff;text-align:center;padding:36px 20px 30px}
-header h1{margin:0 0 4px;font-size:2.1rem}
-header p{margin:0;opacity:.95}
-.badge{display:inline-block;background:rgba(255,255,255,.22);padding:4px 14px;border-radius:99px;font-size:.85rem;margin-bottom:10px}
-main{max-width:820px;margin:0 auto;padding:18px 14px 50px}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 2px 8px rgba(15,23,42,.05)}
-h2{margin:0 0 6px}
-h3{margin:20px 0 8px;color:var(--blue)}
-.sub{color:var(--mut);margin:0 0 12px}
-.center{text-align:center}
-.bar{height:12px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:10px 0 4px}
-.bar div{height:100%;width:0;background:linear-gradient(90deg,#f97316,#db2777);transition:width .3s}
-.meta{display:flex;justify-content:space-between;font-size:.9rem;color:var(--mut);font-weight:600}
-.sect{display:inline-block;background:var(--lorange);color:#c2410c;padding:2px 12px;border-radius:99px;font-size:.8rem;font-weight:700;margin:14px 0 6px}
-.qtext{font-size:1.3rem;font-weight:700;margin:6px 0 10px}
-.vis{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;min-height:50px}
-.vis .em{font-size:1.9rem;line-height:1.3}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-@media(max-width:560px){.opts{grid-template-columns:1fr}body{font-size:17px}header h1{font-size:1.7rem}}
-.opt{font:inherit;font-weight:700;font-size:1.1rem;text-align:left;padding:14px 16px;border:2px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;color:var(--ink)}
-.opt:hover:not(:disabled){border-color:var(--orange);background:#fff7ed}
-.opt.ok{background:var(--lgreen);border-color:var(--green)}
-.opt.no{background:var(--lred);border-color:var(--red)}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.5;min-height:100vh}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:2rem;line-height:1.15;margin:8px 0 6px;letter-spacing:-.01em}
+h2{font-size:1.25rem;line-height:1.35;margin:0 0 16px}
+p{margin:0 0 14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px}
+.wave{display:block;width:100%;height:56px;margin:0 0 6px}
+.mute{color:var(--mute)}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.modes{display:grid;gap:10px;margin-top:18px}
+.mode{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;background:var(--card);border:2px solid var(--brand);border-radius:12px;padding:14px 16px;font-weight:700}
+.mode small{display:block;font-weight:400;color:var(--mute)}
+.mode:hover{background:var(--brand);color:var(--brand-ink)}
+.mode:hover small{color:var(--brand-ink)}
+.top{display:flex;justify-content:space-between;font-size:.95rem;color:var(--mute);margin-bottom:8px}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;width:0;background:var(--brand);transition:width .3s}
+.tag{display:inline-block;font-size:.85rem;font-weight:700;color:var(--brand);margin-bottom:6px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-size:1.05rem}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
 .opt:disabled{cursor:default}
-.fb{margin-top:14px;padding:12px 16px;border-radius:12px;display:none}
-.fb.ok{background:var(--lgreen);display:block}.fb.no{background:var(--lred);display:block}
-.btn{font:inherit;font-weight:800;background:var(--orange);color:#fff;border:0;border-radius:12px;padding:12px 26px;cursor:pointer;margin-top:14px}
-.btn.alt{background:#fff;color:var(--orange);border:2px solid var(--orange);margin-left:8px}
-.score{font-size:3rem;font-weight:900;color:var(--orange);text-align:center}
-table{border-collapse:collapse;width:100%;margin:10px 0}
-th,td{border:1px solid var(--line);padding:8px 10px;text-align:center}
-th{background:#f1f5f9}
-.miss{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:.95rem}
-.rod{display:inline-flex;gap:2px;padding:3px;border:2px solid var(--blue);border-radius:6px;background:var(--lblue);margin:4px}
-.rod i{width:16px;height:16px;background:var(--blue);border-radius:3px;display:block}
-.cube{display:inline-block;width:16px;height:16px;background:var(--orange);border-radius:3px;margin:2px}
-.frames{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0}
-.frame{display:grid;grid-template-columns:repeat(5,30px);gap:3px;padding:5px;background:#e2e8f0;border-radius:8px}
-.frame b{width:30px;height:30px;background:#fff;border-radius:5px;display:block;position:relative}
-.frame b.f::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--blue)}
-.strip{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
-.box{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:10px;font-weight:800;background:var(--lblue);border:2px solid #93c5fd}
-.box.u{background:var(--lorange);border-color:#fdba74}
-.box.blank{background:#fff;border:2px dashed var(--green);color:var(--green)}
-footer{text-align:center;color:var(--mut);font-size:.85rem;padding:16px}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--bg);border-left:6px solid var(--brand)}
+.fb.ok{border-color:var(--ok)}.fb.bad{border-color:var(--bad)}
+.go{margin-top:16px;width:100%;background:var(--brand);color:var(--brand-ink);border:0;border-radius:12px;padding:14px;font-weight:700;font-size:1.05rem}
+.score{font-size:3rem;font-weight:800;line-height:1;margin:6px 0}
+.miss{border-top:1px solid var(--line);padding:12px 0}
+.miss b{display:block}
+.hide{display:none}
 </style>
 </head>
 <body>
-<header>
-  <div class="badge">Grade 1 · Singapore Maths · Topic 5</div>
-  <h1>Numbers to 20 Quiz</h1>
-  <p>50 new questions</p>
-</header>
-<main><div class="card" id="qcard"></div></main>
-<footer>Numbers to 20 · Quiz 2 · Grade 1 Maths (Singapore syllabus)</footer>
+<main>
+<svg class="wave" viewBox="0 0 600 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28 Q 37 -4 75 28 T 150 28 T 225 28 T 300 28 T 375 28 T 450 28 T 525 28 T 600 28" fill="none" stroke="var(--brand)" stroke-width="4" stroke-linecap="round"/></svg>
+
+<section id="start">
+  <h1>Waves and Energy Quiz</h1>
+  <p class="mute">Grade 6 science test prep. Transverse and longitudinal waves, plus the types of energy in everyday objects. You see the answer and a short explanation after every question.</p>
+  <div class="modes">
+    <button class="mode" data-m="all"><span>Full quiz<small>All questions, mixed order</small></span><span>50</span></button>
+    <button class="mode" data-m="w"><span>Waves only<small>Transverse, longitudinal, sound, light</small></span><span>26</span></button>
+    <button class="mode" data-m="e"><span>Energy only<small>Lamp, toaster, radio and more</small></span><span>24</span></button>
+  </div>
+</section>
+
+<section id="quiz" class="hide">
+  <div class="top"><span id="count"></span><span id="sc"></span></div>
+  <div class="bar"><i id="pb"></i></div>
+  <div class="card">
+    <span class="tag" id="tag"></span>
+    <h2 id="q"></h2>
+    <div class="opts" id="opts"></div>
+    <div class="fb hide" id="fb" role="status"></div>
+    <button class="go hide" id="next"></button>
+  </div>
+</section>
+
+<section id="end" class="hide">
+  <div class="card">
+    <p class="mute" id="endlabel">Your score</p>
+    <div class="score" id="final"></div>
+    <p id="msg"></p>
+    <div id="missed"></div>
+    <button class="go" id="again">Try again</button>
+    <button class="go" id="home" style="background:var(--card);color:var(--brand);border:2px solid var(--brand)">Back to start</button>
+  </div>
+</section>
+</main>
 
 <script>
-function blocks(t,o){var h="";for(var i=0;i<t;i++)h+='<span class="rod">'+'<i></i>'.repeat(10)+'</span>';for(var j=0;j<o;j++)h+='<span class="cube"></span>';return h;}
-function frames(n){var h='<div class="frames">',left=n,count=n>10?2:1;for(var f=0;f<count;f++){var fill=Math.min(10,left);left-=fill;h+='<div class="frame">';for(var c=0;c<10;c++)h+='<b class="'+(c<fill?'f':'')+'"></b>';h+='</div>';}return h+'</div>';}
-function strip(from,to,blank){var h='<div class="strip">';for(var i=from;i<=to;i++){var cls="box"+(i>10?" u":""),txt=i;if(i===blank){cls="box blank";txt="?";}h+='<div class="'+cls+'">'+txt+'</div>';}return h+'</div>';}
-
-/* ---------- question helpers ---------- */
-function fr(n,w){return {s:"Counting",q:"How many dots are there in the ten-frames?",v:{k:"frame",n:n},c:String(n),w:w.map(String),x:"A full ten-frame is 10. The extra dots are "+(n-10)+", so 10 + "+(n-10)+" = "+n+"."};}
-function cn(n,e,w){return {s:"Counting",q:"Count the pictures. How many are there?",v:{k:"count",n:n,e:e},c:String(n),w:w.map(String),x:"Count each picture once. The last number you say is "+n+"."};}
-function tv(t,o,w){var n=t*10+o;return {s:"Tens and ones",q:"How many are there in all? Count the tens and the ones.",v:{k:"tens",t:t,o:o},c:String(n),w:w.map(String),x:t+(t===1?" ten":" tens")+" and "+o+(o===1?" one":" ones")+": "+(o?"10 + "+o:"10 + 10")+" = "+n+"."};}
-function ms(a,b,m,w){return {s:"Before, after, between",q:"Which number is missing?",v:{k:"strip",a:a,b:b,m:m},c:String(m),w:w.map(String),x:"The numbers go up by 1 each time, so the missing number is "+m+"."};}
-function Z(s,q,c,w,x){return {s:s,q:q,c:c,w:w,x:x};}
-
-var Q=[
- /* Counting (8) */
- fr(13,[3,12,15]),
- cn(18,"🐸",[16,17,19]),
- fr(17,[7,15,16]),
- cn(12,"🍌",[11,13,14]),
- fr(11,[10,12,13]),
- cn(20,"🦋",[10,18,19]),
- fr(19,[9,17,18]),
- cn(16,"🎁",[14,15,17]),
-
- /* Number words (5) */
- Z("Number words","Which number is the word “nineteen”?","19",["9","10","17"],"Nineteen is 10 and 9 more, so it is 19."),
- Z("Number words","Which number is the word “eleven”?","11",["1","10","12"],"Eleven is 1 ten and 1 one, so it is 11."),
- Z("Number words","How do we write 15 in words?","fifteen",["fifty","five","fourteen"],"15 is “fifteen”. “Five” is only 5."),
- Z("Number words","How do we write 17 in words?","seventeen",["seven","seventy","sixteen"],"17 is “seventeen”. “Seven” is only 7."),
- Z("Number words","How do we write 14 in words?","fourteen",["forty","four","thirteen"],"14 is “fourteen”. “Four” is only 4."),
-
- /* Tens and ones (10) */
- tv(1,8,[8,9,17]),
- tv(1,5,[5,6,14]),
- tv(2,0,[2,10,12]),
- tv(1,1,[2,10,12]),
- Z("Tens and ones","17 is 1 ten and how many ones?","7",["6","10","17"],"17 = 10 + 7, so there are 7 ones."),
- Z("Tens and ones","Which number is 1 ten and 2 ones?","12",["21","11","3"],"1 ten is 10, and 2 ones more makes 12."),
- Z("Tens and ones","10 + 9 = ?","19",["9","18","20"],"10 + 9 = 19."),
- Z("Tens and ones","What number is 10 and 6 more?","16",["6","15","17"],"10 + 6 = 16."),
- Z("Tens and ones","I have 1 ten and 0 ones. What is my number?","10",["1","0","11"],"1 ten is 10, and 0 ones adds nothing. The number is 10."),
- Z("Tens and ones","Which one shows the number 13?","1 ten and 3 ones",["3 tens and 1 one","1 ten and 2 ones","2 tens and 3 ones"],"13 = 10 + 3, which is 1 ten and 3 ones."),
-
- /* Before, after, between (7) */
- Z("Before, after, between","Which number comes just after 12?","13",["11","14","10"],"After means 1 more. 12 + 1 = 13."),
- Z("Before, after, between","Which number comes just before 18?","17",["19","16","8"],"Before means 1 less. 18 − 1 = 17."),
- Z("Before, after, between","Which number is between 14 and 16?","15",["13","17","14"],"15 is in the middle of 14 and 16."),
- ms(11,16,14,[10,17,4]),
- ms(14,19,17,[7,20,13]),
- Z("Before, after, between","Count backwards: 17, 16, 15, __","14",["13","12","16"],"Counting back, each number is 1 less. 15 − 1 = 14."),
- Z("Before, after, between","Which number is between 11 and 13?","12",["10","14","13"],"12 comes after 11 and before 13."),
-
- /* Comparing (8) */
- Z("Comparing","Which number is greater: 8 or 14?","14",["8","They are the same"],"14 has 1 ten but 8 has no tens, so 14 is greater."),
- Z("Comparing","Which number is less: 19 or 16?","16",["19","They are the same"],"Both have 1 ten. 6 ones is less than 9 ones, so 16 is less."),
- Z("Comparing","Which sign makes it true?  12 __ 18","<",[">","="],"Both have 1 ten. 2 ones is less than 8 ones, so 12 < 18."),
- Z("Comparing","Which sign makes it true?  17 __ 11","&gt;",["&lt;","="],"Both have 1 ten. 7 ones is more than 1 one, so 17 > 11."),
- Z("Comparing","Which number is the greatest?  9, 11, 14, 7","14",["9","11","7"],"14 has 1 ten and the others have 0 or 1 ten with fewer ones. So 14 is greatest."),
- Z("Comparing","Which number is the smallest?  17, 13, 19, 15","13",["15","17","19"],"All have 1 ten. 3 ones is the fewest, so 13 is smallest."),
- Z("Comparing","Mia has 15 beads. Sam has 11 beads. Who has more beads?","Mia",["Sam","They have the same number"],"15 is greater than 11, so Mia has more."),
- Z("Comparing","Which number is 1 less than 16?","15",["17","6","14"],"1 less than 16 is 16 − 1 = 15."),
-
- /* Ordering (6) */
- Z("Ordering","Order from smallest to greatest: 14, 9, 18, 12","9, 12, 14, 18",["9, 14, 12, 18","18, 14, 12, 9","12, 9, 14, 18"],"9 is smallest, then 12, 14, and 18 is greatest."),
- Z("Ordering","Order from greatest to smallest: 11, 16, 19, 13","19, 16, 13, 11",["11, 13, 16, 19","19, 13, 16, 11","16, 19, 13, 11"],"19 is greatest, then 16, 13, and 11 is smallest."),
- Z("Ordering","Which is the 3rd smallest number?  16, 12, 19, 14","16",["12","14","19"],"In order: 12, 14, 16, 19. The 3rd smallest is 16."),
- Z("Ordering","Which row goes from greatest to smallest?","18, 15, 13, 10",["10, 13, 15, 18","18, 13, 15, 10","15, 18, 13, 10"],"18 > 15 > 13 > 10, so this row goes down in the right order."),
- Z("Ordering","The numbers go from smallest to greatest. Which number fits?  10, 13, __, 20","17",["11","12","20"],"The number must be greater than 13 and less than 20. Only 17 fits."),
- Z("Ordering","Order from smallest to greatest: 20, 7, 15, 11","7, 11, 15, 20",["11, 7, 15, 20","20, 15, 11, 7","7, 15, 11, 20"],"7 is smallest, then 11, 15, and 20 is greatest."),
-
- /* Patterns (6) */
- Z("Patterns","What comes next?  19, 18, 17, 16, __","15",["14","17","20"],"The rule is −1. 16 − 1 = 15."),
- Z("Patterns","Count by 2s: 4, 6, 8, __, 12","10",["9","11","14"],"The rule is +2. 8 + 2 = 10."),
- Z("Patterns","Count back by 2s: 18, 16, 14, __, 10","12",["13","11","8"],"The rule is −2. 14 − 2 = 12."),
- Z("Patterns","Count by 5s: 10, 15, __","20",["16","15","25"],"The rule is +5. 15 + 5 = 20."),
- Z("Patterns","Count back by 5s: 20, 15, 10, __","5",["0","6","15"],"The rule is −5. 10 − 5 = 5."),
- Z("Patterns","What is the rule?  5, 7, 9, 11","add 2",["add 1","add 3","take away 2"],"5 + 2 = 7, 7 + 2 = 9, 9 + 2 = 11. The rule is add 2.")
+// Format: [question, correct answer, wrong1, wrong2, wrong3, explanation]. First 26 = waves, last 24 = energy.
+const Q=[
+["What does a wave carry from one place to another?","Energy","Matter","Only water","Only air","Waves transfer energy without carrying the material along with them."],
+["In a transverse wave, the particles of the medium move…","Up and down, at right angles to the wave’s direction","Back and forth, in the same direction as the wave","Only in circles","They do not move at all","Transverse means the motion is perpendicular (at right angles) to the direction the wave travels."],
+["In a longitudinal wave, the particles of the medium move…","Back and forth, parallel to the wave’s direction","Up and down, at right angles to the wave","Only in circles","Straight away from the wave and never return","Longitudinal means the motion is parallel to the direction the wave travels."],
+["Which is an example of a transverse wave?","Shaking a rope up and down","Pushing and pulling a slinky","A sound wave in air","A clap of thunder","A rope shaken up and down makes crests and troughs, which is a transverse wave."],
+["Sound waves are…","Longitudinal waves","Transverse waves","Not waves at all","Always crests and troughs","Sound travels as compressions and rarefactions, so it is longitudinal."],
+["Light waves are…","Transverse waves","Longitudinal waves","Made of compressions","Made of rarefactions","Light is a transverse wave and it can even travel through empty space."],
+["What is the highest point of a transverse wave called?","Crest","Trough","Compression","Rarefaction","The crest is the top of a transverse wave."],
+["What is the lowest point of a transverse wave called?","Trough","Crest","Compression","Amplitude","The trough is the bottom of a transverse wave."],
+["In a longitudinal wave, what is the part where particles are squeezed close together?","Compression","Rarefaction","Crest","Trough","Compressions are crowded regions. Crest and trough belong to transverse waves."],
+["In a longitudinal wave, what is the part where particles are spread far apart?","Rarefaction","Compression","Crest","Amplitude","Rarefactions are the stretched-out, spread-apart regions."],
+["Wavelength is the distance between…","Two crests that are next to each other","A crest and the rest line","A wave and its source","The top and bottom of one wave","Wavelength is one full wave length, such as crest to the next crest."],
+["What is amplitude in a transverse wave?","The height from the rest position to a crest","The distance between two crests","The number of waves per second","The speed of the wave","Amplitude measures how far particles move from rest. Taller wave, bigger amplitude."],
+["What is frequency?","How many waves pass a point each second","How tall the wave is","How long one wave is","What the wave travels through","Frequency counts waves per second."],
+["What is the unit of frequency?","Hertz (Hz)","Meter (m)","Joule (J)","Degree (°)","One hertz means one wave per second."],
+["A wave with a bigger amplitude carries…","More energy","Less energy","The same energy as every wave","No energy","Bigger amplitude means the wave carries more energy."],
+["Which kind of wave can NOT travel through empty space?","Sound waves","Light waves","Radio waves","X-rays","Sound needs a medium (matter) to vibrate. Light does not."],
+["Why can astronauts not hear sound in space?","There is no air or other matter to carry the vibrations","Sound is too loud in space","Sound is a light wave","Space is too warm","With nothing to vibrate, sound cannot travel."],
+["Shaking one end of a rope up and down makes what kind of wave?","Transverse","Longitudinal","Compression","Echo","The rope moves up and down while the wave moves along it."],
+["Pushing and pulling a slinky along its length makes what kind of wave?","Longitudinal","Transverse","Crest wave","Light wave","The coils move parallel to the wave, forming compressions and rarefactions."],
+["In a longitudinal wave, the distance from one compression to the next compression is the…","Wavelength","Amplitude","Frequency","Trough","Just like crest to crest, compression to compression is one wavelength."],
+["What makes sound?","Vibrations","Light","Magnets","Heat only","Sound starts when something vibrates, like a guitar string or a speaker."],
+["A high-pitched sound has…","A high frequency","A low frequency","A tiny wavelength only","No frequency","Higher pitch means more vibrations per second."],
+["A louder sound has a wave with greater…","Amplitude","Wavelength","Crests only","Echoes","Loudness depends on amplitude. Pitch depends on frequency."],
+["Sound usually travels fastest through…","Solids","Liquids","Gases","A vacuum","Particles in solids are closest together, so vibrations pass quickly."],
+["An echo happens when sound waves…","Bounce off a surface","Turn into light","Get absorbed completely","Speed up in the air","Reflection means a wave bounces back."],
+["A pencil looks bent in a glass of water because light waves…","Bend (refract) as they pass from water to air","Turn into sound waves","Stop moving","Become longitudinal","Refraction is the bending of a wave when it enters a different material."],
+["A lamp (light bulb) changes electrical energy into…","Light and thermal (heat) energy","Sound and chemical energy","Only kinetic energy","Only chemical energy","A working lamp gives off light and warms up, so light plus thermal."],
+["A toaster changes electrical energy mainly into…","Thermal (heat) energy","Sound energy","Chemical energy","Magnetic energy","The heating wires get hot to toast the bread."],
+["A radio playing music changes electrical energy into…","Sound energy","Chemical energy","Thermal energy only","Potential energy","The speaker vibrates to make sound."],
+["A solar panel changes…","Light energy into electrical energy","Electrical energy into light","Thermal energy into sound","Sound energy into light","Solar panels collect sunlight and make electricity."],
+["A battery-powered flashlight starts with stored…","Chemical energy","Sound energy","Wind energy","Magnetic energy","The battery stores chemical energy, which becomes electrical, then light."],
+["A car engine changes the chemical energy in gasoline into…","Kinetic (motion) energy and thermal energy","Only light energy","Only sound energy","Solar energy","The car moves, and the engine also gets hot."],
+["A campfire changes chemical energy in wood into…","Thermal and light energy","Electrical energy only","Sound energy only","Potential energy only","Burning wood gives off heat and light."],
+["An electric fan changes electrical energy mainly into…","Kinetic (motion) energy","Chemical energy","Light energy","Nuclear energy","The motor spins the blades, so it is motion energy."],
+["Kinetic energy is the energy of…","Motion","Position or height","Heat only","Light only","Anything that moves has kinetic energy."],
+["Potential energy is…","Stored energy because of position or condition","The energy of a moving object","Energy that cannot change form","The same as sound energy","A book on a high shelf has stored (potential) energy."],
+["At the very top of a roller coaster hill, the cars have the most…","Potential energy","Kinetic energy","Sound energy","Chemical energy","High up means lots of stored energy, and the cars are moving slowest."],
+["At the bottom of the roller coaster hill, the cars have the most…","Kinetic energy","Potential energy","Chemical energy","Electrical energy","Stored energy has turned into motion, so speed is highest."],
+["The law of conservation of energy says energy…","Cannot be created or destroyed, only changed from one form to another","Is always destroyed when used","Can be made from nothing","Stays in only one form","Energy changes form, but the total amount stays the same."],
+["Thermal energy naturally moves from…","A hotter object to a cooler object","A cooler object to a hotter object","Nowhere","Only into light","Heat flows from hot to cold until the temperatures match."],
+["When you eat an apple, the energy stored in it is…","Chemical energy","Sound energy","Electrical energy","Magnetic energy","Food stores chemical energy that your body uses."],
+["A doorbell changes electrical energy into…","Sound energy","Chemical energy","Potential energy","Light energy only","The bell or speaker vibrates to make the ding-dong sound."],
+["An electric stove burner changes electrical energy into…","Thermal (heat) energy","Sound energy","Chemical energy","Elastic energy","The burner glows and heats the pot."],
+["Plants use sunlight to make food. This changes light energy into…","Chemical energy","Sound energy","Kinetic energy only","Magnetic energy","Photosynthesis stores light energy as chemical energy in sugars."],
+["A stretched rubber band has…","Potential (stored) energy","No energy","Only sound energy","Only light energy","Stretching stores energy that is released when it snaps back."],
+["Why does a light bulb feel warm after it has been on for a while?","Some electrical energy changes into thermal energy","The bulb makes cold","Light is always hot","The bulb stores chemical energy","Not all electrical energy becomes light. Some turns into heat."],
+["A television changes electrical energy into…","Light and sound energy","Only chemical energy","Only potential energy","Wind energy","The screen glows and the speakers make sound."],
+["A wind turbine changes…","Kinetic energy of wind into electrical energy","Light energy into sound","Chemical energy into wind","Electrical energy into wind","Moving air spins the blades, and a generator makes electricity."],
+["Thermal energy is related to…","How fast the tiny particles in a substance are moving","The color of an object","The shape of an object","How tall an object is","Faster-moving particles mean more thermal energy and a higher temperature."],
+["A microwave oven heats your food. Its main energy change is electrical energy into…","Thermal energy","Chemical energy","Potential energy","Sound energy only","The oven uses electricity to make waves that warm the food."]
 ];
 
-/* ---------- engine ---------- */
-var list=[],idx=0,score=0,missed=[],secStats={},locked=false;
-var card=document.getElementById("qcard");
-function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
-function intro(){
-  card.innerHTML="<div class='center'><h2>Ready for 50 new questions?</h2><p class='sub'>Counting · number words · tens and ones · before and after · comparing · ordering · patterns</p><div style='font-size:3rem'>🚀</div><button class='btn' onclick='startQuiz(Q)'>Start the quiz</button></div>";
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let mode="all",deck=[],i=0,score=0,wrong=[],answered=false;
+
+function pool(m){const idx=Q.map((_,k)=>k);return m==="w"?idx.slice(0,26):m==="e"?idx.slice(26):idx}
+function show(id){["start","quiz","end"].forEach(s=>$(s).classList.toggle("hide",s!==id));window.scrollTo(0,0)}
+function begin(m){mode=m;deck=shuffle(pool(m));i=0;score=0;wrong=[];show("quiz");ask()}
+
+function ask(){
+  answered=false;
+  const k=deck[i],q=Q[k];
+  $("count").textContent="Question "+(i+1)+" of "+deck.length;
+  $("sc").textContent="Score: "+score;
+  $("pb").style.width=(i/deck.length*100)+"%";
+  $("tag").textContent=k<26?"Waves":"Energy";
+  $("q").textContent=q[0];
+  $("fb").classList.add("hide");$("next").classList.add("hide");
+  const box=$("opts");box.innerHTML="";
+  shuffle([q[1],q[2],q[3],q[4]]).forEach(t=>{
+    const b=document.createElement("button");
+    b.className="opt";b.textContent=t;
+    b.onclick=()=>pick(b,t,q,k);
+    box.appendChild(b);
+  });
 }
-function startQuiz(l){list=l;idx=0;score=0;missed=[];secStats={};showQ();}
-function visual(v){
-  if(!v)return "";
-  if(v.k==="count"){var h="";for(var i=0;i<v.n;i++)h+=v.e;return "<div class='vis'><div class='em'>"+h+"</div></div>";}
-  if(v.k==="tens")return "<div class='vis'>"+blocks(v.t,v.o)+"</div>";
-  if(v.k==="frame")return "<div class='vis'>"+frames(v.n)+"</div>";
-  if(v.k==="strip")return "<div class='vis'>"+strip(v.a,v.b,v.m)+"</div>";
-  return "";
+
+function pick(btn,t,q,k){
+  if(answered)return;answered=true;
+  const right=t===q[1];
+  document.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(o.textContent===q[1])o.classList.add("ok")});
+  if(right)score++;else{btn.classList.add("bad");wrong.push(k)}
+  const fb=$("fb");
+  fb.className="fb "+(right?"ok":"bad");
+  fb.textContent=(right?"Correct! ":"Not quite. The answer is: "+q[1]+". ")+q[5];
+  $("sc").textContent="Score: "+score;
+  $("next").textContent=i===deck.length-1?"See my score":"Next question";
+  $("next").classList.remove("hide");
+  $("next").focus();
 }
-function showQ(){
-  locked=false;var q=list[idx];q.opts=shuffle([q.c].concat(q.w));
-  var pct=Math.round(idx/list.length*100);
-  var h="<div class='meta'><span>Question "+(idx+1)+" of "+list.length+"</span><span>Score: "+score+"</span></div><div class='bar'><div style='width:"+pct+"%'></div></div><span class='sect'>"+q.s+"</span><div class='qtext'>"+q.q+"</div>"+visual(q.v)+"<div class='opts'>";
-  q.opts.forEach(function(o,i){h+="<button class='opt' data-i='"+i+"'>"+o+"</button>";});
-  h+="</div><div class='fb' id='fb'></div><div id='nx'></div>";
-  card.innerHTML=h;
-  card.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){pick(b);};});
+
+function finish(){
+  show("end");
+  $("pb").style.width="100%";
+  const n=deck.length,p=Math.round(score/n*100);
+  $("final").textContent=score+" / "+n+" ("+p+"%)";
+  $("msg").textContent=p>=90?"Excellent! You are ready for the test.":p>=75?"Great work! Review the missed questions below and you will be set.":p>=50?"Good start. Go through the answers below, then try again.":"Keep practicing. Read each explanation below, then try again.";
+  const m=$("missed");m.innerHTML="";
+  if(wrong.length){
+    const h=document.createElement("h2");h.textContent="Review these ("+wrong.length+")";m.appendChild(h);
+    wrong.forEach(k=>{
+      const d=document.createElement("div");d.className="miss";
+      const b=document.createElement("b");b.textContent=Q[k][0];
+      const a=document.createElement("span");a.textContent="Answer: "+Q[k][1]+". "+Q[k][5];
+      d.appendChild(b);d.appendChild(a);m.appendChild(d);
+    });
+  }
 }
-function pick(btn){
-  if(locked)return;locked=true;
-  var q=list[idx],chosen=q.opts[+btn.getAttribute("data-i")],right=chosen===q.c;
-  var st=secStats[q.s]||(secStats[q.s]={r:0,t:0});st.t++;
-  card.querySelectorAll(".opt").forEach(function(b){b.disabled=true;if(q.opts[+b.getAttribute("data-i")]===q.c)b.classList.add("ok");});
-  if(right){score++;st.r++;}else{btn.classList.add("no");missed.push(q);}
-  var fb=document.getElementById("fb");fb.className="fb "+(right?"ok":"no");
-  fb.innerHTML="<b>"+(right?"✔ Correct!":"✖ Not quite. The answer is "+q.c+".")+"</b><br>"+q.x;
-  var last=idx===list.length-1;
-  document.getElementById("nx").innerHTML="<button class='btn' id='nb'>"+(last?"See my results":"Next question ▶")+"</button>";
-  document.getElementById("nb").onclick=function(){idx++;if(idx>=list.length)results();else showQ();};
-}
-function results(){
-  var total=list.length,pct=Math.round(score/total*100);
-  var msg=pct>=90?"Outstanding! You really know Numbers to 20! 🌟":pct>=75?"Great work! Just a little more practice. 👏":pct>=50?"Good try! Have another go. 💪":"Keep going! Practise a little each day. 🌱";
-  var h="<div class='center'><h2>Quiz complete</h2><div class='score'>"+score+" / "+total+"</div><p><b>"+pct+"%</b> · "+msg+"</p></div><h3>By topic</h3><table><tr><th>Topic</th><th>Correct</th></tr>";
-  Object.keys(secStats).forEach(function(k){h+="<tr><td>"+k+"</td><td>"+secStats[k].r+" / "+secStats[k].t+"</td></tr>";});
-  h+="</table>";
-  if(missed.length){h+="<h3>Questions to review ("+missed.length+")</h3>";missed.forEach(function(q){h+="<div class='miss'><b>"+q.q+"</b><br>Answer: <b style='color:var(--green)'>"+q.c+"</b> · "+q.x+"</div>";});}
-  h+="<div class='center'>";if(missed.length)h+="<button class='btn' id='rm'>Try the missed ones again</button>";
-  h+="<button class='btn alt' id='ra'>Restart all "+Q.length+"</button></div>";
-  card.innerHTML=h;
-  var rm=document.getElementById("rm");if(rm)rm.onclick=function(){startQuiz(missed.slice());};
-  document.getElementById("ra").onclick=function(){startQuiz(Q);};
-  card.scrollIntoView({behavior:"smooth"});
-}
-intro();
+
+$("next").onclick=()=>{if(i<deck.length-1){i++;ask()}else finish()};
+$("again").onclick=()=>begin(mode);
+$("home").onclick=()=>show("start");
+document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>begin(b.dataset.m));
 </script>
 </body>
 </html>
