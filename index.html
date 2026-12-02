@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter 6 Fractions Quiz</title>
+<title>Chapter 4 Multiplication Quiz</title>
 <style>
-:root{--bg:#f6f8fb;--card:#fff;--ink:#14213d;--mute:#5b6577;--line:#d5dbe6;--accent:#1d4ed8;--ok:#15803d;--okbg:#dcfce7;--bad:#b91c1c;--badbg:#fee2e2}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1624;--card:#18223a;--ink:#eef2fa;--mute:#9aa7bf;--line:#2c3a58;--accent:#6ea0ff;--ok:#4ade80;--okbg:#12361f;--bad:#f87171;--badbg:#3d1618}}
+:root{--bg:#f7f5fb;--card:#fff;--ink:#1f1633;--mute:#645b78;--line:#d9d3e6;--accent:#6d28d9;--ok:#15803d;--okbg:#dcfce7;--bad:#b91c1c;--badbg:#fee2e2}
+@media (prefers-color-scheme:dark){:root{--bg:#150f24;--card:#211838;--ink:#f1ecfb;--mute:#a79dc0;--line:#382c58;--accent:#a78bfa;--ok:#4ade80;--okbg:#12361f;--bad:#f87171;--badbg:#3d1618}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Trebuchet MS","Segoe UI",sans-serif;padding:16px}
 main{max-width:640px;margin:0 auto}
@@ -27,106 +27,101 @@ button{font:inherit;cursor:pointer;border-radius:10px}
 .opt.ok{border-color:var(--ok);background:var(--okbg)}
 .opt.no{border-color:var(--bad);background:var(--badbg)}
 .fb{min-height:1.6em;font-weight:700;margin:12px 0}
-.f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1;margin:0 3px;font-size:.92em}
-.f i{font-style:normal;padding:0 3px}.f i:first-child{border-bottom:2px solid currentColor}
 .score{font-size:3rem;font-weight:800;color:var(--accent)}
 ul{padding-left:20px}li{margin:8px 0}
 </style>
 </head>
 <body>
 <main>
-<h1>Chapter 6: Fractions Quiz</h1>
+<h1>Chapter 4: Multiplication Quiz</h1>
 <div id="app"></div>
 </main>
 <script>
 // [question, correct answer, [wrong answers]]
 const Q=[
-["1/3 = ?/12","4/12",["3/12","6/12","2/12"]],
-["Simplest form of 6/12","1/2",["2/3","1/3","3/4"]],
-["Simplest form of 6/9","2/3",["3/4","1/3","2/9"]],
-["Simplest form of 6/8","3/4",["2/3","1/2","3/8"]],
-["Simplest form of 6/15","2/5",["3/5","1/3","2/3"]],
-["Simplest form of 10/12","5/6",["2/3","4/5","5/12"]],
-["Simplest form of 21/42","1/2",["1/3","2/3","7/14"]],
-["Simplest form of 24/32","3/4",["2/3","4/5","6/8"]],
-["Simplest form of 42/56","3/4",["6/7","2/3","7/8"]],
-["Simplest form of 18/72","1/4",["1/3","1/6","3/12"]],
-["5/10 = 1/?","2",["5","3","10"]],
-["3/4 = 9/?","12",["8","16","9"]],
-["2/3 = 8/?","12",["9","10","16"]],
-["12/16 = 15/?","20",["18","24","19"]],
-["24/30 = ?/20","16",["12","18","15"]],
-["What is the missing fraction? 5/12, 1/2, ?, 2/3, 3/4","7/12",["3/5","5/8","11/12"]],
-["5/12 ○ 7/12","<",[">","="]],
-["5/12 ○ 5/9","<",[">","="]],
-["2/3 ○ 7/12",">",["<","="]],
-["3/5 ○ 9/16",">",["<","="]],
-["2/5 ○ 3/7","<",[">","="]],
-["6/13 ○ 1/2","<",[">","="]],
-["6/7 and ? make 1","1/7",["6/7","7/6","1/6"]],
-["Which fraction is closer to 1: 4/5 or 6/7?","6/7",["4/5","They are equally close"]],
-["7/8 ○ 3/4",">",["<","="]],
-["3/5 ○ 7/15",">",["<","="]],
-["4/7 ○ 8/9","<",[">","="]],
-["5/12 ○ 7/16","<",[">","="]],
-["15/16 ○ 10/11",">",["<","="]],
-["Which fractions are less than 1/2? 3/8, 8/11, 3/5, 5/16, 8/15, 5/12","3/8, 5/16, 5/12",["3/8, 8/11, 5/12","5/16, 8/15, 5/12","3/5, 8/15, 8/11"]],
-["Order from least to greatest: 5/6, 6/7, 3/5","3/5, 5/6, 6/7",["5/6, 6/7, 3/5","3/5, 6/7, 5/6","6/7, 5/6, 3/5"]],
-["Order from least to greatest: 8/9, 23/50, 12/13","23/50, 8/9, 12/13",["8/9, 23/50, 12/13","12/13, 8/9, 23/50","23/50, 12/13, 8/9"]],
-["Which fraction is closest to 1? 3/4, 1/2, 4/5, 5/6, 2/3","5/6",["3/4","4/5","2/3"]],
-["3 − 1/5 =","2 4/5",["2 1/5","3 1/5","2 3/5"]],
-["4 − 2/9 =","3 7/9",["3 2/9","4 2/9","3 8/9"]],
-["8 − 6/12 = (simplest form)","7 1/2",["7 6/12","8 1/2","7 1/6"]],
-["3 − 7/15 =","2 8/15",["2 7/15","3 8/15","2 1/2"]],
-["Express 15/4 as a mixed number","3 3/4",["3 1/4","4 3/4","3 3/5"]],
-["Express 23/9 as a mixed number","2 5/9",["2 4/9","3 5/9","2 1/3"]],
-["Aisha ran 1 3/4 miles. Paula ran 1 5/12 miles. Who ran farther?","Aisha",["Paula","They ran the same","Cannot tell"]],
-["Express 27/5 as a mixed number","5 2/5",["5 3/5","4 2/5","6 2/5"]],
-["Express 20/6 as a mixed number in simplest form","3 1/3",["3 2/6","3 1/6","2 1/3"]],
-["A 38 oz box of cereal has 8 servings. How many ounces are in each serving?","4 3/4",["4 1/4","4 6/8","5 3/4"]],
-["7 ÷ 5 =","1 2/5",["1 1/5","2/5","1 5/7"]],
-["3 ÷ 7 =","3/7",["7/3","2 1/3","3/10"]],
-["Express 3 2/3 as an improper fraction","11/3",["10/3","6/3","12/3"]],
-["Express 2 5/8 as an improper fraction","21/8",["15/8","25/8","10/8"]],
-["Express 7 1/7 as an improper fraction","50/7",["8/7","49/7","71/7"]],
-["49 ÷ 5 =","9 4/5",["9 1/5","10 4/5","9 5/4"]],
-["45 pounds of rice is divided equally into 6 bags. How many pounds are in each bag?","7 1/2",["7 1/6","8 1/2","6 1/2"]]
+["12 × 3 =","36",["33","46","306"]],
+["12 hundreds × 3 =","3,600",["360","36,000","3,060"]],
+["845 × 62 =","52,390",["56,390","5,230","25,390"]],
+["25 × 44 =","1,100",["1,000","1,200","1,010"]],
+["What is the ones digit of 85 × 33 × 3?","5",["3","9","0"]],
+["99 × 7 =","693",["700","707","639"]],
+["299 × 7 =","2,093",["2,100","2,193","2,903"]],
+["98 × 6 =","588",["598","578","600"]],
+["5 × 399 =","1,995",["2,000","1,895","1,905"]],
+["6,999 × 4 =","27,996",["28,000","27,896","28,004"]],
+["150 × 9 =","1,350",["1,450","1,305","13,500"]],
+["40,000 × 8 =","320,000",["32,000","3,200,000","360,000"]],
+["7,200 × 8 =","57,600",["5,760","56,000","576,000"]],
+["A greenhouse frame costs $4,999. A farm buys 5. What is the total cost?","$24,995",["$25,000","$24,095","$20,995"]],
+["A pediatric clinic needs 250 bandages a week and a central clinic needs 600. How many bandages for 8 weeks?","6,800",["6,400","7,000","5,800"]],
+["5,172 × 4 =","20,688",["20,788","20,668","21,688"]],
+["Dion estimated 3,521 × 3 to be 12,000. What number did he replace 3,521 with?","4,000",["3,000","3,500","12,000"]],
+["3,521 × 3 =","10,563",["10,463","9,563","10,653"]],
+["Is 9,183 × 3 greater than or less than 25,000?","Greater than",["Less than","Equal to"]],
+["4,962 × 8 is closest to which multiple of 10,000?","40,000",["30,000","50,000","39,000"]],
+["8,292 × 3 =","24,876",["24,776","25,876","23,876"]],
+["Which is longer: 50,000 inches or 1 mile?","1 mile",["50,000 inches","They are equal"]],
+["A building has 4 floors with 118 light fixtures each floor. Each fixture holds 4 bulbs. How many bulbs are needed?","1,888",["1,488","1,788","472"]],
+["T-shirts cost $5 each and come 32 to a box. The aquarium ordered 19 + 24 + 22 boxes. How much money if all are sold?","$10,400",["$10,000","$2,080","$9,400"]],
+["A backhoe costs $12,199 and an excavator $165,599. What is the total cost of 4 backhoes and 1 excavator?","$214,395",["$214,295","$213,395","$224,395"]],
+["1,089 × 9 =","9,801",["9,081","9,810","8,901"]],
+["9,999 × 7 =","69,993",["70,003","69,903","63,993"]],
+["2,745 × 8 =","21,960",["21,860","22,960","20,960"]],
+["7,884 × 4 =","31,536",["31,436","32,536","30,536"]],
+["763 × 65 =","49,595",["49,495","50,595","48,595"]],
+["638 × 48 =","30,624",["30,524","31,624","29,624"]],
+["A standard year has 365 days and a leap year 366. How many days are in 4 consecutive years with one leap year?","1,461",["1,460","1,464","1,465"]],
+["8,563 × 6 =","51,378",["524,318","51,372","5,372"]],
+["Which gives the greatest product?","5,673 × 9",["6,953 × 6","5,235 × 8"]],
+["3,806 × 7 =","26,642",["26,542","27,642","25,642"]],
+["942 × 45 = (gallons cleaned in 45 minutes)","42,390",["42,290","43,390","41,390"]],
+["There are 5,280 feet in 1 mile. How many feet are in 8 miles?","42,240",["41,240","42,420","40,240"]],
+["An artist sold 5 paintings at $3,410 each. Materials cost $155 per painting. What was the profit?","$16,275",["$16,895","$16,375","$17,050"]],
+["3,876 visitors each got 2 drink coupons and 3 food coupons. How many coupons were given out?","19,380",["19,280","18,380","7,752"]],
+["Three corporations each pledged $55,600, matched by other donors, plus $4,590 more. How much was raised in all?","$338,190",["$333,600","$338,090","$171,390"]],
+["620 × 30 =","18,600",["1,860","186,000","18,060"]],
+["87 × 60 =","5,220",["522","52,200","5,120"]],
+["395 × 9 =","3,555",["3,455","3,655","3,585"]],
+["A snail has 33 teeth in each of 80 rows. How many teeth in all?","2,640",["264","26,400","2,460"]],
+["How many minutes are in 28 hours?","1,680",["168","1,860","2,800"]],
+["How many seconds are in 40 hours?","144,000",["14,400","2,400","140,400"]],
+["64 × 57 =","3,648",["3,548","3,748","3,468"]],
+["95 × 75 =","7,125",["7,025","7,225","7,152"]],
+["27 × 85 =","2,295",["2,195","2,395","2,285"]],
+["91 × 38 =","3,458",["3,358","3,558","3,448"]]
 ];
 const app=document.getElementById("app");
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-const fr=s=>esc(s).replace(/(\d+)\/(\d+)/g,'<span class="f"><i>$1</i><i>$2</i></span>');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let order,idx,score,missed,locked;
-
 function start(){
-  app.innerHTML='<div class="card"><p class="m">50 questions from Chapter 6: equivalent fractions, comparing, mixed numbers, improper fractions and division. Pick one answer per question.</p><button class="go" id="s">Start quiz</button></div>';
+  app.innerHTML='<div class="card"><p class="m">50 questions from Chapter 4: mental math, estimating, multiplying by 1-digit, multiples of 10 and 2-digit numbers, plus word problems. Pick one answer per question.</p><button class="go" id="s">Start quiz</button></div>';
   document.getElementById("s").onclick=()=>{order=shuffle(Q.map((_,i)=>i));idx=0;score=0;missed=[];show()};
 }
 function show(){
   const [q,a,w]=Q[order[idx]];locked=false;
-  const opts=a.length>0&&["<",">","="].includes(a)?["<",">","="]:shuffle([a,...w]);
   app.innerHTML=`<div class="card"><div class="top"><span>Question ${idx+1} of ${Q.length}</span><span>Score: ${score}</span></div>
   <div class="bar"><i style="width:${idx/Q.length*100}%"></i></div>
-  <div class="q">${fr(q)}</div><div class="opts" id="o"></div><div class="fb" id="fb" aria-live="polite"></div>
+  <div class="q">${esc(q)}</div><div class="opts" id="o"></div><div class="fb" id="fb" aria-live="polite"></div>
   <button class="go" id="n" disabled>${idx===Q.length-1?"See results":"Next question"}</button></div>`;
   const o=document.getElementById("o");
-  opts.forEach(t=>{const b=document.createElement("button");b.className="opt";b.innerHTML=fr(t);
+  shuffle([a,...w]).forEach(t=>{const b=document.createElement("button");b.className="opt";b.textContent=t;
     b.onclick=()=>pick(b,t,a,q,o);o.appendChild(b)});
   document.getElementById("n").onclick=()=>{idx++;idx<Q.length?show():finish()};
 }
 function pick(b,t,a,q,o){
   if(locked)return;locked=true;
   const fb=document.getElementById("fb");
-  [...o.children].forEach(x=>{x.disabled=true;if(x.innerHTML===fr(a))x.classList.add("ok")});
+  [...o.children].forEach(x=>{x.disabled=true;if(x.textContent===a)x.classList.add("ok")});
   if(t===a){score++;fb.style.color="var(--ok)";fb.textContent="Correct!"}
-  else{b.classList.add("no");missed.push([q,t,a]);fb.style.color="var(--bad)";fb.innerHTML="Not quite. The answer is "+fr(a)}
+  else{b.classList.add("no");missed.push([q,t,a]);fb.style.color="var(--bad)";fb.textContent="Not quite. The answer is "+a}
   document.getElementById("n").disabled=false;document.getElementById("n").focus();
 }
 function finish(){
   const pct=Math.round(score/Q.length*100);
   const msg=pct>=90?"Excellent work!":pct>=70?"Good job. Review the ones you missed.":"Keep practicing. You will get there.";
   app.innerHTML=`<div class="card"><div class="score">${score} / ${Q.length}</div><p class="m">${pct}%. ${msg}</p>
-  ${missed.length?`<h2>Review (${missed.length})</h2><ul>${missed.map(m=>`<li>${fr(m[0])}<br>Your answer: ${fr(m[1])}<br>Correct: <b>${fr(m[2])}</b></li>`).join("")}</ul>`:""}
+  ${missed.length?`<h2>Review (${missed.length})</h2><ul>${missed.map(m=>`<li>${esc(m[0])}<br>Your answer: ${esc(m[1])}<br>Correct: <b>${esc(m[2])}</b></li>`).join("")}</ul>`:""}
   <button class="go" id="r">Try again</button></div>`;
   document.getElementById("r").onclick=start;
 }
