@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter 4 Multiplication Quiz</title>
+<title>Chapter 1 Numbers to One Million Quiz</title>
 <style>
-:root{--bg:#f7f5fb;--card:#fff;--ink:#1f1633;--mute:#645b78;--line:#d9d3e6;--accent:#6d28d9;--ok:#15803d;--okbg:#dcfce7;--bad:#b91c1c;--badbg:#fee2e2}
-@media (prefers-color-scheme:dark){:root{--bg:#150f24;--card:#211838;--ink:#f1ecfb;--mute:#a79dc0;--line:#382c58;--accent:#a78bfa;--ok:#4ade80;--okbg:#12361f;--bad:#f87171;--badbg:#3d1618}}
+:root{--bg:#f3f8f6;--card:#fff;--ink:#12302a;--mute:#52706a;--line:#cfe0da;--accent:#0f766e;--ok:#15803d;--okbg:#dcfce7;--bad:#b91c1c;--badbg:#fee2e2}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1a18;--card:#14282a;--ink:#e8f5f1;--mute:#97b5ae;--line:#274542;--accent:#2dd4bf;--ok:#4ade80;--okbg:#12361f;--bad:#f87171;--badbg:#3d1618}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Trebuchet MS","Segoe UI",sans-serif;padding:16px}
 main{max-width:640px;margin:0 auto}
@@ -15,11 +15,13 @@ h1{font-size:2rem;margin:.4em 0 .2em;letter-spacing:-.5px}
 p.m{color:var(--mute);margin:.3em 0 1em}
 button{font:inherit;cursor:pointer;border-radius:10px}
 .go{background:var(--accent);color:#fff;border:0;padding:12px 26px;font-weight:700}
+@media (prefers-color-scheme:dark){.go{color:#05201c}}
 .go:disabled{opacity:.4;cursor:default}
 .bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--accent);transition:width .25s}
 .top{display:flex;justify-content:space-between;color:var(--mute);font-size:.9rem;margin:6px 0 8px}
-.q{font-size:1.35rem;font-weight:700;margin:16px 0}
+.tag{display:inline-block;font-size:.85rem;color:var(--accent);border:1.5px solid var(--accent);border-radius:20px;padding:0 10px;margin-top:10px}
+.q{font-size:1.35rem;font-weight:700;margin:12px 0 16px}
 .opts{display:grid;gap:10px}
 .opt{background:var(--card);color:var(--ink);border:2px solid var(--line);padding:12px 16px;text-align:left;font-size:1.2rem}
 .opt:hover:not(:disabled){border-color:var(--accent)}
@@ -29,91 +31,119 @@ button{font:inherit;cursor:pointer;border-radius:10px}
 .fb{min-height:1.6em;font-weight:700;margin:12px 0}
 .score{font-size:3rem;font-weight:800;color:var(--accent)}
 ul{padding-left:20px}li{margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:0 0 1em}td{border-bottom:1px solid var(--line);padding:6px 4px}
 </style>
 </head>
 <body>
 <main>
-<h1>Chapter 4: Multiplication Quiz</h1>
+<h1>Chapter 1: Numbers to One Million</h1>
 <div id="app"></div>
 </main>
 <script>
-// [question, correct answer, [wrong answers]]
+// [question, correct answer, [wrong answers]]  (listed in topic order)
+const T=[[0,"Place value and numerals"],[34,"Counting and number patterns"],[46,"Comparing and ordering"],[54,"Rounding"],[64,"Mental math with thousands"]];
 const Q=[
-["12 × 3 =","36",["33","46","306"]],
-["12 hundreds × 3 =","3,600",["360","36,000","3,060"]],
-["845 × 62 =","52,390",["56,390","5,230","25,390"]],
-["25 × 44 =","1,100",["1,000","1,200","1,010"]],
-["What is the ones digit of 85 × 33 × 3?","5",["3","9","0"]],
-["99 × 7 =","693",["700","707","639"]],
-["299 × 7 =","2,093",["2,100","2,193","2,903"]],
-["98 × 6 =","588",["598","578","600"]],
-["5 × 399 =","1,995",["2,000","1,895","1,905"]],
-["6,999 × 4 =","27,996",["28,000","27,896","28,004"]],
-["150 × 9 =","1,350",["1,450","1,305","13,500"]],
-["40,000 × 8 =","320,000",["32,000","3,200,000","360,000"]],
-["7,200 × 8 =","57,600",["5,760","56,000","576,000"]],
-["A greenhouse frame costs $4,999. A farm buys 5. What is the total cost?","$24,995",["$25,000","$24,095","$20,995"]],
-["A pediatric clinic needs 250 bandages a week and a central clinic needs 600. How many bandages for 8 weeks?","6,800",["6,400","7,000","5,800"]],
-["5,172 × 4 =","20,688",["20,788","20,668","21,688"]],
-["Dion estimated 3,521 × 3 to be 12,000. What number did he replace 3,521 with?","4,000",["3,000","3,500","12,000"]],
-["3,521 × 3 =","10,563",["10,463","9,563","10,653"]],
-["Is 9,183 × 3 greater than or less than 25,000?","Greater than",["Less than","Equal to"]],
-["4,962 × 8 is closest to which multiple of 10,000?","40,000",["30,000","50,000","39,000"]],
-["8,292 × 3 =","24,876",["24,776","25,876","23,876"]],
-["Which is longer: 50,000 inches or 1 mile?","1 mile",["50,000 inches","They are equal"]],
-["A building has 4 floors with 118 light fixtures each floor. Each fixture holds 4 bulbs. How many bulbs are needed?","1,888",["1,488","1,788","472"]],
-["T-shirts cost $5 each and come 32 to a box. The aquarium ordered 19 + 24 + 22 boxes. How much money if all are sold?","$10,400",["$10,000","$2,080","$9,400"]],
-["A backhoe costs $12,199 and an excavator $165,599. What is the total cost of 4 backhoes and 1 excavator?","$214,395",["$214,295","$213,395","$224,395"]],
-["1,089 × 9 =","9,801",["9,081","9,810","8,901"]],
-["9,999 × 7 =","69,993",["70,003","69,903","63,993"]],
-["2,745 × 8 =","21,960",["21,860","22,960","20,960"]],
-["7,884 × 4 =","31,536",["31,436","32,536","30,536"]],
-["763 × 65 =","49,595",["49,495","50,595","48,595"]],
-["638 × 48 =","30,624",["30,524","31,624","29,624"]],
-["A standard year has 365 days and a leap year 366. How many days are in 4 consecutive years with one leap year?","1,461",["1,460","1,464","1,465"]],
-["8,563 × 6 =","51,378",["524,318","51,372","5,372"]],
-["Which gives the greatest product?","5,673 × 9",["6,953 × 6","5,235 × 8"]],
-["3,806 × 7 =","26,642",["26,542","27,642","25,642"]],
-["942 × 45 = (gallons cleaned in 45 minutes)","42,390",["42,290","43,390","41,390"]],
-["There are 5,280 feet in 1 mile. How many feet are in 8 miles?","42,240",["41,240","42,420","40,240"]],
-["An artist sold 5 paintings at $3,410 each. Materials cost $155 per painting. What was the profit?","$16,275",["$16,895","$16,375","$17,050"]],
-["3,876 visitors each got 2 drink coupons and 3 food coupons. How many coupons were given out?","19,380",["19,280","18,380","7,752"]],
-["Three corporations each pledged $55,600, matched by other donors, plus $4,590 more. How much was raised in all?","$338,190",["$333,600","$338,090","$171,390"]],
-["620 × 30 =","18,600",["1,860","186,000","18,060"]],
-["87 × 60 =","5,220",["522","52,200","5,120"]],
-["395 × 9 =","3,555",["3,455","3,655","3,585"]],
-["A snail has 33 teeth in each of 80 rows. How many teeth in all?","2,640",["264","26,400","2,460"]],
-["How many minutes are in 28 hours?","1,680",["168","1,860","2,800"]],
-["How many seconds are in 40 hours?","144,000",["14,400","2,400","140,400"]],
-["64 × 57 =","3,648",["3,548","3,748","3,468"]],
-["95 × 75 =","7,125",["7,025","7,225","7,152"]],
-["27 × 85 =","2,295",["2,195","2,395","2,285"]],
-["91 × 38 =","3,458",["3,358","3,558","3,448"]]
+["Place-value chart: 8 ten thousands, 5 thousands, 7 hundreds, 9 tens, 4 ones. Write the number.","85,794",["85,749","58,794","85,974"]],
+["What is the value of the digit 8 in 85,794?","80,000",["8,000","800","8"]],
+["In 64,564, the digit 5 stands for 5 ___.","hundreds",["tens","thousands","ones"]],
+["In 23,028, which digit is in the thousands place?","3",["2","0","8"]],
+["Fill in the box: ☐ = 80,000 + 7,000 + 100 + 40 + 3","87,143",["78,143","87,134","80,743"]],
+["60,437 = 60,000 + ☐ + 30 + 7","400",["4,000","40","4"]],
+["14,092 = 10,000 + ☐ + 92","4,000",["400","40,000","4"]],
+["90,620 = 600 + ☐ + 20","90,000",["9,000","900","9"]],
+["Write in numerals: forty-seven thousand, six hundred ninety-eight","47,698",["47,968","47,689","4,698"]],
+["Write in numerals: twenty-three thousand, two hundred four","23,204",["23,240","23,024","2,324"]],
+["Write in numerals: thirty-three thousand, thirty-one","33,031",["33,301","33,310","33,013"]],
+["Write in numerals: eighty thousand, nine","80,009",["80,090","80,900","89,000"]],
+["Write 55,008 in words.","Fifty-five thousand, eight",["Fifty-five thousand, eighty","Five thousand, five hundred eight","Fifty-five thousand, eight hundred"]],
+["60,000 = ☐ hundreds","600",["60","6,000","60,000"]],
+["35,000 = ☐ hundreds","350",["35","3,500","3,050"]],
+["10,100 = ☐ tens","1,010",["101","10,100","110"]],
+["9 ten thousands + 24 tens =","90,240",["92,400","90,024","9,240"]],
+["800 hundreds + 60 hundreds + 50 tens =","86,500",["85,600","86,050","8,650"]],
+["92 ones + 4,800 tens =","48,092",["4,892","48,920","48,902"]],
+["Place-value chart: 6 hundred thousands, 9 ten thousands, 8 thousands, 3 hundreds, 6 tens, 5 ones. Write the number.","698,365",["689,365","698,356","69,836"]],
+["In 698,365, the digit 3 stands for 3 ___.","hundreds",["thousands","tens","ten thousands"]],
+["Write 698,365 in words.","Six hundred ninety-eight thousand, three hundred sixty-five",["Six hundred eighty-nine thousand, three hundred sixty-five","Six hundred ninety-eight thousand, three hundred fifty-six","Sixty-nine thousand, eight hundred thirty-six"]],
+["In 384,802, the digit 4 stands for 4 ___.","thousands",["hundreds","ten thousands","tens"]],
+["604,085 = ☐ + 4,000 + 80 + 5","600,000",["60,000","6,000","600"]],
+["4,000 + 900,000 + 3 + 10,000 + 50 =","914,053",["941,053","914,503","904,053"]],
+["Write in numerals: four hundred thousand, six hundred ninety-eight","400,698",["40,698","400,968","406,098"]],
+["Write in numerals: seven hundred twenty-three thousand, one","723,001",["723,010","723,100","7,231"]],
+["Write 271,644 in words.","Two hundred seventy-one thousand, six hundred forty-four",["Two hundred seventeen thousand, six hundred forty-four","Two hundred seventy-one thousand, six hundred fourteen","Two hundred seventy-one thousand, four hundred sixty-four"]],
+["200,000 = ☐ ten thousands","20",["2","200","2,000"]],
+["9,860 hundreds =","986,000",["98,600","9,860","9,860,000"]],
+["80 ten thousands + 60 hundreds + 5 tens =","806,050",["860,050","806,500","80,650"]],
+["6,175 tens + 200 thousands =","261,750",["206,175","261,075","26,175"]],
+["8 ones + 12,000 tens =","120,008",["12,008","120,080","128,000"]],
+["Ten hundred thousands =","1,000,000",["100,000","10,000,000","10,000"]],
+["1,000 more than 62,584 is ___.","63,584",["62,684","72,584","63,548"]],
+["100 more than 58,927 is ___.","59,027",["58,937","59,927","58,827"]],
+["10,000 less than 86,584 is ___.","76,584",["85,584","86,484","66,584"]],
+["10 less than 26,009 is ___.","25,999",["26,000","25,909","26,019"]],
+["322,523 + 10,000 =","332,523",["323,523","422,523","322,623"]],
+["100,047 − 100 =","99,947",["100,037","99,847","99,937"]],
+["179,992 + 10 =","180,002",["180,092","179,902","180,102"]],
+["Count on by ten thousand. What comes after 97,376?","107,376",["98,376","97,476","197,376"]],
+["Count back by one hundred. What comes after 333,333?","333,233",["333,323","333,133","332,333"]],
+["689,423 is 1,000 more than ___.","688,423",["690,423","679,423","689,323"]],
+["___ is 1,000 less than 99,999.","98,999",["99,899","99,989","89,999"]],
+["___ is 1 more than 999,999.","1,000,000",["1,000,001","100,000","999,990"]],
+["Which is greater: 636,798 or 636,924?","636,924",["636,798","They are equal"]],
+["918,532 ○ 981,352","<",[">","="]],
+["99,856 ○ 99,865","<",[">","="]],
+["Use the digits 2, 4, 9, 6, 8 and 7 once each. What is the greatest 6-digit number?","987,642",["987,624","978,642","246,789"]],
+["Using 2, 4, 9, 6, 8 and 7 once each, what is the least 6-digit even number?","246,798",["246,789","246,978","246,879"]],
+["Using 2, 4, 9, 6, 8 and 7 once each, what is the greatest 6-digit odd number?","986,427",["987,642","986,247","986,724"]],
+["34,009 + 40 ○ 8,000 + 4 + 20,000",">",["<","="]],
+["Which is the second greatest: 792,793; 797,913; 983,713; 792,739; 797,193?","797,913",["983,713","797,193","792,793"]],
+["Round 66,630 to the nearest ten thousand.","70,000",["60,000","67,000","66,000"]],
+["Round 75,000 to the nearest ten thousand.","80,000",["70,000","75,000","90,000"]],
+["Round 48,665 to the nearest thousand.","49,000",["48,000","48,700","48,500"]],
+["Round 10,025 to the nearest hundred.","10,000",["10,100","10,020","10,030"]],
+["Jupiter has a diameter of 88,846 miles. Round to the nearest ten thousand.","90,000",["80,000","89,000","100,000"]],
+["Round 24,499 to the nearest ten thousand.","20,000",["30,000","24,000","25,000"]],
+["Round 263,412 to the nearest hundred thousand.","300,000",["200,000","260,000","263,000"]],
+["Round 950,749 to the nearest hundred thousand.","1,000,000",["900,000","950,000","960,000"]],
+["Round 950,749 to the nearest ten thousand.","950,000",["960,000","951,000","940,000"]],
+["Jupiter's diameter is 142,984 km. Round to the nearest thousand.","143,000",["142,000","142,900","140,000"]],
+["35 thousands + 9 thousands =","44,000",["4,400","14,000","43,000"]],
+["8,900 − 2,400 =","6,500",["6,400","11,300","650"]],
+["700,000 × 5 =","3,500,000",["350,000","35,000,000","3,000,000"]],
+["360,000 ÷ 6 =","60,000",["6,000","600,000","63,000"]],
+["8,000 × 6 =","48,000",["4,800","480,000","14,000"]],
+["A house costs 6 times as much as a car. The car costs $40,000. How much is the house?","$240,000",["$46,000","$24,000","$2,400,000"]]
 ];
+const topic=i=>{let t=T[0][1];T.forEach(x=>{if(i>=x[0])t=x[1]});return t};
 const app=document.getElementById("app");
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-let order,idx,score,missed,locked;
+let order,idx,score,missed,locked,byTopic;
 function start(){
-  app.innerHTML='<div class="card"><p class="m">50 questions from Chapter 4: mental math, estimating, multiplying by 1-digit, multiples of 10 and 2-digit numbers, plus word problems. Pick one answer per question.</p><button class="go" id="s">Start quiz</button></div>';
-  document.getElementById("s").onclick=()=>{order=shuffle(Q.map((_,i)=>i));idx=0;score=0;missed=[];show()};
+  const counts={};Q.forEach((_,i)=>{const t=topic(i);counts[t]=(counts[t]||0)+1});
+  app.innerHTML=`<div class="card"><p class="m">${Q.length} questions from the Chapter 1 workbook. Pick one answer per question, then see your score by topic.</p>
+  <table>${Object.entries(counts).map(([t,n])=>`<tr><td>${t}</td><td>${n} questions</td></tr>`).join("")}</table>
+  <button class="go" id="s">Start quiz</button></div>`;
+  document.getElementById("s").onclick=()=>{order=shuffle(Q.map((_,i)=>i));idx=0;score=0;missed=[];byTopic={};show()};
 }
 function show(){
-  const [q,a,w]=Q[order[idx]];locked=false;
+  const qi=order[idx],[q,a,w]=Q[qi];locked=false;
   app.innerHTML=`<div class="card"><div class="top"><span>Question ${idx+1} of ${Q.length}</span><span>Score: ${score}</span></div>
-  <div class="bar"><i style="width:${idx/Q.length*100}%"></i></div>
+  <div class="bar"><i style="width:${idx/Q.length*100}%"></i></div><span class="tag">${topic(qi)}</span>
   <div class="q">${esc(q)}</div><div class="opts" id="o"></div><div class="fb" id="fb" aria-live="polite"></div>
   <button class="go" id="n" disabled>${idx===Q.length-1?"See results":"Next question"}</button></div>`;
   const o=document.getElementById("o");
-  shuffle([a,...w]).forEach(t=>{const b=document.createElement("button");b.className="opt";b.textContent=t;
-    b.onclick=()=>pick(b,t,a,q,o);o.appendChild(b)});
+  const opts=["<",">","="].includes(a)?["<",">","="]:shuffle([a,...w]);
+  opts.forEach(t=>{const b=document.createElement("button");b.className="opt";b.textContent=t;
+    b.onclick=()=>pick(b,t,a,q,o,qi);o.appendChild(b)});
   document.getElementById("n").onclick=()=>{idx++;idx<Q.length?show():finish()};
 }
-function pick(b,t,a,q,o){
+function pick(b,t,a,q,o,qi){
   if(locked)return;locked=true;
-  const fb=document.getElementById("fb");
+  const fb=document.getElementById("fb"),tp=topic(qi);
+  byTopic[tp]=byTopic[tp]||[0,0];byTopic[tp][1]++;
   [...o.children].forEach(x=>{x.disabled=true;if(x.textContent===a)x.classList.add("ok")});
-  if(t===a){score++;fb.style.color="var(--ok)";fb.textContent="Correct!"}
+  if(t===a){score++;byTopic[tp][0]++;fb.style.color="var(--ok)";fb.textContent="Correct!"}
   else{b.classList.add("no");missed.push([q,t,a]);fb.style.color="var(--bad)";fb.textContent="Not quite. The answer is "+a}
   document.getElementById("n").disabled=false;document.getElementById("n").focus();
 }
@@ -121,6 +151,7 @@ function finish(){
   const pct=Math.round(score/Q.length*100);
   const msg=pct>=90?"Excellent work!":pct>=70?"Good job. Review the ones you missed.":"Keep practicing. You will get there.";
   app.innerHTML=`<div class="card"><div class="score">${score} / ${Q.length}</div><p class="m">${pct}%. ${msg}</p>
+  <table>${Object.entries(byTopic).map(([t,v])=>`<tr><td>${t}</td><td>${v[0]} / ${v[1]}</td></tr>`).join("")}</table>
   ${missed.length?`<h2>Review (${missed.length})</h2><ul>${missed.map(m=>`<li>${esc(m[0])}<br>Your answer: ${esc(m[1])}<br>Correct: <b>${esc(m[2])}</b></li>`).join("")}</ul>`:""}
   <button class="go" id="r">Try again</button></div>`;
   document.getElementById("r").onclick=start;
