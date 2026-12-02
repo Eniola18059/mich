@@ -1,203 +1,326 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Waves and Energy Quiz: Grade 6 Science</title>
+<title>Grade 1 ICT Quiz | Giggles Montessori School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef6fb;--card:#ffffff;--ink:#13293d;--mute:#51697e;--line:#c9dbe8;--brand:#0b6e99;--brand-ink:#ffffff;--ok:#1b7f4b;--okbg:#e2f5ea;--bad:#b3261e;--badbg:#fdeae8;--accent:#f2a900}
-@media (prefers-color-scheme:dark){:root{--bg:#0d1b27;--card:#14293a;--ink:#eaf3fa;--mute:#9db5c7;--line:#2a4559;--brand:#4fb8e6;--brand-ink:#08202e;--ok:#6fdc9c;--okbg:#12362a;--bad:#ff9a92;--badbg:#3d1d1b;--accent:#f2b933}}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.5;min-height:100vh}
-main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
-h1{font-size:2rem;line-height:1.15;margin:8px 0 6px;letter-spacing:-.01em}
-h2{font-size:1.25rem;line-height:1.35;margin:0 0 16px}
-p{margin:0 0 14px}
-.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px}
-.wave{display:block;width:100%;height:56px;margin:0 0 6px}
-.mute{color:var(--mute)}
-button{font:inherit;cursor:pointer;color:inherit}
-button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.modes{display:grid;gap:10px;margin-top:18px}
-.mode{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;background:var(--card);border:2px solid var(--brand);border-radius:12px;padding:14px 16px;font-weight:700}
-.mode small{display:block;font-weight:400;color:var(--mute)}
-.mode:hover{background:var(--brand);color:var(--brand-ink)}
-.mode:hover small{color:var(--brand-ink)}
-.top{display:flex;justify-content:space-between;font-size:.95rem;color:var(--mute);margin-bottom:8px}
-.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:16px}
-.bar i{display:block;height:100%;width:0;background:var(--brand);transition:width .3s}
-.tag{display:inline-block;font-size:.85rem;font-weight:700;color:var(--brand);margin-bottom:6px}
-.opts{display:grid;gap:10px}
-.opt{text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-size:1.05rem}
-.opt:hover:not(:disabled){border-color:var(--brand)}
-.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
-.opt.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
-.opt:disabled{cursor:default}
-.fb{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--bg);border-left:6px solid var(--brand)}
-.fb.ok{border-color:var(--ok)}.fb.bad{border-color:var(--bad)}
-.go{margin-top:16px;width:100%;background:var(--brand);color:var(--brand-ink);border:0;border-radius:12px;padding:14px;font-weight:700;font-size:1.05rem}
-.score{font-size:3rem;font-weight:800;line-height:1;margin:6px 0}
-.miss{border-top:1px solid var(--line);padding:12px 0}
-.miss b{display:block}
-.hide{display:none}
+  :root{
+    --navy:#1e2a5a; --indigo:#4f46e5; --indigo-d:#3730a3; --sky:#e0e7ff;
+    --sun:#fbbf24; --sun-d:#d97706; --green:#16a34a; --green-bg:#dcfce7;
+    --red:#dc2626; --red-bg:#fee2e2; --ink:#1f2544; --muted:#6b7280;
+    --line:#e5e7f3; --bg:#f4f6ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Nunito","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+    color:var(--ink);min-height:100vh;
+    background:
+      radial-gradient(circle at 10% 0%, #e0e7ff 0, transparent 40%),
+      radial-gradient(circle at 100% 100%, #fef3c7 0, transparent 40%),
+      var(--bg);
+    display:flex;flex-direction:column;align-items:center;padding:20px 14px 30px;
+  }
+  header.brand{display:flex;align-items:center;gap:12px;margin-bottom:18px;max-width:680px;width:100%}
+  .crest{
+    width:52px;height:52px;border-radius:16px;flex:none;
+    background:linear-gradient(135deg,var(--sun),#f59e0b);
+    display:grid;place-items:center;font-size:1.7rem;
+    box-shadow:0 6px 14px rgba(245,158,11,.35);
+  }
+  .brand h2{font-size:1.15rem;font-weight:900;color:var(--navy);line-height:1.15}
+  .brand p{font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+
+  main{
+    width:100%;max-width:680px;background:#fff;border-radius:28px;
+    box-shadow:0 20px 50px rgba(30,42,90,.12),0 2px 6px rgba(30,42,90,.06);
+    overflow:hidden;
+  }
+  .hidden{display:none!important}
+
+  /* ---------- START ---------- */
+  .hero{
+    background:linear-gradient(135deg,var(--indigo) 0%,#7c3aed 100%);
+    color:#fff;text-align:center;padding:38px 24px 44px;position:relative;
+  }
+  .hero::after{
+    content:"";position:absolute;left:0;right:0;bottom:-1px;height:28px;background:#fff;
+    border-radius:28px 28px 0 0;
+  }
+  .hero .ico{font-size:3.6rem;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+  .hero h1{font-size:2rem;font-weight:900;margin:8px 0 6px;letter-spacing:-.3px}
+  .hero p{opacity:.92;font-weight:600}
+  .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:99px;font-weight:800;font-size:.85rem}
+  .panel{padding:8px 28px 30px}
+  label{display:block;font-weight:800;font-size:.9rem;color:var(--navy);margin-bottom:8px}
+  input{
+    width:100%;font:inherit;font-weight:700;font-size:1.15rem;padding:14px 16px;
+    border:2px solid var(--line);border-radius:14px;background:#fafbff;color:var(--ink);transition:.15s;
+  }
+  input:focus{outline:none;border-color:var(--indigo);background:#fff;box-shadow:0 0 0 4px rgba(79,70,229,.15)}
+  .btn{
+    display:block;width:100%;font:inherit;font-weight:900;font-size:1.15rem;cursor:pointer;
+    border:none;border-radius:14px;padding:15px 18px;margin-top:16px;color:#fff;
+    background:linear-gradient(180deg,#6366f1,var(--indigo));
+    box-shadow:0 5px 0 var(--indigo-d),0 10px 20px rgba(79,70,229,.25);
+    transition:transform .08s, box-shadow .08s;
+  }
+  .btn:hover{filter:brightness(1.06)}
+  .btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--indigo-d)}
+  .btn.go{background:linear-gradient(180deg,#22c55e,var(--green));box-shadow:0 5px 0 #166534,0 10px 20px rgba(22,163,74,.25)}
+  .btn.go:active{box-shadow:0 1px 0 #166534}
+  .btn.ghost{background:#fff;color:var(--indigo);border:2px solid var(--sky);box-shadow:none}
+  .btn.ghost:active{transform:none}
+  .tips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+  .tip{background:var(--bg);border-radius:14px;padding:12px 8px;text-align:center;font-size:.8rem;font-weight:700;color:var(--muted)}
+  .tip b{display:block;font-size:1.4rem;margin-bottom:2px}
+
+  /* ---------- QUIZ ---------- */
+  .qhead{padding:20px 26px 0}
+  .meta{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:.9rem;color:var(--muted);margin-bottom:10px}
+  .pill{background:var(--sky);color:var(--indigo-d);padding:5px 12px;border-radius:99px}
+  .bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+  .bar div{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--indigo),#a78bfa);transition:width .35s}
+  .qbody{padding:22px 26px 28px}
+  .qemoji{
+    width:96px;height:96px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;
+    font-size:3rem;background:linear-gradient(135deg,#eef2ff,#fef9c3);
+    border:3px solid #fff;box-shadow:0 8px 20px rgba(79,70,229,.15);
+  }
+  .qtext{text-align:center;font-size:1.4rem;font-weight:900;color:var(--navy);line-height:1.3;margin-bottom:20px}
+  .opt{
+    display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;
+    font:inherit;font-weight:800;font-size:1.1rem;color:var(--ink);
+    background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;
+    transition:border-color .12s,background .12s,transform .08s;
+  }
+  .opt .k{
+    flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
+    background:var(--sky);color:var(--indigo-d);font-weight:900;
+  }
+  .opt:hover:not(:disabled){border-color:var(--indigo);background:#f8f9ff;transform:translateX(3px)}
+  .opt:disabled{cursor:default}
+  .opt.right{background:var(--green-bg);border-color:var(--green)}
+  .opt.right .k{background:var(--green);color:#fff}
+  .opt.wrong{background:var(--red-bg);border-color:var(--red)}
+  .opt.wrong .k{background:var(--red);color:#fff}
+  .fb{text-align:center;font-weight:900;font-size:1.05rem;min-height:1.5em;margin:6px 0 0}
+
+  /* ---------- RESULT ---------- */
+  .rtop{background:linear-gradient(135deg,var(--indigo),#7c3aed);color:#fff;text-align:center;padding:30px 20px 60px}
+  .rtop h1{font-size:1.6rem;font-weight:900}
+  .rtop p{opacity:.9;font-weight:700;margin-top:4px}
+  .rbody{padding:0 26px 30px;margin-top:-44px;text-align:center}
+  .ring{position:relative;width:150px;height:150px;margin:0 auto;background:#fff;border-radius:50%;box-shadow:0 10px 26px rgba(30,42,90,.18)}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .num{position:absolute;inset:0;display:grid;place-content:center;font-size:2.2rem;font-weight:900;color:var(--navy);line-height:1}
+  .ring .num small{font-size:.85rem;color:var(--muted);font-weight:800}
+  .stars{font-size:2.2rem;margin:14px 0 2px;letter-spacing:4px}
+  .msg{font-size:1.2rem;font-weight:800;color:var(--navy);margin-bottom:6px}
+  .review{text-align:left;background:#fffbeb;border:2px solid #fde68a;border-radius:16px;padding:14px 16px;margin-top:16px}
+  .review h3{font-size:1rem;color:var(--sun-d);margin-bottom:8px}
+  .review .row{display:flex;gap:10px;padding:8px 0;border-top:1px dashed #fde68a;font-size:.95rem;font-weight:700}
+  .review .row:first-of-type{border-top:none}
+  .review .row span:first-child{font-size:1.3rem}
+  .review .row i{display:block;font-style:normal;color:var(--green);font-weight:900}
+  .btnrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+
+  footer{margin-top:18px;font-size:.8rem;font-weight:700;color:var(--muted);text-align:center}
+
+  @media(max-width:480px){
+    .hero h1{font-size:1.6rem}.panel{padding:8px 18px 24px}
+    .qtext{font-size:1.2rem}.btnrow{grid-template-columns:1fr}
+  }
+  @media print{
+    body{background:#fff}main{box-shadow:none}.btnrow,footer{display:none}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
 </style>
 </head>
 <body>
+
+<header class="brand">
+  <div class="crest">🎈</div>
+  <div>
+    <h2>Giggles Montessori School</h2>
+    <p>ICT Assessment</p>
+  </div>
+</header>
+
 <main>
-<svg class="wave" viewBox="0 0 600 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28 Q 37 -4 75 28 T 150 28 T 225 28 T 300 28 T 375 28 T 450 28 T 525 28 T 600 28" fill="none" stroke="var(--brand)" stroke-width="4" stroke-linecap="round"/></svg>
+  <!-- START -->
+  <section id="start">
+    <div class="hero">
+      <div class="ico">💻</div>
+      <h1>Grade 1 ICT Quiz</h1>
+      <p>Let's see what you know about computers!</p>
+      <div class="chips"><span class="chip">30 Questions</span><span class="chip">Grade 1</span><span class="chip">Easy Fun Test</span></div>
+    </div>
+    <div class="panel">
+      <label for="name">Your name</label>
+      <input id="name" placeholder="Type your name here" maxlength="30" autocomplete="off">
+      <button class="btn go" onclick="startQuiz()">Start Quiz ▶</button>
+      <div class="tips">
+        <div class="tip"><b>👆</b>Tap one answer</div>
+        <div class="tip"><b>✅</b>See if you are right</div>
+        <div class="tip"><b>⭐</b>Win up to 3 stars</div>
+      </div>
+    </div>
+  </section>
 
-<section id="start">
-  <h1>Waves and Energy Quiz</h1>
-  <p class="mute">Grade 6 science test prep. Transverse and longitudinal waves, plus the types of energy in everyday objects. You see the answer and a short explanation after every question.</p>
-  <div class="modes">
-    <button class="mode" data-m="all"><span>Full quiz<small>All questions, mixed order</small></span><span>50</span></button>
-    <button class="mode" data-m="w"><span>Waves only<small>Transverse, longitudinal, sound, light</small></span><span>26</span></button>
-    <button class="mode" data-m="e"><span>Energy only<small>Lamp, toaster, radio and more</small></span><span>24</span></button>
-  </div>
-</section>
+  <!-- QUIZ -->
+  <section id="quiz" class="hidden">
+    <div class="qhead">
+      <div class="meta"><span id="who"></span><span class="pill" id="count"></span></div>
+      <div class="bar"><div id="prog"></div></div>
+    </div>
+    <div class="qbody">
+      <div class="qemoji" id="qe"></div>
+      <div class="qtext" id="qt"></div>
+      <div id="opts"></div>
+      <div class="fb" id="fb"></div>
+      <button class="btn hidden" id="next" onclick="nextQ()">Next ➜</button>
+    </div>
+  </section>
 
-<section id="quiz" class="hide">
-  <div class="top"><span id="count"></span><span id="sc"></span></div>
-  <div class="bar"><i id="pb"></i></div>
-  <div class="card">
-    <span class="tag" id="tag"></span>
-    <h2 id="q"></h2>
-    <div class="opts" id="opts"></div>
-    <div class="fb hide" id="fb" role="status"></div>
-    <button class="go hide" id="next"></button>
-  </div>
-</section>
-
-<section id="end" class="hide">
-  <div class="card">
-    <p class="mute" id="endlabel">Your score</p>
-    <div class="score" id="final"></div>
-    <p id="msg"></p>
-    <div id="missed"></div>
-    <button class="go" id="again">Try again</button>
-    <button class="go" id="home" style="background:var(--card);color:var(--brand);border:2px solid var(--brand)">Back to start</button>
-  </div>
-</section>
+  <!-- RESULT -->
+  <section id="result" class="hidden">
+    <div class="rtop">
+      <h1 id="rname"></h1>
+      <p>Giggles Montessori School · Grade 1 ICT</p>
+    </div>
+    <div class="rbody">
+      <div class="ring">
+        <svg width="150" height="150" viewBox="0 0 150 150">
+          <circle cx="75" cy="75" r="62" fill="none" stroke="#eef0fb" stroke-width="12"/>
+          <circle id="arc" cx="75" cy="75" r="62" fill="none" stroke="#4f46e5" stroke-width="12" stroke-linecap="round" stroke-dasharray="389.6" stroke-dashoffset="389.6" style="transition:stroke-dashoffset .9s ease"/>
+        </svg>
+        <div class="num"><span id="rscore"></span><small>out of 30</small></div>
+      </div>
+      <div class="stars" id="stars"></div>
+      <div class="msg" id="rmsg"></div>
+      <div class="review hidden" id="review"></div>
+      <div class="btnrow">
+        <button class="btn" onclick="startQuiz()">Try Again 🔁</button>
+        <button class="btn ghost" onclick="window.print()">Print Result 🖨️</button>
+      </div>
+    </div>
+  </section>
 </main>
 
+<footer>© Giggles Montessori School</footer>
+
 <script>
-// Format: [question, correct answer, wrong1, wrong2, wrong3, explanation]. First 26 = waves, last 24 = energy.
-const Q=[
-["What does a wave carry from one place to another?","Energy","Matter","Only water","Only air","Waves transfer energy without carrying the material along with them."],
-["In a transverse wave, the particles of the medium move…","Up and down, at right angles to the wave’s direction","Back and forth, in the same direction as the wave","Only in circles","They do not move at all","Transverse means the motion is perpendicular (at right angles) to the direction the wave travels."],
-["In a longitudinal wave, the particles of the medium move…","Back and forth, parallel to the wave’s direction","Up and down, at right angles to the wave","Only in circles","Straight away from the wave and never return","Longitudinal means the motion is parallel to the direction the wave travels."],
-["Which is an example of a transverse wave?","Shaking a rope up and down","Pushing and pulling a slinky","A sound wave in air","A clap of thunder","A rope shaken up and down makes crests and troughs, which is a transverse wave."],
-["Sound waves are…","Longitudinal waves","Transverse waves","Not waves at all","Always crests and troughs","Sound travels as compressions and rarefactions, so it is longitudinal."],
-["Light waves are…","Transverse waves","Longitudinal waves","Made of compressions","Made of rarefactions","Light is a transverse wave and it can even travel through empty space."],
-["What is the highest point of a transverse wave called?","Crest","Trough","Compression","Rarefaction","The crest is the top of a transverse wave."],
-["What is the lowest point of a transverse wave called?","Trough","Crest","Compression","Amplitude","The trough is the bottom of a transverse wave."],
-["In a longitudinal wave, what is the part where particles are squeezed close together?","Compression","Rarefaction","Crest","Trough","Compressions are crowded regions. Crest and trough belong to transverse waves."],
-["In a longitudinal wave, what is the part where particles are spread far apart?","Rarefaction","Compression","Crest","Amplitude","Rarefactions are the stretched-out, spread-apart regions."],
-["Wavelength is the distance between…","Two crests that are next to each other","A crest and the rest line","A wave and its source","The top and bottom of one wave","Wavelength is one full wave length, such as crest to the next crest."],
-["What is amplitude in a transverse wave?","The height from the rest position to a crest","The distance between two crests","The number of waves per second","The speed of the wave","Amplitude measures how far particles move from rest. Taller wave, bigger amplitude."],
-["What is frequency?","How many waves pass a point each second","How tall the wave is","How long one wave is","What the wave travels through","Frequency counts waves per second."],
-["What is the unit of frequency?","Hertz (Hz)","Meter (m)","Joule (J)","Degree (°)","One hertz means one wave per second."],
-["A wave with a bigger amplitude carries…","More energy","Less energy","The same energy as every wave","No energy","Bigger amplitude means the wave carries more energy."],
-["Which kind of wave can NOT travel through empty space?","Sound waves","Light waves","Radio waves","X-rays","Sound needs a medium (matter) to vibrate. Light does not."],
-["Why can astronauts not hear sound in space?","There is no air or other matter to carry the vibrations","Sound is too loud in space","Sound is a light wave","Space is too warm","With nothing to vibrate, sound cannot travel."],
-["Shaking one end of a rope up and down makes what kind of wave?","Transverse","Longitudinal","Compression","Echo","The rope moves up and down while the wave moves along it."],
-["Pushing and pulling a slinky along its length makes what kind of wave?","Longitudinal","Transverse","Crest wave","Light wave","The coils move parallel to the wave, forming compressions and rarefactions."],
-["In a longitudinal wave, the distance from one compression to the next compression is the…","Wavelength","Amplitude","Frequency","Trough","Just like crest to crest, compression to compression is one wavelength."],
-["What makes sound?","Vibrations","Light","Magnets","Heat only","Sound starts when something vibrates, like a guitar string or a speaker."],
-["A high-pitched sound has…","A high frequency","A low frequency","A tiny wavelength only","No frequency","Higher pitch means more vibrations per second."],
-["A louder sound has a wave with greater…","Amplitude","Wavelength","Crests only","Echoes","Loudness depends on amplitude. Pitch depends on frequency."],
-["Sound usually travels fastest through…","Solids","Liquids","Gases","A vacuum","Particles in solids are closest together, so vibrations pass quickly."],
-["An echo happens when sound waves…","Bounce off a surface","Turn into light","Get absorbed completely","Speed up in the air","Reflection means a wave bounces back."],
-["A pencil looks bent in a glass of water because light waves…","Bend (refract) as they pass from water to air","Turn into sound waves","Stop moving","Become longitudinal","Refraction is the bending of a wave when it enters a different material."],
-["A lamp (light bulb) changes electrical energy into…","Light and thermal (heat) energy","Sound and chemical energy","Only kinetic energy","Only chemical energy","A working lamp gives off light and warms up, so light plus thermal."],
-["A toaster changes electrical energy mainly into…","Thermal (heat) energy","Sound energy","Chemical energy","Magnetic energy","The heating wires get hot to toast the bread."],
-["A radio playing music changes electrical energy into…","Sound energy","Chemical energy","Thermal energy only","Potential energy","The speaker vibrates to make sound."],
-["A solar panel changes…","Light energy into electrical energy","Electrical energy into light","Thermal energy into sound","Sound energy into light","Solar panels collect sunlight and make electricity."],
-["A battery-powered flashlight starts with stored…","Chemical energy","Sound energy","Wind energy","Magnetic energy","The battery stores chemical energy, which becomes electrical, then light."],
-["A car engine changes the chemical energy in gasoline into…","Kinetic (motion) energy and thermal energy","Only light energy","Only sound energy","Solar energy","The car moves, and the engine also gets hot."],
-["A campfire changes chemical energy in wood into…","Thermal and light energy","Electrical energy only","Sound energy only","Potential energy only","Burning wood gives off heat and light."],
-["An electric fan changes electrical energy mainly into…","Kinetic (motion) energy","Chemical energy","Light energy","Nuclear energy","The motor spins the blades, so it is motion energy."],
-["Kinetic energy is the energy of…","Motion","Position or height","Heat only","Light only","Anything that moves has kinetic energy."],
-["Potential energy is…","Stored energy because of position or condition","The energy of a moving object","Energy that cannot change form","The same as sound energy","A book on a high shelf has stored (potential) energy."],
-["At the very top of a roller coaster hill, the cars have the most…","Potential energy","Kinetic energy","Sound energy","Chemical energy","High up means lots of stored energy, and the cars are moving slowest."],
-["At the bottom of the roller coaster hill, the cars have the most…","Kinetic energy","Potential energy","Chemical energy","Electrical energy","Stored energy has turned into motion, so speed is highest."],
-["The law of conservation of energy says energy…","Cannot be created or destroyed, only changed from one form to another","Is always destroyed when used","Can be made from nothing","Stays in only one form","Energy changes form, but the total amount stays the same."],
-["Thermal energy naturally moves from…","A hotter object to a cooler object","A cooler object to a hotter object","Nowhere","Only into light","Heat flows from hot to cold until the temperatures match."],
-["When you eat an apple, the energy stored in it is…","Chemical energy","Sound energy","Electrical energy","Magnetic energy","Food stores chemical energy that your body uses."],
-["A doorbell changes electrical energy into…","Sound energy","Chemical energy","Potential energy","Light energy only","The bell or speaker vibrates to make the ding-dong sound."],
-["An electric stove burner changes electrical energy into…","Thermal (heat) energy","Sound energy","Chemical energy","Elastic energy","The burner glows and heats the pot."],
-["Plants use sunlight to make food. This changes light energy into…","Chemical energy","Sound energy","Kinetic energy only","Magnetic energy","Photosynthesis stores light energy as chemical energy in sugars."],
-["A stretched rubber band has…","Potential (stored) energy","No energy","Only sound energy","Only light energy","Stretching stores energy that is released when it snaps back."],
-["Why does a light bulb feel warm after it has been on for a while?","Some electrical energy changes into thermal energy","The bulb makes cold","Light is always hot","The bulb stores chemical energy","Not all electrical energy becomes light. Some turns into heat."],
-["A television changes electrical energy into…","Light and sound energy","Only chemical energy","Only potential energy","Wind energy","The screen glows and the speakers make sound."],
-["A wind turbine changes…","Kinetic energy of wind into electrical energy","Light energy into sound","Chemical energy into wind","Electrical energy into wind","Moving air spins the blades, and a generator makes electricity."],
-["Thermal energy is related to…","How fast the tiny particles in a substance are moving","The color of an object","The shape of an object","How tall an object is","Faster-moving particles mean more thermal energy and a higher temperature."],
-["A microwave oven heats your food. Its main energy change is electrical energy into…","Thermal energy","Chemical energy","Potential energy","Sound energy only","The oven uses electricity to make waves that warm the food."]
+const BANK = [
+ {e:"🖥️",q:"Which part of the computer shows pictures and words?",a:"Monitor",w:["Keyboard","Mouse","Printer"]},
+ {e:"⌨️",q:"Which part do we use to type letters and numbers?",a:"Keyboard",w:["Monitor","Speakers","Mouse"]},
+ {e:"🖱️",q:"Which part do we move to point and click on the screen?",a:"Mouse",w:["Keyboard","Printer","Speakers"]},
+ {e:"🖨️",q:"Which machine puts our work onto paper?",a:"Printer",w:["Scanner","Monitor","Keyboard"]},
+ {e:"🔊",q:"What do speakers give us?",a:"Sound",w:["Pictures","Power","Paper copies"]},
+ {e:"🧠",q:"Which part is called the brain of the computer?",a:"CPU",w:["Monitor","Mouse","Speakers"]},
+ {e:"🔌",q:"Which button do we press to turn the computer on?",a:"Power button",w:["Enter key","Space bar","Left mouse button"]},
+ {e:"💼",q:"Which computer can you easily carry in a bag?",a:"Laptop",w:["Desktop computer","Printer","Monitor"]},
+ {e:"📱",q:"How do we control a tablet?",a:"By touching the screen",w:["By turning a wheel","By pressing a pedal","By pulling its cable"]},
+ {e:"␣",q:"Which key makes a space between words?",a:"Space bar",w:["Enter key","Shift key","Tab key"]},
+ {e:"↩️",q:"Which key do we press to start a new line?",a:"Enter key",w:["Space bar","Backspace key","Caps Lock key"]},
+ {e:"⌫",q:"Which key rubs out a letter we typed by mistake?",a:"Backspace key",w:["Enter key","Space bar","Shift key"]},
+ {e:"🔠",q:"Which key do we hold down to type a capital letter?",a:"Shift key",w:["Tab key","Delete key","Enter key"]},
+ {e:"👆",q:"Pressing the left mouse button two times quickly is called…",a:"Double click",w:["Single click","Drag","Scroll"]},
+ {e:"✋",q:"Holding the mouse button and moving it to carry a picture is called…",a:"Drag",w:["Click","Double click","Scroll"]},
+ {e:"↖️",q:"What is the little arrow that moves on the screen when we move the mouse?",a:"Pointer",w:["Icon","Folder","Window"]},
+ {e:"🪑",q:"What is the best way to sit when using a computer?",a:"Sit up straight",w:["Lean close to the screen","Slouch low in the chair","Rest your chin on the desk"]},
+ {e:"🧼",q:"What should we do before using a computer?",a:"Wash and dry our hands",w:["Eat a snack first","Rub our hands on the screen","Pull the cables to test them"]},
+ {e:"🥤",q:"Why should we keep drinks away from the computer?",a:"A spill can damage it",w:["It makes the screen brighter","It makes the keys louder","It uses up the battery"]},
+ {e:"🎨",q:"Which program do we use to draw and colour pictures?",a:"Paint",w:["Calculator","Notepad","Clock"]},
+ {e:"🧮",q:"Which program helps us add and subtract numbers?",a:"Calculator",w:["Paint","Camera","Music player"]},
+ {e:"🌐",q:"What do we use to look at websites on the Internet?",a:"A web browser",w:["A calculator","A speaker","A keyboard"]},
+ {e:"😨",q:"You see something scary on the Internet. What should you do?",a:"Tell a trusted grown-up",w:["Keep it a secret","Click on it again","Show it to your friends"]},
+ {e:"🔑",q:"What should you do with your password?",a:"Keep it secret",w:["Tell your best friend","Share it with anyone who asks nicely","Write it on the screen"]},
+ {e:"📺",q:"Which of these is an OUTPUT device (it shows or gives out information)?",a:"Monitor",w:["Keyboard","Mouse","Microphone"]},
+ {e:"🎤",q:"Which device do we speak into to record our voice?",a:"Microphone",w:["Webcam","Speaker","Printer"]},
+ {e:"📷",q:"Which device helps us show our face in a video call?",a:"Webcam",w:["Scanner","Speaker","Mouse"]},
+ {e:"🗂️",q:"What do we call the small pictures on the screen that open programs?",a:"Icons",w:["Cables","Ports","Keys"]},
+ {e:"📁",q:"Where can we keep our saved files together?",a:"In a folder",w:["On a mouse pad","In a power strip","In the speakers"]},
+ {e:"⏻",q:"What is the right way to switch off a computer?",a:"Use the Shut down option",w:["Pull the plug out","Close the lid while it is working","Press the keyboard hard"]}
 ];
 
-const $=id=>document.getElementById(id);
-const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-let mode="all",deck=[],i=0,score=0,wrong=[],answered=false;
+const TOTAL = 30, CIRC = 389.6, LETTERS = ["A","B","C","D"];
+let qs, i, score, wrongs, name, locked;
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = a.slice(); for (let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];} return a; };
+function show(id){ ["start","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id)); window.scrollTo({top:0}); }
 
-function pool(m){const idx=Q.map((_,k)=>k);return m==="w"?idx.slice(0,26):m==="e"?idx.slice(26):idx}
-function show(id){["start","quiz","end"].forEach(s=>$(s).classList.toggle("hide",s!==id));window.scrollTo(0,0)}
-function begin(m){mode=m;deck=shuffle(pool(m));i=0;score=0;wrong=[];show("quiz");ask()}
+function startQuiz(){
+  name = ($("name").value || "").trim() || "Friend";
+  qs = shuffle(BANK).slice(0,TOTAL);
+  i = 0; score = 0; wrongs = [];
+  $("who").textContent = "👋 " + name;
+  show("quiz"); render();
+}
 
-function ask(){
-  answered=false;
-  const k=deck[i],q=Q[k];
-  $("count").textContent="Question "+(i+1)+" of "+deck.length;
-  $("sc").textContent="Score: "+score;
-  $("pb").style.width=(i/deck.length*100)+"%";
-  $("tag").textContent=k<26?"Waves":"Energy";
-  $("q").textContent=q[0];
-  $("fb").classList.add("hide");$("next").classList.add("hide");
-  const box=$("opts");box.innerHTML="";
-  shuffle([q[1],q[2],q[3],q[4]]).forEach(t=>{
-    const b=document.createElement("button");
-    b.className="opt";b.textContent=t;
-    b.onclick=()=>pick(b,t,q,k);
+function render(){
+  locked = false;
+  const q = qs[i];
+  $("count").textContent = (i+1) + " / " + TOTAL;
+  $("prog").style.width = (i/TOTAL*100) + "%";
+  $("qe").textContent = q.e;
+  $("qt").textContent = q.q;
+  $("fb").textContent = "";
+  $("next").classList.add("hidden");
+  const box = $("opts"); box.innerHTML = "";
+  shuffle([q.a, ...q.w]).forEach((t,n)=>{
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = '<span class="k">'+LETTERS[n]+'</span><span></span>';
+    b.lastChild.textContent = t;
+    b.onclick = () => pick(b, t);
     box.appendChild(b);
   });
 }
 
-function pick(btn,t,q,k){
-  if(answered)return;answered=true;
-  const right=t===q[1];
-  document.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(o.textContent===q[1])o.classList.add("ok")});
-  if(right)score++;else{btn.classList.add("bad");wrong.push(k)}
-  const fb=$("fb");
-  fb.className="fb "+(right?"ok":"bad");
-  fb.textContent=(right?"Correct! ":"Not quite. The answer is: "+q[1]+". ")+q[5];
-  $("sc").textContent="Score: "+score;
-  $("next").textContent=i===deck.length-1?"See my score":"Next question";
-  $("next").classList.remove("hide");
-  $("next").focus();
+function pick(btn, t){
+  if (locked) return; locked = true;
+  const q = qs[i];
+  [...$("opts").children].forEach(b=>{
+    b.disabled = true;
+    if (b.lastChild.textContent === q.a) b.classList.add("right");
+  });
+  if (t === q.a){
+    score++; $("fb").textContent = "🎉 Great job!"; $("fb").style.color = "#15803d";
+  } else {
+    btn.classList.add("wrong"); wrongs.push(q);
+    $("fb").textContent = "Not quite. The answer is: " + q.a; $("fb").style.color = "#b91c1c";
+  }
+  $("next").textContent = (i === TOTAL-1) ? "See my score 🏆" : "Next ➜";
+  $("next").classList.remove("hidden");
 }
+
+function nextQ(){ i++; if (i >= TOTAL) return finish(); render(); }
 
 function finish(){
-  show("end");
-  $("pb").style.width="100%";
-  const n=deck.length,p=Math.round(score/n*100);
-  $("final").textContent=score+" / "+n+" ("+p+"%)";
-  $("msg").textContent=p>=90?"Excellent! You are ready for the test.":p>=75?"Great work! Review the missed questions below and you will be set.":p>=50?"Good start. Go through the answers below, then try again.":"Keep practicing. Read each explanation below, then try again.";
-  const m=$("missed");m.innerHTML="";
-  if(wrong.length){
-    const h=document.createElement("h2");h.textContent="Review these ("+wrong.length+")";m.appendChild(h);
-    wrong.forEach(k=>{
-      const d=document.createElement("div");d.className="miss";
-      const b=document.createElement("b");b.textContent=Q[k][0];
-      const a=document.createElement("span");a.textContent="Answer: "+Q[k][1]+". "+Q[k][5];
-      d.appendChild(b);d.appendChild(a);m.appendChild(d);
-    });
-  }
+  show("result");
+  $("rname").textContent = "Well done, " + name + "!";
+  $("rscore").textContent = score;
+  const arc = $("arc"); arc.style.strokeDashoffset = CIRC;
+  setTimeout(()=>{ arc.style.strokeDashoffset = CIRC * (1 - score/TOTAL); }, 80);
+  const pct = score / TOTAL;
+  const stars = pct >= .9 ? 3 : pct >= .6 ? 2 : pct >= .3 ? 1 : 0;
+  $("stars").textContent = "⭐".repeat(stars) + "☆".repeat(3-stars);
+  $("rmsg").textContent = pct >= .9 ? "Amazing! You are an ICT Star! 🌟"
+    : pct >= .6 ? "Very good! Keep practising! 👏"
+    : "Good try! Let's learn more and try again! 💪";
+  const r = $("review");
+  if (wrongs.length){
+    r.classList.remove("hidden");
+    r.innerHTML = "<h3>Let's remember these answers</h3>" +
+      wrongs.map(q=>'<div class="row"><span>'+q.e+'</span><span>'+q.q+'<i>'+q.a+'</i></span></div>').join("");
+  } else r.classList.add("hidden");
 }
 
-$("next").onclick=()=>{if(i<deck.length-1){i++;ask()}else finish()};
-$("again").onclick=()=>begin(mode);
-$("home").onclick=()=>show("start");
-document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>begin(b.dataset.m));
+$("name").addEventListener("keydown", e => { if (e.key === "Enter") startQuiz(); });
 </script>
 </body>
 </html>
