@@ -90,10 +90,10 @@
     font-size:3rem;background:linear-gradient(135deg,#eef2ff,#fef9c3);
     border:3px solid #fff;box-shadow:0 8px 20px rgba(79,70,229,.15);
   }
-  .qtext{text-align:center;font-size:1.4rem;font-weight:900;color:var(--navy);line-height:1.3;margin-bottom:20px}
+  .qtext{text-align:center;font-size:1.5rem;font-weight:900;color:var(--navy);line-height:1.3;margin-bottom:20px}
   .opt{
     display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;
-    font:inherit;font-weight:800;font-size:1.1rem;color:var(--ink);
+    font:inherit;font-weight:800;font-size:1.15rem;color:var(--ink);
     background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;
     transition:border-color .12s,background .12s,transform .08s;
   }
@@ -132,7 +132,7 @@
 
   @media(max-width:480px){
     .hero h1{font-size:1.6rem}.panel{padding:8px 18px 24px}
-    .qtext{font-size:1.2rem}.btnrow{grid-template-columns:1fr}
+    .qtext{font-size:1.3rem}.btnrow{grid-template-columns:1fr}
   }
   @media print{
     body{background:#fff}main{box-shadow:none}.btnrow,footer{display:none}
@@ -214,37 +214,38 @@
 <footer>© Giggles Montessori School</footer>
 
 <script>
+// Very simple Grade 1 questions. Wrong answers are believable, answer positions are shuffled.
 const BANK = [
- {e:"🖥️",q:"Which part of the computer shows pictures and words?",a:"Monitor",w:["Keyboard","Mouse","Printer"]},
- {e:"⌨️",q:"Which part do we use to type letters and numbers?",a:"Keyboard",w:["Monitor","Speakers","Mouse"]},
- {e:"🖱️",q:"Which part do we move to point and click on the screen?",a:"Mouse",w:["Keyboard","Printer","Speakers"]},
- {e:"🖨️",q:"Which machine puts our work onto paper?",a:"Printer",w:["Scanner","Monitor","Keyboard"]},
- {e:"🔊",q:"What do speakers give us?",a:"Sound",w:["Pictures","Power","Paper copies"]},
- {e:"🧠",q:"Which part is called the brain of the computer?",a:"CPU",w:["Monitor","Mouse","Speakers"]},
- {e:"🔌",q:"Which button do we press to turn the computer on?",a:"Power button",w:["Enter key","Space bar","Left mouse button"]},
- {e:"💼",q:"Which computer can you easily carry in a bag?",a:"Laptop",w:["Desktop computer","Printer","Monitor"]},
- {e:"📱",q:"How do we control a tablet?",a:"By touching the screen",w:["By turning a wheel","By pressing a pedal","By pulling its cable"]},
- {e:"␣",q:"Which key makes a space between words?",a:"Space bar",w:["Enter key","Shift key","Tab key"]},
- {e:"↩️",q:"Which key do we press to start a new line?",a:"Enter key",w:["Space bar","Backspace key","Caps Lock key"]},
- {e:"⌫",q:"Which key rubs out a letter we typed by mistake?",a:"Backspace key",w:["Enter key","Space bar","Shift key"]},
- {e:"🔠",q:"Which key do we hold down to type a capital letter?",a:"Shift key",w:["Tab key","Delete key","Enter key"]},
- {e:"👆",q:"Pressing the left mouse button two times quickly is called…",a:"Double click",w:["Single click","Drag","Scroll"]},
- {e:"✋",q:"Holding the mouse button and moving it to carry a picture is called…",a:"Drag",w:["Click","Double click","Scroll"]},
- {e:"↖️",q:"What is the little arrow that moves on the screen when we move the mouse?",a:"Pointer",w:["Icon","Folder","Window"]},
- {e:"🪑",q:"What is the best way to sit when using a computer?",a:"Sit up straight",w:["Lean close to the screen","Slouch low in the chair","Rest your chin on the desk"]},
- {e:"🧼",q:"What should we do before using a computer?",a:"Wash and dry our hands",w:["Eat a snack first","Rub our hands on the screen","Pull the cables to test them"]},
- {e:"🥤",q:"Why should we keep drinks away from the computer?",a:"A spill can damage it",w:["It makes the screen brighter","It makes the keys louder","It uses up the battery"]},
- {e:"🎨",q:"Which program do we use to draw and colour pictures?",a:"Paint",w:["Calculator","Notepad","Clock"]},
- {e:"🧮",q:"Which program helps us add and subtract numbers?",a:"Calculator",w:["Paint","Camera","Music player"]},
- {e:"🌐",q:"What do we use to look at websites on the Internet?",a:"A web browser",w:["A calculator","A speaker","A keyboard"]},
- {e:"😨",q:"You see something scary on the Internet. What should you do?",a:"Tell a trusted grown-up",w:["Keep it a secret","Click on it again","Show it to your friends"]},
- {e:"🔑",q:"What should you do with your password?",a:"Keep it secret",w:["Tell your best friend","Share it with anyone who asks nicely","Write it on the screen"]},
- {e:"📺",q:"Which of these is an OUTPUT device (it shows or gives out information)?",a:"Monitor",w:["Keyboard","Mouse","Microphone"]},
- {e:"🎤",q:"Which device do we speak into to record our voice?",a:"Microphone",w:["Webcam","Speaker","Printer"]},
- {e:"📷",q:"Which device helps us show our face in a video call?",a:"Webcam",w:["Scanner","Speaker","Mouse"]},
- {e:"🗂️",q:"What do we call the small pictures on the screen that open programs?",a:"Icons",w:["Cables","Ports","Keys"]},
- {e:"📁",q:"Where can we keep our saved files together?",a:"In a folder",w:["On a mouse pad","In a power strip","In the speakers"]},
- {e:"⏻",q:"What is the right way to switch off a computer?",a:"Use the Shut down option",w:["Pull the plug out","Close the lid while it is working","Press the keyboard hard"]}
+ {e:"🖥️",q:"Which one shows pictures?",a:"Monitor",w:["Keyboard","Mouse","Printer"]},
+ {e:"⌨️",q:"Which one do we type with?",a:"Keyboard",w:["Monitor","Speaker","Mouse"]},
+ {e:"🖱️",q:"Which one do we click with?",a:"Mouse",w:["Keyboard","Printer","Speaker"]},
+ {e:"🖨️",q:"Which one prints on paper?",a:"Printer",w:["Scanner","Monitor","Mouse"]},
+ {e:"🔊",q:"Which one gives us sound?",a:"Speaker",w:["Keyboard","Mouse","Printer"]},
+ {e:"🧠",q:"Which part is the brain of the computer?",a:"CPU",w:["Monitor","Mouse","Speaker"]},
+ {e:"🔌",q:"How do we turn on a computer?",a:"Press the power button",w:["Press the space bar","Click the mouse twice","Type our name"]},
+ {e:"💼",q:"Which computer can we carry?",a:"Laptop",w:["Desktop","Monitor","Printer"]},
+ {e:"📱",q:"Which one has a screen we touch with our finger?",a:"Tablet",w:["Mouse","Keyboard","Speaker"]},
+ {e:"␣",q:"Which key makes a space between words?",a:"Space bar",w:["Enter","Shift","Tab"]},
+ {e:"↩️",q:"Which key starts a new line?",a:"Enter",w:["Space bar","Backspace","Caps Lock"]},
+ {e:"⌫",q:"Which key rubs out a mistake?",a:"Backspace",w:["Enter","Space bar","Shift"]},
+ {e:"🔠",q:"Which key helps us type a big letter?",a:"Shift",w:["Tab","Delete","Enter"]},
+ {e:"👆",q:"Two quick clicks is called…",a:"Double click",w:["Single click","Drag","Scroll"]},
+ {e:"✋",q:"Holding the mouse and moving a picture is called…",a:"Drag",w:["Click","Double click","Scroll"]},
+ {e:"↖️",q:"What is the little arrow on the screen called?",a:"Pointer",w:["Icon","Folder","Window"]},
+ {e:"🪑",q:"How should we sit at the computer?",a:"Sit up straight",w:["Lean very close","Slouch down","Put feet on the desk"]},
+ {e:"🧼",q:"Before using a computer, we should…",a:"Wash our hands",w:["Eat our lunch","Colour on the screen","Pull the cables"]},
+ {e:"🥤",q:"Why keep water away from a computer?",a:"It can spoil it",w:["It makes it faster","It makes it louder","It makes the screen bigger"]},
+ {e:"🎨",q:"Which program do we use to draw?",a:"Paint",w:["Calculator","Clock","Notepad"]},
+ {e:"🧮",q:"Which program helps us add numbers?",a:"Calculator",w:["Paint","Camera","Clock"]},
+ {e:"🌐",q:"What do we use to go on the Internet?",a:"Web browser",w:["Paint","Calculator","Printer"]},
+ {e:"😨",q:"We see something scary online. We should…",a:"Tell a grown-up",w:["Keep it a secret","Click it again","Turn up the sound"]},
+ {e:"🔑",q:"Who can know our password?",a:"Only us and our parents",w:["Our friends","Everyone in class","Anyone online"]},
+ {e:"🎧",q:"Which one do we wear on our ears to listen?",a:"Headphones",w:["Webcam","Keyboard","Printer"]},
+ {e:"🎤",q:"Which one do we talk into?",a:"Microphone",w:["Webcam","Printer","Mouse"]},
+ {e:"📷",q:"Which one shows our face in a video call?",a:"Webcam",w:["Microphone","Keyboard","Printer"]},
+ {e:"🗂️",q:"What do we call the small pictures on the screen?",a:"Icons",w:["Cables","Keys","Ports"]},
+ {e:"📁",q:"Where do we keep our files?",a:"In a folder",w:["On the keyboard","In the speaker","On the mouse pad"]},
+ {e:"⏻",q:"How do we switch off a computer?",a:"Click Shut down",w:["Pull the plug","Hit the screen","Close it while working"]}
 ];
 
 const TOTAL = 30, CIRC = 389.6, LETTERS = ["A","B","C","D"];
