@@ -3,209 +3,363 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Math Quiz</title>
+<title>ICT Quiz | Giggles Montessori School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#fff8e7;--card:#ffffff;--ink:#2d2a4a;--purple:#7c4dff;--purple-d:#5b34d6;--green:#2ecc71;--red:#ff5c6c;--yellow:#ffd23f;--blue:#4dabf7;--line:#e8e2ff}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;background:linear-gradient(160deg,#fff8e7,#e9f4ff 60%,#f3e8ff);color:var(--ink);min-height:100vh;display:flex;justify-content:center;padding:20px 14px}
-  .app{width:100%;max-width:680px}
-  .card{background:var(--card);border-radius:26px;padding:26px 24px;box-shadow:0 10px 30px rgba(92,60,200,.15);border:3px solid var(--line)}
-  h1{margin:0 0 6px;font-size:2.2rem;color:var(--purple)}
-  .sub{margin:0 0 18px;font-size:1.05rem;opacity:.85}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
-  .chip{background:#f3ecff;color:var(--purple-d);padding:7px 14px;border-radius:999px;font-weight:700;font-size:.9rem}
-  .btn{background:var(--purple);color:#fff;border:0;border-radius:16px;padding:14px 28px;font-size:1.15rem;font-weight:800;cursor:pointer;box-shadow:0 5px 0 var(--purple-d);transition:transform .08s;font-family:inherit}
-  .btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--purple-d)}
-  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:800}
-  .bar{height:14px;background:#efeaff;border-radius:999px;overflow:hidden;margin-bottom:20px}
-  .bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--purple));border-radius:999px;transition:width .3s}
-  .topic{display:inline-block;background:var(--yellow);padding:5px 12px;border-radius:999px;font-weight:800;font-size:.8rem;margin-bottom:12px}
-  .q{font-size:1.5rem;line-height:1.45;font-weight:800;margin:0 0 20px}
-  .arr{display:block;font-size:1.8rem;line-height:1.5;margin-top:8px;letter-spacing:3px}
-  .opts{display:grid;gap:12px}
-  .opt{background:#faf8ff;border:3px solid var(--line);border-radius:18px;padding:15px 18px;font-size:1.25rem;font-weight:700;text-align:left;cursor:pointer;color:var(--ink);font-family:inherit;transition:transform .08s,border-color .15s}
-  .opt:hover:not(:disabled){border-color:var(--purple);transform:translateY(-2px)}
+  :root{
+    --navy:#1e2a5a; --indigo:#4f46e5; --indigo-d:#3730a3; --sky:#e0e7ff;
+    --sun:#fbbf24; --sun-d:#d97706; --green:#16a34a; --green-bg:#dcfce7;
+    --red:#dc2626; --red-bg:#fee2e2; --ink:#1f2544; --muted:#6b7280;
+    --line:#e5e7f3; --bg:#f4f6ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Nunito","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+    color:var(--ink);min-height:100vh;
+    background:
+      radial-gradient(circle at 10% 0%, #e0e7ff 0, transparent 40%),
+      radial-gradient(circle at 100% 100%, #fef3c7 0, transparent 40%),
+      var(--bg);
+    display:flex;flex-direction:column;align-items:center;padding:20px 14px 30px;
+  }
+  header.brand{display:flex;align-items:center;gap:12px;margin-bottom:18px;max-width:680px;width:100%}
+  .crest{
+    width:52px;height:52px;border-radius:16px;flex:none;
+    background:linear-gradient(135deg,var(--sun),#f59e0b);
+    display:grid;place-items:center;font-size:1.7rem;
+    box-shadow:0 6px 14px rgba(245,158,11,.35);
+  }
+  .brand h2{font-size:1.15rem;font-weight:900;color:var(--navy);line-height:1.15}
+  .brand p{font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+
+  main{
+    width:100%;max-width:680px;background:#fff;border-radius:28px;
+    box-shadow:0 20px 50px rgba(30,42,90,.12),0 2px 6px rgba(30,42,90,.06);
+    overflow:hidden;
+  }
+  .hidden{display:none!important}
+
+  /* ---------- START ---------- */
+  .hero{
+    background:linear-gradient(135deg,var(--indigo) 0%,#7c3aed 100%);
+    color:#fff;text-align:center;padding:38px 24px 44px;position:relative;
+  }
+  .hero::after{
+    content:"";position:absolute;left:0;right:0;bottom:-1px;height:28px;background:#fff;
+    border-radius:28px 28px 0 0;
+  }
+  .hero .ico{font-size:3.6rem;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+  .hero h1{font-size:2rem;font-weight:900;margin:8px 0 6px;letter-spacing:-.3px}
+  .hero p{opacity:.92;font-weight:600}
+  .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:99px;font-weight:800;font-size:.85rem}
+  .panel{padding:8px 28px 30px}
+  label{display:block;font-weight:800;font-size:.9rem;color:var(--navy);margin-bottom:8px}
+  input{
+    width:100%;font:inherit;font-weight:700;font-size:1.15rem;padding:14px 16px;
+    border:2px solid var(--line);border-radius:14px;background:#fafbff;color:var(--ink);transition:.15s;
+  }
+  input:focus{outline:none;border-color:var(--indigo);background:#fff;box-shadow:0 0 0 4px rgba(79,70,229,.15)}
+  .levels{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+  .level{
+    font:inherit;cursor:pointer;text-align:center;background:#fafbff;color:var(--ink);
+    border:2px solid var(--line);border-radius:16px;padding:14px 8px;transition:.15s;
+  }
+  .level b{display:block;font-size:1.6rem;margin-bottom:2px}
+  .level span{display:block;font-weight:900;font-size:1.05rem;color:var(--navy)}
+  .level small{display:block;font-weight:700;font-size:.78rem;color:var(--muted)}
+  .level:hover{border-color:var(--indigo)}
+  .level.on{border-color:var(--indigo);background:var(--sky);box-shadow:0 0 0 4px rgba(79,70,229,.15)}
+  .btn{
+    display:block;width:100%;font:inherit;font-weight:900;font-size:1.15rem;cursor:pointer;
+    border:none;border-radius:14px;padding:15px 18px;margin-top:16px;color:#fff;
+    background:linear-gradient(180deg,#6366f1,var(--indigo));
+    box-shadow:0 5px 0 var(--indigo-d),0 10px 20px rgba(79,70,229,.25);
+    transition:transform .08s, box-shadow .08s;
+  }
+  .btn:hover{filter:brightness(1.06)}
+  .btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--indigo-d)}
+  .btn.go{background:linear-gradient(180deg,#22c55e,var(--green));box-shadow:0 5px 0 #166534,0 10px 20px rgba(22,163,74,.25)}
+  .btn.go:active{box-shadow:0 1px 0 #166534}
+  .btn.ghost{background:#fff;color:var(--indigo);border:2px solid var(--sky);box-shadow:none}
+  .btn.ghost:active{transform:none}
+  .tips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+  .tip{background:var(--bg);border-radius:14px;padding:12px 8px;text-align:center;font-size:.8rem;font-weight:700;color:var(--muted)}
+  .tip b{display:block;font-size:1.4rem;margin-bottom:2px}
+
+  /* ---------- QUIZ ---------- */
+  .qhead{padding:20px 26px 0}
+  .meta{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:.9rem;color:var(--muted);margin-bottom:10px}
+  .pill{background:var(--sky);color:var(--indigo-d);padding:5px 12px;border-radius:99px}
+  .bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+  .bar div{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--indigo),#a78bfa);transition:width .35s}
+  .qbody{padding:22px 26px 28px}
+  .qemoji{
+    width:96px;height:96px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;
+    font-size:3rem;background:linear-gradient(135deg,#eef2ff,#fef9c3);
+    border:3px solid #fff;box-shadow:0 8px 20px rgba(79,70,229,.15);
+  }
+  .qtext{text-align:center;font-size:1.5rem;font-weight:900;color:var(--navy);line-height:1.3;margin-bottom:20px}
+  .opt{
+    display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;
+    font:inherit;font-weight:800;font-size:1.15rem;color:var(--ink);
+    background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;
+    transition:border-color .12s,background .12s,transform .08s;
+  }
+  .opt .k{
+    flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
+    background:var(--sky);color:var(--indigo-d);font-weight:900;
+  }
+  .opt:hover:not(:disabled){border-color:var(--indigo);background:#f8f9ff;transform:translateX(3px)}
   .opt:disabled{cursor:default}
-  .opt.right{background:#e3fbec;border-color:var(--green)}
-  .opt.wrong{background:#ffe8eb;border-color:var(--red)}
-  .fb{margin-top:18px;padding:14px 16px;border-radius:16px;font-size:1.05rem;line-height:1.5;display:none}
-  .fb.ok{display:block;background:#e3fbec;border:2px solid var(--green)}
-  .fb.no{display:block;background:#fff0f1;border:2px solid var(--red)}
-  .next{margin-top:18px;text-align:right;display:none}
-  .score-big{font-size:4rem;font-weight:900;color:var(--purple);margin:4px 0}
-  .msg{font-size:1.25rem;font-weight:800;margin-bottom:18px}
-  .rev{margin:18px 0 0;padding:0;list-style:none}
-  .rev li{background:#faf8ff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;font-size:1rem;line-height:1.45}
-  .rev b{color:var(--green)}
-  .hidden{display:none}
-  @media(max-width:480px){.q{font-size:1.25rem}.opt{font-size:1.1rem}h1{font-size:1.8rem}}
+  .opt.right{background:var(--green-bg);border-color:var(--green)}
+  .opt.right .k{background:var(--green);color:#fff}
+  .opt.wrong{background:var(--red-bg);border-color:var(--red)}
+  .opt.wrong .k{background:var(--red);color:#fff}
+  .fb{text-align:center;font-weight:900;font-size:1.05rem;min-height:1.5em;margin:6px 0 0}
+
+  /* ---------- RESULT ---------- */
+  .rtop{background:linear-gradient(135deg,var(--indigo),#7c3aed);color:#fff;text-align:center;padding:30px 20px 60px}
+  .rtop h1{font-size:1.6rem;font-weight:900}
+  .rtop p{opacity:.9;font-weight:700;margin-top:4px}
+  .rbody{padding:0 26px 30px;margin-top:-44px;text-align:center}
+  .ring{position:relative;width:150px;height:150px;margin:0 auto;background:#fff;border-radius:50%;box-shadow:0 10px 26px rgba(30,42,90,.18)}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .num{position:absolute;inset:0;display:grid;place-content:center;font-size:2.2rem;font-weight:900;color:var(--navy);line-height:1}
+  .ring .num small{font-size:.85rem;color:var(--muted);font-weight:800}
+  .stars{font-size:2.2rem;margin:14px 0 2px;letter-spacing:4px}
+  .msg{font-size:1.2rem;font-weight:800;color:var(--navy);margin-bottom:6px}
+  .review{text-align:left;background:#fffbeb;border:2px solid #fde68a;border-radius:16px;padding:14px 16px;margin-top:16px}
+  .review h3{font-size:1rem;color:var(--sun-d);margin-bottom:8px}
+  .review .row{display:flex;gap:10px;padding:8px 0;border-top:1px dashed #fde68a;font-size:.95rem;font-weight:700}
+  .review .row:first-of-type{border-top:none}
+  .review .row span:first-child{font-size:1.3rem}
+  .review .row i{display:block;font-style:normal;color:var(--green);font-weight:900}
+  .btnrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+
+  footer{margin-top:18px;font-size:.8rem;font-weight:700;color:var(--muted);text-align:center}
+
+  @media(max-width:480px){
+    .hero h1{font-size:1.6rem}.panel{padding:8px 18px 24px}
+    .qtext{font-size:1.3rem}.btnrow{grid-template-columns:1fr}
+  }
+  @media print{
+    body{background:#fff}main{box-shadow:none}.btnrow,footer{display:none}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
 </style>
 </head>
 <body>
-<div class="app">
 
-  <div id="start" class="card">
-    <h1>⭐ Math Quiz</h1>
-    <p class="sub">Operations and Algebraic Thinking. 50 new questions. Pick the best answer for each one!</p>
-    <div class="chips">
-      <span class="chip">➕ Word problems</span>
-      <span class="chip">🔟 Facts within 20</span>
-      <span class="chip">⚖️ Odd and even</span>
-      <span class="chip">🟦 Groups and arrays</span>
+<header class="brand">
+  <div class="crest">🎈</div>
+  <div>
+    <h2>Giggles Montessori School</h2>
+    <p>ICT Assessment</p>
+  </div>
+</header>
+
+<main>
+  <!-- START -->
+  <section id="start">
+    <div class="hero">
+      <div class="ico">💻</div>
+      <h1>ICT Quiz</h1>
+      <p>Let's see what you know about computers!</p>
+      <div class="chips"><span class="chip">20 Questions</span><span class="chip">Easy Fun Test</span></div>
     </div>
-    <button class="btn" id="startBtn">Start Quiz</button>
-  </div>
-
-  <div id="play" class="card hidden">
-    <div class="top"><span id="count">Question 1 of 50</span><span id="score">⭐ 0</span></div>
-    <div class="bar"><div id="fill"></div></div>
-    <div class="topic" id="topic"></div>
-    <p class="q" id="q"></p>
-    <div class="opts" id="opts"></div>
-    <div class="fb" id="fb"></div>
-    <div class="next" id="next"><button class="btn" id="nextBtn">Next ➜</button></div>
-  </div>
-
-  <div id="end" class="card hidden" style="text-align:center">
-    <h1>🎉 All done!</h1>
-    <div class="score-big" id="finalScore"></div>
-    <div class="msg" id="finalMsg"></div>
-    <button class="btn" id="againBtn">Play Again</button>
-    <div id="reviewWrap" class="hidden" style="text-align:left;margin-top:26px">
-      <h3>Questions to practise</h3>
-      <ul class="rev" id="rev"></ul>
+    <div class="panel">
+      <label>Choose your grade</label>
+      <div class="levels">
+        <button class="level on" id="lv-g12" onclick="setLevel('g12')"><b>🧒</b><span>Grades 1 &amp; 2</span><small>20 easy questions</small></button>
+        <button class="level" id="lv-g34" onclick="setLevel('g34')"><b>👧</b><span>Grades 3 &amp; 4</span><small>20 easy questions</small></button>
+      </div>
+      <label for="name">Your name</label>
+      <input id="name" placeholder="Type your name here" maxlength="30" autocomplete="off">
+      <button class="btn go" onclick="startQuiz()">Start Quiz ▶</button>
+      <div class="tips">
+        <div class="tip"><b>👆</b>Tap one answer</div>
+        <div class="tip"><b>✅</b>See if you are right</div>
+        <div class="tip"><b>⭐</b>Win up to 3 stars</div>
+      </div>
     </div>
-  </div>
+  </section>
 
-</div>
+  <!-- QUIZ -->
+  <section id="quiz" class="hidden">
+    <div class="qhead">
+      <div class="meta"><span id="who"></span><span class="pill" id="count"></span></div>
+      <div class="bar"><div id="prog"></div></div>
+    </div>
+    <div class="qbody">
+      <div class="qemoji" id="qe"></div>
+      <div class="qtext" id="qt"></div>
+      <div id="opts"></div>
+      <div class="fb" id="fb"></div>
+      <button class="btn hidden" id="next" onclick="nextQ()">Next ➜</button>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="hidden">
+    <div class="rtop">
+      <h1 id="rname"></h1>
+      <p id="rsub"></p>
+    </div>
+    <div class="rbody">
+      <div class="ring">
+        <svg width="150" height="150" viewBox="0 0 150 150">
+          <circle cx="75" cy="75" r="62" fill="none" stroke="#eef0fb" stroke-width="12"/>
+          <circle id="arc" cx="75" cy="75" r="62" fill="none" stroke="#4f46e5" stroke-width="12" stroke-linecap="round" stroke-dasharray="389.6" stroke-dashoffset="389.6" style="transition:stroke-dashoffset .9s ease"/>
+        </svg>
+        <div class="num"><span id="rscore"></span><small>out of 20</small></div>
+      </div>
+      <div class="stars" id="stars"></div>
+      <div class="msg" id="rmsg"></div>
+      <div class="review hidden" id="review"></div>
+      <div class="btnrow">
+        <button class="btn" onclick="startQuiz()">Try Again 🔁</button>
+        <button class="btn ghost" onclick="window.print()">Print Result 🖨️</button>
+      </div>
+      <button class="btn ghost" onclick="goHome()">Choose Another Grade 🏠</button>
+    </div>
+  </section>
+</main>
+
+<footer>© Giggles Montessori School</footer>
 
 <script>
-const WP="Word Problem", FL="Facts within 20", OE="Odd and Even", AR="Groups and Arrays";
-const Q=[
-/* ---------- Word problems within 100 ---------- */
-{t:WP,q:"Kemi has 56 beads. She buys 27 more beads. How many beads does Kemi have now?",a:"83",w:["73","79","29"],e:"56 + 27 = 83. Ones: 6 + 7 = 13, so write 3 and carry 1 ten. Tens: 5 + 2 + 1 = 8."},
-{t:WP,q:"A baker makes 74 rolls. She sells 38 of them. How many rolls are left?",a:"36",w:["46","112","34"],e:"74 − 38 = 36. Regroup one ten so you can take 8 from 14."},
-{t:WP,q:"Chidi has 48 stickers. He gives 19 stickers to his sister. How many stickers does Chidi have left?",a:"29",w:["39","67","31"],e:"48 − 19 = 29. Take away 20, then add 1 back."},
-{t:WP,q:"A tray has 25 red cherries and 36 yellow cherries. How many cherries are on the tray?",a:"61",w:["51","59","11"],e:"25 + 36 = 61. Ones: 5 + 6 = 11, so carry 1 ten."},
-{t:WP,q:"A pond has 82 fish. 45 fish are orange and the rest are gold. How many fish are gold?",a:"37",w:["47","127","43"],e:"82 − 45 = 37 gold fish."},
-{t:WP,q:"Ife has 39 pencils. Dayo has 14 more pencils than Ife. How many pencils does Dayo have?",a:"53",w:["25","43","52"],e:"\"14 more than\" means add: 39 + 14 = 53."},
-{t:WP,q:"Ola read 67 pages. Tolu read 28 fewer pages than Ola. How many pages did Tolu read?",a:"39",w:["95","49","41"],e:"\"28 fewer than\" means take away: 67 − 28 = 39."},
-{t:WP,q:"Some children are on a playground. Then 23 more children join them and now there are 71 children. How many children were on the playground at first?",a:"48",w:["94","58","52"],e:"? + 23 = 71, so 71 − 23 = 48."},
-{t:WP,q:"One shelf has 17 books, the next shelf has 26 books and the last shelf has 15 books. How many books are there on the three shelves?",a:"58",w:["48","68","57"],e:"17 + 26 = 43, then 43 + 15 = 58."},
-{t:WP,q:"A shop has 100 balls. It sells 43 balls in the morning and 29 balls in the afternoon. How many balls are left?",a:"28",w:["57","72","38"],e:"100 − 43 = 57, then 57 − 29 = 28."},
-{t:WP,q:"The red team scored 58 points. The blue team scored 76 points. How many more points did the blue team score?",a:"18",w:["134","28","22"],e:"Find the difference: 76 − 58 = 18."},
-{t:WP,q:"Ben has 35 coins. He finds 18 more coins and then loses 9 coins. How many coins does Ben have now?",a:"44",w:["53","62","26"],e:"35 + 18 = 53, then 53 − 9 = 44."},
-{t:WP,q:"There are 90 cars in a parking lot. 34 cars drive away and then 12 cars drive in. How many cars are in the parking lot now?",a:"68",w:["56","44","136"],e:"90 − 34 = 56, then 56 + 12 = 68."},
-{t:WP,q:"Ada has 64 stamps. She gives some away and has 38 stamps left. How many stamps did Ada give away?",a:"26",w:["102","36","28"],e:"64 − 38 = 26 stamps were given away."},
+// All questions are simple. Wrong answers are believable, and answer positions are shuffled every time.
+const BANKS = {
+  g12: { label:"Grades 1 & 2", list:[
+    {e:"🖥️",q:"Which one shows pictures?",a:"Monitor",w:["Keyboard","Mouse","Printer"]},
+    {e:"⌨️",q:"Which one do we type with?",a:"Keyboard",w:["Monitor","Speaker","Mouse"]},
+    {e:"🖱️",q:"Which one do we click with?",a:"Mouse",w:["Keyboard","Printer","Speaker"]},
+    {e:"🖨️",q:"Which one prints on paper?",a:"Printer",w:["Scanner","Monitor","Mouse"]},
+    {e:"🧠",q:"Which part is the brain of the computer?",a:"CPU",w:["Monitor","Mouse","Speaker"]},
+    {e:"🔌",q:"How do we turn on a computer?",a:"Press the power button",w:["Press the space bar","Click the mouse twice","Type our name"]},
+    {e:"💼",q:"Which computer can we carry?",a:"Laptop",w:["Desktop","Monitor","Printer"]},
+    {e:"␣",q:"Which key makes a space between words?",a:"Space bar",w:["Enter","Shift","Tab"]},
+    {e:"↩️",q:"Which key starts a new line?",a:"Enter",w:["Space bar","Backspace","Caps Lock"]},
+    {e:"⌫",q:"Which key rubs out a mistake?",a:"Backspace",w:["Enter","Space bar","Shift"]},
+    {e:"👆",q:"Two quick clicks is called…",a:"Double click",w:["Single click","Drag","Scroll"]},
+    {e:"✋",q:"Holding the mouse and moving a picture is called…",a:"Drag",w:["Click","Double click","Scroll"]},
+    {e:"↖️",q:"What is the little arrow on the screen called?",a:"Pointer",w:["Icon","Folder","Window"]},
+    {e:"🪑",q:"How should we sit at the computer?",a:"Sit up straight",w:["Lean very close","Slouch down","Put feet on the desk"]},
+    {e:"🎨",q:"Which program do we use to draw?",a:"Paint",w:["Calculator","Clock","Notepad"]},
+    {e:"🌐",q:"What do we use to go on the Internet?",a:"Web browser",w:["Paint","Calculator","Printer"]},
+    {e:"😨",q:"We see something scary online. We should…",a:"Tell a grown-up",w:["Keep it a secret","Click it again","Turn up the sound"]},
+    {e:"🔑",q:"Who can know our password?",a:"Only us and our parents",w:["Our friends","Everyone in class","Anyone online"]},
+    {e:"🎤",q:"Which one do we talk into?",a:"Microphone",w:["Webcam","Printer","Mouse"]},
+    {e:"⏻",q:"How do we switch off a computer?",a:"Click Shut down",w:["Pull the plug","Hit the screen","Close it while working"]}
+  ]},
+  g34: { label:"Grades 3 & 4", list:[
+    {e:"💾",q:"Which one can we use to carry our files?",a:"USB flash drive",w:["Monitor","Speaker","Mouse"]},
+    {e:"📋",q:"Which keys together COPY?",a:"Ctrl + C",w:["Ctrl + V","Ctrl + X","Ctrl + P"]},
+    {e:"📌",q:"Which keys together PASTE?",a:"Ctrl + V",w:["Ctrl + C","Ctrl + S","Ctrl + X"]},
+    {e:"📥",q:"What does the Save button do?",a:"Keeps our work to open later",w:["Prints our work","Turns off the computer","Makes the words bold"]},
+    {e:"📱",q:"Programs and apps are called…",a:"Software",w:["Hardware","Cables","Ports"]},
+    {e:"🖥️",q:"Parts of the computer we can touch are called…",a:"Hardware",w:["Software","Apps","Websites"]},
+    {e:"⌨️",q:"A keyboard is an INPUT device. It…",a:"Puts information in",w:["Shows information","Prints on paper","Plays sound"]},
+    {e:"📺",q:"A monitor is an OUTPUT device. It…",a:"Shows information",w:["Types letters","Moves the pointer","Stores files"]},
+    {e:"📝",q:"Which program do we use to type a story?",a:"Microsoft Word",w:["Calculator","Paint","Web browser"]},
+    {e:"🅱️",q:"Which button makes our words thick and dark?",a:"Bold (B)",w:["Italic (I)","Underline (U)","Copy"]},
+    {e:"🌐",q:"Which one is a web browser?",a:"Google Chrome",w:["Microsoft Word","Paint","Calculator"]},
+    {e:"🔍",q:"What helps us search for answers online?",a:"A search engine like Google",w:["A printer","A USB drive","A mouse pad"]},
+    {e:"📧",q:"What is an email?",a:"A message sent on the Internet",w:["A letter from the post office","A phone call","A printed photo"]},
+    {e:"🔑",q:"A strong password has…",a:"Letters, numbers and symbols",w:["Only our name","Only 1234","The same words as our username"]},
+    {e:"🚫",q:"A stranger online asks for our address. We should…",a:"Not share it and tell a grown-up",w:["Share it politely","Share it if they are friendly","Share it only at weekends"]},
+    {e:"🗑️",q:"What does Delete do to a file?",a:"Removes it",w:["Saves it","Copies it","Prints it"]},
+    {e:"📁",q:"What do we call a group of files kept together?",a:"Folder",w:["Icon","Cursor","Window"]},
+    {e:"❌",q:"Which button closes a window?",a:"The X button",w:["The power button","The Enter key","The space bar"]},
+    {e:"🧽",q:"How do we look after a computer?",a:"Keep it clean and dry",w:["Wipe it with a wet cloth","Pull the cables to unplug","Put heavy books on it"]},
+    {e:"↩️",q:"What does Ctrl + Z do?",a:"Undo our last action",w:["Save our work","Print our work","Copy our work"]}
+  ]}
+};
 
-/* ---------- Facts within 20 ---------- */
-{t:FL,q:"9 + 5 = ?",a:"14",w:["13","15","12"],e:"9 + 1 = 10, then 10 + 4 = 14."},
-{t:FL,q:"14 − 8 = ?",a:"6",w:["5","7","22"],e:"14 − 4 = 10, then 10 − 4 = 6."},
-{t:FL,q:"8 + 8 = ?",a:"16",w:["15","17","14"],e:"8 + 8 is a doubles fact. Double 8 is 16."},
-{t:FL,q:"12 − 7 = ?",a:"5",w:["4","6","19"],e:"7 + 5 = 12, so 12 − 7 = 5."},
-{t:FL,q:"6 + 9 = ?",a:"15",w:["14","16","13"],e:"Make a ten: 9 + 1 = 10, then 10 + 5 = 15."},
-{t:FL,q:"11 − 4 = ?",a:"7",w:["6","8","15"],e:"11 − 1 = 10, then 10 − 3 = 7."},
-{t:FL,q:"? + 7 = 15. What is the missing number?",a:"8",w:["7","9","22"],e:"7 + 8 = 15, so the missing number is 8."},
-{t:FL,q:"13 − ? = 5. What is the missing number?",a:"8",w:["7","9","18"],e:"13 − 8 = 5, because 5 + 8 = 13."},
-{t:FL,q:"5 + 8 = 10 + ?. What number goes in the box?",a:"3",w:["2","4","13"],e:"Move 5 from the 8 to the 5 to make a ten: 10 + 3 = 13."},
-{t:FL,q:"Which fact equals 14?",a:"6 + 8",w:["7 + 8","5 + 8","9 + 6"],e:"6 + 8 = 14. The others are 15, 13 and 15."},
-{t:FL,q:"What is double 9?",a:"18",w:["17","19","11"],e:"Doubles: 9 + 9 = 18."},
-{t:FL,q:"17 − 8 = ?",a:"9",w:["8","10","25"],e:"17 − 7 = 10, then 10 − 1 = 9."},
-{t:FL,q:"Finish the fact family:<br>8 + 6 = 14<br>14 − 8 = 6<br>14 − 6 = ?",a:"8",w:["6","14","20"],e:"14 − 6 = 8, because 8 + 6 = 14."},
+const TOTAL = 20, CIRC = 389.6, LETTERS = ["A","B","C","D"];
+let level = "g12", qs, i, score, wrongs, name, locked;
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = a.slice(); for (let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];} return a; };
+function show(id){ ["start","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id)); window.scrollTo({top:0}); }
 
-/* ---------- Odd and even ---------- */
-{t:OE,q:"Which of these numbers is even?",a:"52",w:["29","47","63"],e:"52 ends in 2, so it can be split into two equal groups. It is even."},
-{t:OE,q:"Which of these numbers is odd?",a:"67",w:["18","34","50"],e:"67 ends in 7. When you pair them up, one is left over, so it is odd."},
-{t:OE,q:"Ife shares 11 sweets equally between 2 friends. What happens?",a:"1 sweet is left over, so 11 is odd",w:["No sweets are left over, so 11 is even","1 sweet is left over, so 11 is even","No sweets are left over, so 11 is odd"],e:"Each friend gets 5 sweets and 1 is left over. A number with 1 left over is odd."},
-{t:OE,q:"Which addition sentence shows 18 as the sum of two equal numbers?",a:"9 + 9",w:["10 + 8","12 + 6","11 + 7"],e:"9 + 9 = 18. Two equal addends mean the number is even."},
-{t:OE,q:"Which list has only even numbers?",a:"14, 20, 36, 42",w:["8, 12, 25, 30","2, 6, 18, 33","10, 24, 38, 51"],e:"Even numbers end in 0, 2, 4, 6 or 8."},
-{t:OE,q:"Which list has only odd numbers?",a:"9, 15, 23, 41",w:["7, 13, 28, 35","11, 19, 30, 37","5, 21, 32, 49"],e:"Odd numbers end in 1, 3, 5, 7 or 9."},
-{t:OE,q:"Is 70 odd or even?",a:"Even, because it can be split into 35 and 35",w:["Odd, because it ends in 0","Odd, because 7 is an odd number","Even, because it ends in 7"],e:"70 = 35 + 35, so it is even. Any number ending in 0 is even."},
-{t:OE,q:"What is the next even number after 58?",a:"60",w:["59","61","62"],e:"Even numbers count by 2s: 56, 58, 60."},
-{t:OE,q:"What odd number comes just before 21?",a:"19",w:["20","18","22"],e:"Odd numbers count by 2s: 17, 19, 21."},
-{t:OE,q:"Which equation shows that 12 is an even number?",a:"6 + 6 = 12",w:["6 + 5 = 11","7 + 6 = 13","8 + 5 = 13"],e:"6 + 6 = 12 uses two equal addends, so 12 is even."},
-{t:OE,q:"Which number can NOT be made by adding two equal numbers?",a:"19",w:["14","16","22"],e:"19 is odd. 7 + 7 = 14, 8 + 8 = 16 and 11 + 11 = 22."},
+function setLevel(l){
+  level = l;
+  $("lv-g12").classList.toggle("on", l==="g12");
+  $("lv-g34").classList.toggle("on", l==="g34");
+}
+function goHome(){ show("start"); }
 
-/* ---------- Equal groups and arrays ---------- */
-{t:AR,q:"Which addition sentence matches 4 groups of 3?",a:"3 + 3 + 3 + 3",w:["4 + 4 + 4","4 + 3","3 + 3 + 3"],e:"4 groups of 3 means write 3 four times: 3 + 3 + 3 + 3 = 12."},
-{t:AR,q:"How many stars are in this array?<span class='arr'>⭐⭐⭐⭐⭐<br>⭐⭐⭐⭐⭐<br>⭐⭐⭐⭐⭐</span>",a:"15",w:["8","10","18"],e:"3 rows of 5: 5 + 5 + 5 = 15."},
-{t:AR,q:"An array has 3 rows with 4 dots in each row. Which addition sentence matches it?",a:"4 + 4 + 4 = 12",w:["3 + 4 = 7","4 + 4 = 8","4 + 4 + 4 + 4 = 16"],e:"One 4 for each row, and there are 3 rows: 4 + 4 + 4 = 12."},
-{t:AR,q:"There are 5 bags with 3 oranges in each bag. How many oranges are there in all?",a:"15",w:["8","12","35"],e:"3 + 3 + 3 + 3 + 3 = 15."},
-{t:AR,q:"How many cookies are in this array?<span class='arr'>🍪🍪🍪🍪🍪🍪<br>🍪🍪🍪🍪🍪🍪</span>",a:"12",w:["8","10","14"],e:"2 rows of 6: 6 + 6 = 12."},
-{t:AR,q:"Which addition sentence matches 5 groups of 4?",a:"4 + 4 + 4 + 4 + 4 = 20",w:["5 + 4 = 9","4 + 4 + 4 + 4 = 16","4 + 4 + 4 + 4 + 4 + 4 = 24"],e:"5 groups of 4 means write 4 five times. The total is 20."},
-{t:AR,q:"An array has 3 equal rows of 6 squares. How many squares are there in all?",a:"18",w:["12","9","24"],e:"6 + 6 + 6 = 18."},
-{t:AR,q:"There are 4 boxes with 2 pens in each box. Which addition sentence shows the total number of pens?",a:"2 + 2 + 2 + 2 = 8",w:["4 + 2 = 6","2 + 2 + 2 = 6","2 + 2 + 2 + 2 + 2 = 10"],e:"One 2 for each box, and there are 4 boxes: 2 + 2 + 2 + 2 = 8."},
-{t:AR,q:"An array has 9 dots in 3 equal rows. How many dots are in each row?",a:"3",w:["6","4","12"],e:"3 + 3 + 3 = 9, so each row has 3 dots."},
-{t:AR,q:"An array has 4 rows and 5 columns. How many are there in all?",a:"20",w:["9","16","25"],e:"4 rows of 5: 5 + 5 + 5 + 5 = 20."},
-{t:AR,q:"An array has 2 equal rows of 9 squares. Which doubles fact tells the total?",a:"9 + 9 = 18",w:["9 + 2 = 11","9 + 9 + 9 = 27","2 + 2 = 4"],e:"2 equal rows of 9 is a doubles fact: 9 + 9 = 18."},
-{t:AR,q:"Ella puts 3 muffins on each of 6 plates. Which addition sentence shows the total number of muffins?",a:"3 + 3 + 3 + 3 + 3 + 3",w:["6 + 3","3 + 3 + 3 + 3 + 3","6 + 6 + 6"],e:"One 3 for each plate, and there are 6 plates. The total is 18."}
-];
-
-/* ---------- Quiz engine ---------- */
-const $=id=>document.getElementById(id);
-function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-
-let order,idx,score,missed,answered;
-
-function start(){
-  order=shuffle(Q);idx=0;score=0;missed=[];
-  $("start").classList.add("hidden");$("end").classList.add("hidden");$("play").classList.remove("hidden");
-  show();
+function startQuiz(){
+  name = ($("name").value || "").trim() || "Friend";
+  qs = shuffle(BANKS[level].list).slice(0,TOTAL);
+  i = 0; score = 0; wrongs = [];
+  $("who").textContent = "👋 " + name;
+  show("quiz"); render();
 }
 
-function show(){
-  answered=false;
-  const item=order[idx];
-  $("count").textContent="Question "+(idx+1)+" of "+order.length;
-  $("score").textContent="⭐ "+score;
-  $("fill").style.width=(idx/order.length*100)+"%";
-  $("topic").textContent=item.t;
-  $("q").innerHTML=item.q;
-  $("fb").className="fb";$("fb").innerHTML="";
-  $("next").style.display="none";
-  $("nextBtn").textContent=idx===order.length-1?"See my score 🏆":"Next ➜";
-  const box=$("opts");box.innerHTML="";
-  shuffle([item.a,...item.w]).forEach(text=>{
-    const b=document.createElement("button");
-    b.className="opt";b.textContent=text;
-    b.onclick=()=>pick(b,text===item.a);
+function render(){
+  locked = false;
+  const q = qs[i];
+  $("count").textContent = (i+1) + " / " + TOTAL;
+  $("prog").style.width = (i/TOTAL*100) + "%";
+  $("qe").textContent = q.e;
+  $("qt").textContent = q.q;
+  $("fb").textContent = "";
+  $("next").classList.add("hidden");
+  const box = $("opts"); box.innerHTML = "";
+  shuffle([q.a, ...q.w]).forEach((t,n)=>{
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = '<span class="k">'+LETTERS[n]+'</span><span></span>';
+    b.lastChild.textContent = t;
+    b.onclick = () => pick(b, t);
     box.appendChild(b);
   });
 }
 
-function pick(btn,ok){
-  if(answered)return;answered=true;
-  const item=order[idx];
-  document.querySelectorAll(".opt").forEach(b=>{
-    b.disabled=true;
-    if(b.textContent===item.a)b.classList.add("right");
+function pick(btn, t){
+  if (locked) return; locked = true;
+  const q = qs[i];
+  [...$("opts").children].forEach(b=>{
+    b.disabled = true;
+    if (b.lastChild.textContent === q.a) b.classList.add("right");
   });
-  if(ok){score++;$("fb").className="fb ok";$("fb").innerHTML="✅ <b>Great job!</b> "+item.e}
-  else{btn.classList.add("wrong");missed.push(item);$("fb").className="fb no";$("fb").innerHTML="❌ <b>Not quite.</b> The answer is <b>"+item.a+"</b>. "+item.e}
-  $("score").textContent="⭐ "+score;
-  $("next").style.display="block";
+  if (t === q.a){
+    score++; $("fb").textContent = "🎉 Great job!"; $("fb").style.color = "#15803d";
+  } else {
+    btn.classList.add("wrong"); wrongs.push(q);
+    $("fb").textContent = "Not quite. The answer is: " + q.a; $("fb").style.color = "#b91c1c";
+  }
+  $("next").textContent = (i === TOTAL-1) ? "See my score 🏆" : "Next ➜";
+  $("next").classList.remove("hidden");
 }
 
-function next(){
-  idx++;
-  if(idx>=order.length)finish();else show();
-}
+function nextQ(){ i++; if (i >= TOTAL) return finish(); render(); }
 
 function finish(){
-  $("play").classList.add("hidden");$("end").classList.remove("hidden");
-  const n=order.length,pct=Math.round(score/n*100);
-  $("finalScore").textContent=score+" / "+n;
-  $("finalMsg").textContent=pct>=90?"Superstar! Amazing work! 🌟":pct>=75?"Great job! Keep it up! 👏":pct>=50?"Good effort! A little more practice will help. 💪":"Nice try! Practise the questions below and play again. 😊";
-  const wrap=$("reviewWrap"),rev=$("rev");rev.innerHTML="";
-  if(missed.length){
-    wrap.classList.remove("hidden");
-    missed.forEach(m=>{const li=document.createElement("li");li.innerHTML=m.q+"<br><b>Answer: "+m.a+"</b> — "+m.e;rev.appendChild(li)});
-  }else wrap.classList.add("hidden");
+  show("result");
+  $("rname").textContent = "Well done, " + name + "!";
+  $("rsub").textContent = "Giggles Montessori School · " + BANKS[level].label + " ICT";
+  $("rscore").textContent = score;
+  const arc = $("arc"); arc.style.strokeDashoffset = CIRC;
+  setTimeout(()=>{ arc.style.strokeDashoffset = CIRC * (1 - score/TOTAL); }, 80);
+  const pct = score / TOTAL;
+  const stars = pct >= .9 ? 3 : pct >= .6 ? 2 : pct >= .3 ? 1 : 0;
+  $("stars").textContent = "⭐".repeat(stars) + "☆".repeat(3-stars);
+  $("rmsg").textContent = pct >= .9 ? "Amazing! You are an ICT Star! 🌟"
+    : pct >= .6 ? "Very good! Keep practising! 👏"
+    : "Good try! Let's learn more and try again! 💪";
+  const r = $("review");
+  if (wrongs.length){
+    r.classList.remove("hidden");
+    r.innerHTML = "<h3>Let's remember these answers</h3>" +
+      wrongs.map(q=>'<div class="row"><span>'+q.e+'</span><span>'+q.q+'<i>'+q.a+'</i></span></div>').join("");
+  } else r.classList.add("hidden");
 }
 
-$("startBtn").onclick=start;
-$("nextBtn").onclick=next;
-$("againBtn").onclick=start;
+$("name").addEventListener("keydown", e => { if (e.key === "Enter") startQuiz(); });
 </script>
 </body>
 </html>
