@@ -1,365 +1,111 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ICT Quiz | Giggles Montessori School</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<title>Math Homework Solutions</title>
+<meta name="claude:search" content="Worked solutions to a 5th grade math homework set due December 11: place value, decimals, division with remainders, multi-step word problems and an area model. Each problem shows the correct choice and step-by-step working with an answer reveal toggle. Looks like a graded worksheet answer key.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-  :root{
-    --navy:#1e2a5a; --indigo:#4f46e5; --indigo-d:#3730a3; --sky:#e0e7ff;
-    --sun:#fbbf24; --sun-d:#d97706; --green:#16a34a; --green-bg:#dcfce7;
-    --red:#dc2626; --red-bg:#fee2e2; --ink:#1f2544; --muted:#6b7280;
-    --line:#e5e7f3; --bg:#f4f6ff;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{
-    font-family:"Nunito","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
-    color:var(--ink);min-height:100vh;
-    background:
-      radial-gradient(circle at 10% 0%, #e0e7ff 0, transparent 40%),
-      radial-gradient(circle at 100% 100%, #fef3c7 0, transparent 40%),
-      var(--bg);
-    display:flex;flex-direction:column;align-items:center;padding:20px 14px 30px;
-  }
-  header.brand{display:flex;align-items:center;gap:12px;margin-bottom:18px;max-width:680px;width:100%}
-  .crest{
-    width:52px;height:52px;border-radius:16px;flex:none;
-    background:linear-gradient(135deg,var(--sun),#f59e0b);
-    display:grid;place-items:center;font-size:1.7rem;
-    box-shadow:0 6px 14px rgba(245,158,11,.35);
-  }
-  .brand h2{font-size:1.15rem;font-weight:900;color:var(--navy);line-height:1.15}
-  .brand p{font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
-
-  main{
-    width:100%;max-width:680px;background:#fff;border-radius:28px;
-    box-shadow:0 20px 50px rgba(30,42,90,.12),0 2px 6px rgba(30,42,90,.06);
-    overflow:hidden;
-  }
-  .hidden{display:none!important}
-
-  /* ---------- START ---------- */
-  .hero{
-    background:linear-gradient(135deg,var(--indigo) 0%,#7c3aed 100%);
-    color:#fff;text-align:center;padding:38px 24px 44px;position:relative;
-  }
-  .hero::after{
-    content:"";position:absolute;left:0;right:0;bottom:-1px;height:28px;background:#fff;
-    border-radius:28px 28px 0 0;
-  }
-  .hero .ico{font-size:3.6rem;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
-  .hero h1{font-size:2rem;font-weight:900;margin:8px 0 6px;letter-spacing:-.3px}
-  .hero p{opacity:.92;font-weight:600}
-  .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
-  .chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:99px;font-weight:800;font-size:.85rem}
-  .panel{padding:8px 28px 30px}
-  label{display:block;font-weight:800;font-size:.9rem;color:var(--navy);margin-bottom:8px}
-  input{
-    width:100%;font:inherit;font-weight:700;font-size:1.15rem;padding:14px 16px;
-    border:2px solid var(--line);border-radius:14px;background:#fafbff;color:var(--ink);transition:.15s;
-  }
-  input:focus{outline:none;border-color:var(--indigo);background:#fff;box-shadow:0 0 0 4px rgba(79,70,229,.15)}
-  .levels{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
-  .level{
-    font:inherit;cursor:pointer;text-align:center;background:#fafbff;color:var(--ink);
-    border:2px solid var(--line);border-radius:16px;padding:14px 8px;transition:.15s;
-  }
-  .level b{display:block;font-size:1.6rem;margin-bottom:2px}
-  .level span{display:block;font-weight:900;font-size:1.05rem;color:var(--navy)}
-  .level small{display:block;font-weight:700;font-size:.78rem;color:var(--muted)}
-  .level:hover{border-color:var(--indigo)}
-  .level.on{border-color:var(--indigo);background:var(--sky);box-shadow:0 0 0 4px rgba(79,70,229,.15)}
-  .btn{
-    display:block;width:100%;font:inherit;font-weight:900;font-size:1.15rem;cursor:pointer;
-    border:none;border-radius:14px;padding:15px 18px;margin-top:16px;color:#fff;
-    background:linear-gradient(180deg,#6366f1,var(--indigo));
-    box-shadow:0 5px 0 var(--indigo-d),0 10px 20px rgba(79,70,229,.25);
-    transition:transform .08s, box-shadow .08s;
-  }
-  .btn:hover{filter:brightness(1.06)}
-  .btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--indigo-d)}
-  .btn.go{background:linear-gradient(180deg,#22c55e,var(--green));box-shadow:0 5px 0 #166534,0 10px 20px rgba(22,163,74,.25)}
-  .btn.go:active{box-shadow:0 1px 0 #166534}
-  .btn.ghost{background:#fff;color:var(--indigo);border:2px solid var(--sky);box-shadow:none}
-  .btn.ghost:active{transform:none}
-  .tips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
-  .tip{background:var(--bg);border-radius:14px;padding:12px 8px;text-align:center;font-size:.8rem;font-weight:700;color:var(--muted)}
-  .tip b{display:block;font-size:1.4rem;margin-bottom:2px}
-
-  /* ---------- QUIZ ---------- */
-  .qhead{padding:20px 26px 0}
-  .meta{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:.9rem;color:var(--muted);margin-bottom:10px}
-  .pill{background:var(--sky);color:var(--indigo-d);padding:5px 12px;border-radius:99px}
-  .bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
-  .bar div{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--indigo),#a78bfa);transition:width .35s}
-  .qbody{padding:22px 26px 28px}
-  .qemoji{
-    width:96px;height:96px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;
-    font-size:3rem;background:linear-gradient(135deg,#eef2ff,#fef9c3);
-    border:3px solid #fff;box-shadow:0 8px 20px rgba(79,70,229,.15);
-  }
-  .qtext{text-align:center;font-size:1.5rem;font-weight:900;color:var(--navy);line-height:1.3;margin-bottom:20px}
-  .opt{
-    display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;
-    font:inherit;font-weight:800;font-size:1.15rem;color:var(--ink);
-    background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;
-    transition:border-color .12s,background .12s,transform .08s;
-  }
-  .opt .k{
-    flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
-    background:var(--sky);color:var(--indigo-d);font-weight:900;
-  }
-  .opt:hover:not(:disabled){border-color:var(--indigo);background:#f8f9ff;transform:translateX(3px)}
-  .opt:disabled{cursor:default}
-  .opt.right{background:var(--green-bg);border-color:var(--green)}
-  .opt.right .k{background:var(--green);color:#fff}
-  .opt.wrong{background:var(--red-bg);border-color:var(--red)}
-  .opt.wrong .k{background:var(--red);color:#fff}
-  .fb{text-align:center;font-weight:900;font-size:1.05rem;min-height:1.5em;margin:6px 0 0}
-
-  /* ---------- RESULT ---------- */
-  .rtop{background:linear-gradient(135deg,var(--indigo),#7c3aed);color:#fff;text-align:center;padding:30px 20px 60px}
-  .rtop h1{font-size:1.6rem;font-weight:900}
-  .rtop p{opacity:.9;font-weight:700;margin-top:4px}
-  .rbody{padding:0 26px 30px;margin-top:-44px;text-align:center}
-  .ring{position:relative;width:150px;height:150px;margin:0 auto;background:#fff;border-radius:50%;box-shadow:0 10px 26px rgba(30,42,90,.18)}
-  .ring svg{transform:rotate(-90deg)}
-  .ring .num{position:absolute;inset:0;display:grid;place-content:center;font-size:2.2rem;font-weight:900;color:var(--navy);line-height:1}
-  .ring .num small{font-size:.85rem;color:var(--muted);font-weight:800}
-  .stars{font-size:2.2rem;margin:14px 0 2px;letter-spacing:4px}
-  .msg{font-size:1.2rem;font-weight:800;color:var(--navy);margin-bottom:6px}
-  .review{text-align:left;background:#fffbeb;border:2px solid #fde68a;border-radius:16px;padding:14px 16px;margin-top:16px}
-  .review h3{font-size:1rem;color:var(--sun-d);margin-bottom:8px}
-  .review .row{display:flex;gap:10px;padding:8px 0;border-top:1px dashed #fde68a;font-size:.95rem;font-weight:700}
-  .review .row:first-of-type{border-top:none}
-  .review .row span:first-child{font-size:1.3rem}
-  .review .row i{display:block;font-style:normal;color:var(--green);font-weight:900}
-  .btnrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
-
-  footer{margin-top:18px;font-size:.8rem;font-weight:700;color:var(--muted);text-align:center}
-
-  @media(max-width:480px){
-    .hero h1{font-size:1.6rem}.panel{padding:8px 18px 24px}
-    .qtext{font-size:1.3rem}.btnrow{grid-template-columns:1fr}
-  }
-  @media print{
-    body{background:#fff}main{box-shadow:none}.btnrow,footer{display:none}
-    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  }
+:root{--bg:#eef4fb;--card:#fff;--ink:#14263d;--mute:#52657d;--line:#c9d8ea;--accent:#1f5fbf;--ok:#12794a;--okbg:#e2f5ea;--hl:#fff3c4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1824;--card:#18263a;--ink:#e6eefb;--mute:#9db0c9;--line:#2c3f59;--accent:#6aa5ff;--ok:#5fd59a;--okbg:#14382a;--hl:#4a4017}}
+:root[data-theme="dark"]{--bg:#0f1824;--card:#18263a;--ink:#e6eefb;--mute:#9db0c9;--line:#2c3f59;--accent:#6aa5ff;--ok:#5fd59a;--okbg:#14382a;--hl:#4a4017}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,"Times New Roman",serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 56px}
+h1{font-size:2rem;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 16px;font-family:system-ui,sans-serif}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;font-family:system-ui,sans-serif}
+button{font:inherit;cursor:pointer;border:1px solid var(--accent);background:var(--card);color:var(--accent);border-radius:8px;padding:8px 14px}
+button:hover{background:var(--accent);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+h2{font-size:1.3rem;margin:32px 0 12px;border-bottom:2px solid var(--line);padding-bottom:6px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.q h3{margin:0 0 8px;font-size:1.05rem;font-weight:600}
+.q p{margin:0 0 10px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:0 0 10px;padding:0;list-style:none;font-family:system-ui,sans-serif}
+.opts li{border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+.opts li.right.show{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.sol{display:none;border-top:1px dashed var(--line);padding-top:10px;margin-top:6px}
+.sol.show{display:block}
+.final{font-family:system-ui,sans-serif;font-weight:700;color:var(--ok)}
+.sol ul{margin:6px 0;padding-left:20px}
+code{background:var(--hl);padding:1px 5px;border-radius:4px;font-family:ui-monospace,Menlo,monospace;font-size:.92em}
+.note{background:var(--hl);padding:8px 10px;border-radius:6px;font-family:system-ui,sans-serif;font-size:.9rem}
+.sum{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-family:system-ui,sans-serif;font-size:.95rem}
+td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
 </style>
 </head>
 <body>
-
-<header class="brand">
-  <div class="crest">🎈</div>
-  <div>
-    <h2>Giggles Montessori School</h2>
-    <p>ICT Assessment</p>
-  </div>
-</header>
-
 <main>
-  <!-- START -->
-  <section id="start">
-    <div class="hero">
-      <div class="ico">💻</div>
-      <h1>ICT Quiz</h1>
-      <p>Let's see what you know about computers!</p>
-      <div class="chips"><span class="chip">20 Questions</span><span class="chip">Easy Fun Test</span></div>
-    </div>
-    <div class="panel">
-      <label>Choose your grade</label>
-      <div class="levels">
-        <button class="level on" id="lv-g12" onclick="setLevel('g12')"><b>🧒</b><span>Grades 1 &amp; 2</span><small>20 easy questions</small></button>
-        <button class="level" id="lv-g34" onclick="setLevel('g34')"><b>👧</b><span>Grades 3 &amp; 4</span><small>20 easy questions</small></button>
-      </div>
-      <label for="name">Your name</label>
-      <input id="name" placeholder="Type your name here" maxlength="30" autocomplete="off">
-      <button class="btn go" onclick="startQuiz()">Start Quiz ▶</button>
-      <div class="tips">
-        <div class="tip"><b>👆</b>Tap one answer</div>
-        <div class="tip"><b>✅</b>See if you are right</div>
-        <div class="tip"><b>⭐</b>Win up to 3 stars</div>
-      </div>
-    </div>
-  </section>
+<h1>Math Homework: Solutions</h1>
+<p class="sub">Due December 11. Two worksheets, 11 problems. Tap a problem to reveal its working.</p>
+<div class="bar">
+<button id="all">Show all answers</button>
+<button id="none">Hide all</button>
+<button id="theme">Toggle dark mode</button>
+</div>
 
-  <!-- QUIZ -->
-  <section id="quiz" class="hidden">
-    <div class="qhead">
-      <div class="meta"><span id="who"></span><span class="pill" id="count"></span></div>
-      <div class="bar"><div id="prog"></div></div>
-    </div>
-    <div class="qbody">
-      <div class="qemoji" id="qe"></div>
-      <div class="qtext" id="qt"></div>
-      <div id="opts"></div>
-      <div class="fb" id="fb"></div>
-      <button class="btn hidden" id="next" onclick="nextQ()">Next ➜</button>
-    </div>
-  </section>
+<h2>Worksheet 1: Math Homework</h2>
+<div id="w1"></div>
 
-  <!-- RESULT -->
-  <section id="result" class="hidden">
-    <div class="rtop">
-      <h1 id="rname"></h1>
-      <p id="rsub"></p>
-    </div>
-    <div class="rbody">
-      <div class="ring">
-        <svg width="150" height="150" viewBox="0 0 150 150">
-          <circle cx="75" cy="75" r="62" fill="none" stroke="#eef0fb" stroke-width="12"/>
-          <circle id="arc" cx="75" cy="75" r="62" fill="none" stroke="#4f46e5" stroke-width="12" stroke-linecap="round" stroke-dasharray="389.6" stroke-dashoffset="389.6" style="transition:stroke-dashoffset .9s ease"/>
-        </svg>
-        <div class="num"><span id="rscore"></span><small>out of 20</small></div>
-      </div>
-      <div class="stars" id="stars"></div>
-      <div class="msg" id="rmsg"></div>
-      <div class="review hidden" id="review"></div>
-      <div class="btnrow">
-        <button class="btn" onclick="startQuiz()">Try Again 🔁</button>
-        <button class="btn ghost" onclick="window.print()">Print Result 🖨️</button>
-      </div>
-      <button class="btn ghost" onclick="goHome()">Choose Another Grade 🏠</button>
-    </div>
-  </section>
+<h2>Worksheet 2: Extra problems</h2>
+<div id="w2"></div>
+
+<h2>Answer key</h2>
+<div class="q sum"><table id="key"></table></div>
 </main>
 
-<footer>© Giggles Montessori School</footer>
-
 <script>
-// All questions are simple. Wrong answers are believable, and answer positions are shuffled every time.
-const BANKS = {
-  g12: { label:"Grades 1 & 2", list:[
-    {e:"🖥️",q:"Which one shows pictures?",a:"Monitor",w:["Keyboard","Mouse","Printer"]},
-    {e:"⌨️",q:"Which one do we type with?",a:"Keyboard",w:["Monitor","Speaker","Mouse"]},
-    {e:"🖱️",q:"Which one do we click with?",a:"Mouse",w:["Keyboard","Printer","Speaker"]},
-    {e:"🖨️",q:"Which one prints on paper?",a:"Printer",w:["Scanner","Monitor","Mouse"]},
-    {e:"🧠",q:"Which part is the brain of the computer?",a:"CPU",w:["Monitor","Mouse","Speaker"]},
-    {e:"🔌",q:"How do we turn on a computer?",a:"Press the power button",w:["Press the space bar","Click the mouse twice","Type our name"]},
-    {e:"💼",q:"Which computer can we carry?",a:"Laptop",w:["Desktop","Monitor","Printer"]},
-    {e:"␣",q:"Which key makes a space between words?",a:"Space bar",w:["Enter","Shift","Tab"]},
-    {e:"↩️",q:"Which key starts a new line?",a:"Enter",w:["Space bar","Backspace","Caps Lock"]},
-    {e:"⌫",q:"Which key rubs out a mistake?",a:"Backspace",w:["Enter","Space bar","Shift"]},
-    {e:"👆",q:"Two quick clicks is called…",a:"Double click",w:["Single click","Drag","Scroll"]},
-    {e:"✋",q:"Holding the mouse and moving a picture is called…",a:"Drag",w:["Click","Double click","Scroll"]},
-    {e:"↖️",q:"What is the little arrow on the screen called?",a:"Pointer",w:["Icon","Folder","Window"]},
-    {e:"🪑",q:"How should we sit at the computer?",a:"Sit up straight",w:["Lean very close","Slouch down","Put feet on the desk"]},
-    {e:"🎨",q:"Which program do we use to draw?",a:"Paint",w:["Calculator","Clock","Notepad"]},
-    {e:"🌐",q:"What do we use to go on the Internet?",a:"Web browser",w:["Paint","Calculator","Printer"]},
-    {e:"😨",q:"We see something scary online. We should…",a:"Tell a grown-up",w:["Keep it a secret","Click it again","Turn up the sound"]},
-    {e:"🔑",q:"Who can know our password?",a:"Only us and our parents",w:["Our friends","Everyone in class","Anyone online"]},
-    {e:"🎤",q:"Which one do we talk into?",a:"Microphone",w:["Webcam","Printer","Mouse"]},
-    {e:"⏻",q:"How do we switch off a computer?",a:"Click Shut down",w:["Pull the plug","Hit the screen","Close it while working"]}
-  ]},
-  g34: { label:"Grades 3 & 4", list:[
-    {e:"💾",q:"Which one can we use to carry our files?",a:"USB flash drive",w:["Monitor","Speaker","Mouse"]},
-    {e:"📋",q:"Which keys together COPY?",a:"Ctrl + C",w:["Ctrl + V","Ctrl + X","Ctrl + P"]},
-    {e:"📌",q:"Which keys together PASTE?",a:"Ctrl + V",w:["Ctrl + C","Ctrl + S","Ctrl + X"]},
-    {e:"📥",q:"What does the Save button do?",a:"Keeps our work to open later",w:["Prints our work","Turns off the computer","Makes the words bold"]},
-    {e:"📱",q:"Programs and apps are called…",a:"Software",w:["Hardware","Cables","Ports"]},
-    {e:"🖥️",q:"Parts of the computer we can touch are called…",a:"Hardware",w:["Software","Apps","Websites"]},
-    {e:"⌨️",q:"A keyboard is an INPUT device. It…",a:"Puts information in",w:["Shows information","Prints on paper","Plays sound"]},
-    {e:"📺",q:"A monitor is an OUTPUT device. It…",a:"Shows information",w:["Types letters","Moves the pointer","Stores files"]},
-    {e:"📝",q:"Which program do we use to type a story?",a:"Microsoft Word",w:["Calculator","Paint","Web browser"]},
-    {e:"🅱️",q:"Which button makes our words thick and dark?",a:"Bold (B)",w:["Italic (I)","Underline (U)","Copy"]},
-    {e:"🌐",q:"Which one is a web browser?",a:"Google Chrome",w:["Microsoft Word","Paint","Calculator"]},
-    {e:"🔍",q:"What helps us search for answers online?",a:"A search engine like Google",w:["A printer","A USB drive","A mouse pad"]},
-    {e:"📧",q:"What is an email?",a:"A message sent on the Internet",w:["A letter from the post office","A phone call","A printed photo"]},
-    {e:"🔑",q:"A strong password has…",a:"Letters, numbers and symbols",w:["Only our name","Only 1234","The same words as our username"]},
-    {e:"🚫",q:"A stranger online asks for our address. We should…",a:"Not share it and tell a grown-up",w:["Share it politely","Share it if they are friendly","Share it only at weekends"]},
-    {e:"🗑️",q:"What does Delete do to a file?",a:"Removes it",w:["Saves it","Copies it","Prints it"]},
-    {e:"📁",q:"What do we call a group of files kept together?",a:"Folder",w:["Icon","Cursor","Window"]},
-    {e:"❌",q:"Which button closes a window?",a:"The X button",w:["The power button","The Enter key","The space bar"]},
-    {e:"🧽",q:"How do we look after a computer?",a:"Keep it clean and dry",w:["Wipe it with a wet cloth","Pull the cables to unplug","Put heavy books on it"]},
-    {e:"↩️",q:"What does Ctrl + Z do?",a:"Undo our last action",w:["Save our work","Print our work","Copy our work"]}
-  ]}
+var W1=[
+{n:"1",t:"A rancher gets 85 sacks of cattle feed. A bin holds at most 6 sacks. How many bins are needed for all the sacks?",o:["F 15","G 13","H 12","J 17"],a:0,ans:"15 bins",s:["Divide: <code>85 ÷ 6 = 14 remainder 1</code>.","14 full bins hold 84 sacks. 1 sack is left over.","The leftover sack needs its own bin, so round up: <code>14 + 1 = 15</code>."]},
+{n:"2",t:"The population of the United States is 332,643,210. What is the value of the digit 6?",o:["F 6,000","G 600,000","H 6,000,000","J 60,000"],a:1,ans:"600,000",s:["Read the places from the right: 0 ones, 1 ten, 2 hundreds, 3 thousands, 4 ten-thousands, <b>6 hundred-thousands</b>.","The 6 sits in the hundred-thousands place, so its value is <code>6 × 100,000 = 600,000</code>."]},
+{n:"3",t:"In which number is the value of the digit in the hundreds place 10 times the value of the digit in the tens place?",o:["A 770","B 522","C 646","D 101"],a:0,ans:"770",s:["Compare the <b>values</b>, not just the digits.","A 770: hundreds = 700, tens = 70. <code>700 ÷ 70 = 10</code> ✔","B 522: 500 vs 20 → 25 times. ✘","C 646: 600 vs 40 → 15 times. ✘","D 101: 100 vs 0 → not 10 times. ✘"]},
+{n:"4",t:"Jakira's scooter runs 4.5 hours when fully charged. Renato's runs 3.75 hours. What is the difference?",o:[],a:-1,ans:"0.75 hours",s:["Line up the decimals: <code>4.50 − 3.75</code>.","<code>4.50 − 3.75 = 0.75</code>.","Check: <code>3.75 + 0.75 = 4.50</code> ✔. That is 45 minutes."]},
+{n:"5",t:"Mr. Pham bought 6 large pizzas at $24 each and 4 medium pizzas at $16 each. Which set of equations finds p, the total paid?",o:["A 24 × 6 = 144; 16 × 4 = 64; 144 + 64 = p","B 24 ÷ 6 = 4; 16 ÷ 4 = 4; 4 + 4 = p","C 24 × 4 = 96; 16 × 6 = 96; 96 + 96 = p","D 24 × 6 = 144; 16 × 4 = 64; 144 − 64 = p"],a:0,ans:"A (p = $208)",s:["Large pizzas: 6 × $24 = <code>24 × 6 = 144</code>.","Medium pizzas: 4 × $16 = <code>16 × 4 = 64</code>.","Total paid means add: <code>144 + 64 = p</code>, so p = 208.","B divides, C swaps the quantities, D subtracts. All wrong."]},
+{n:"6",t:"Ganesh bought 5 packs of bubblegum with 9 pieces each. He put an equal number into each of 7 treat bags. How many pieces were left over?",o:["A 2","B 0","C 5","D 3"],a:3,ans:"3 pieces",s:["Total pieces: <code>5 × 9 = 45</code>.","Share among 7 bags: <code>45 ÷ 7 = 6 remainder 3</code>.","Each bag gets 6 pieces (42 used). <b>3 are left over.</b>"]}
+];
+var W2=[
+{n:"1",t:"The population of the United States in 2019 was 329,064,917. What is the value of the 2 in this number?",o:["F 20","G 20,000","H 2,000,000","J 20,000,000"],a:3,ans:"20,000,000",s:["Places from the left: 3 hundred-millions, <b>2 ten-millions</b>, 9 millions, 0 hundred-thousands, 6 ten-thousands…","The 2 is in the ten-millions place: <code>2 × 10,000,000 = 20,000,000</code>."]},
+{n:"2",t:"Ms. Ramirez has $2,435.25 in savings and withdraws $150.70. How much is left?",o:["F $2,284.55","G $2,325.55","H $2,294.50","J $2,585.95"],a:0,ans:"$2,284.55",s:["Subtract: <code>2,435.25 − 150.70</code>.","<code>= 2,284.55</code>.","Check: <code>2,284.55 + 150.70 = 2,435.25</code> ✔. J is wrong because it adds."]},
+{n:"3",t:"A chef made 27 salads each hour for 5 hours. She put 2 cups of greens in each salad. How many cups of greens in total?",o:[],a:-1,ans:"270 cups",s:["Salads: <code>27 × 5 = 135</code>.","Cups of greens: <code>135 × 2 = 270</code>.","Check another way: 27 × 2 = 54 cups per hour, and <code>54 × 5 = 270</code> ✔."]},
+{n:"4",t:"Ms. Tran bought two vases at $13.60 each and a sack of silk flowers at $9.99. What was the total cost?",o:["F $23.59","G $37.19","H $33.58","J $39.99"],a:1,ans:"$37.19",s:["Vases: <code>2 × 13.60 = 27.20</code>.","Add flowers: <code>27.20 + 9.99 = 37.19</code>.","F forgets the second vase. H and J are arithmetic slips."]},
+{n:"5",t:"Which model represents 12 × 14 = 168?",o:["A","B","C","D"],a:2,ans:"C",s:["Split 12 and 14 by place value: 12 = 10 + 2 and 14 = 10 + 4.","The four parts: <code>10×10 = 100</code>, <code>10×4 = 40</code>, <code>2×10 = 20</code>, <code>2×4 = 8</code>. Total <code>100+40+20+8 = 168</code>.","<b>C</b> is a 12-by-14 rectangle with sides split into 10 + 4 across and 10 + 2 down. That matches.","A has only 4 on the side (12 × 4 = 48). B is not a rectangle, so it can't be an area model."],note:"Check against your paper: D is also a 12-by-14 rectangle, but it is not split into 10 + 2 and 10 + 4. If your teacher accepts D, the photo is the thing to double check. C is the best match."}
+];
+function build(id,arr,pre){
+ var h="";
+ arr.forEach(function(q,i){
+  var k=pre+i;
+  h+='<section class="q"><h3>Problem '+q.n+'</h3><p>'+q.t+'</p>';
+  if(q.o.length){h+='<ul class="opts">';q.o.forEach(function(o,j){h+='<li class="'+(j===q.a?'right':'')+'" data-k="'+k+'">'+o+'</li>'});h+='</ul>'}
+  h+='<button data-k="'+k+'" class="t" aria-expanded="false">Show answer</button>';
+  h+='<div class="sol" id="s'+k+'"><p class="final">Answer: '+q.ans+'</p><ul>'+q.s.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'+(q.note?'<p class="note">'+q.note+'</p>':'')+'</div></section>';
+ });
+ document.getElementById(id).innerHTML=h;
+}
+build("w1",W1,"a");build("w2",W2,"b");
+function setK(k,on){
+ document.getElementById("s"+k).classList.toggle("show",on);
+ document.querySelectorAll('li.right[data-k="'+k+'"]').forEach(function(e){e.classList.toggle("show",on)});
+ var b=document.querySelector('button.t[data-k="'+k+'"]');b.textContent=on?"Hide answer":"Show answer";b.setAttribute("aria-expanded",on);
+}
+document.addEventListener("click",function(e){
+ var b=e.target.closest("button.t");
+ if(b){var k=b.dataset.k;setK(k,!document.getElementById("s"+k).classList.contains("show"))}
+});
+function all(on){document.querySelectorAll("button.t").forEach(function(b){setK(b.dataset.k,on)})}
+document.getElementById("all").onclick=function(){all(true)};
+document.getElementById("none").onclick=function(){all(false)};
+document.getElementById("theme").onclick=function(){
+ var r=document.documentElement,d=getComputedStyle(r).getPropertyValue("--bg").trim()==="#0f1824";
+ r.setAttribute("data-theme",d?"light":"dark");
 };
-
-const TOTAL = 20, CIRC = 389.6, LETTERS = ["A","B","C","D"];
-let level = "g12", qs, i, score, wrongs, name, locked;
-const $ = id => document.getElementById(id);
-const shuffle = a => { a = a.slice(); for (let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];} return a; };
-function show(id){ ["start","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id)); window.scrollTo({top:0}); }
-
-function setLevel(l){
-  level = l;
-  $("lv-g12").classList.toggle("on", l==="g12");
-  $("lv-g34").classList.toggle("on", l==="g34");
-}
-function goHome(){ show("start"); }
-
-function startQuiz(){
-  name = ($("name").value || "").trim() || "Friend";
-  qs = shuffle(BANKS[level].list).slice(0,TOTAL);
-  i = 0; score = 0; wrongs = [];
-  $("who").textContent = "👋 " + name;
-  show("quiz"); render();
-}
-
-function render(){
-  locked = false;
-  const q = qs[i];
-  $("count").textContent = (i+1) + " / " + TOTAL;
-  $("prog").style.width = (i/TOTAL*100) + "%";
-  $("qe").textContent = q.e;
-  $("qt").textContent = q.q;
-  $("fb").textContent = "";
-  $("next").classList.add("hidden");
-  const box = $("opts"); box.innerHTML = "";
-  shuffle([q.a, ...q.w]).forEach((t,n)=>{
-    const b = document.createElement("button");
-    b.className = "opt";
-    b.innerHTML = '<span class="k">'+LETTERS[n]+'</span><span></span>';
-    b.lastChild.textContent = t;
-    b.onclick = () => pick(b, t);
-    box.appendChild(b);
-  });
-}
-
-function pick(btn, t){
-  if (locked) return; locked = true;
-  const q = qs[i];
-  [...$("opts").children].forEach(b=>{
-    b.disabled = true;
-    if (b.lastChild.textContent === q.a) b.classList.add("right");
-  });
-  if (t === q.a){
-    score++; $("fb").textContent = "🎉 Great job!"; $("fb").style.color = "#15803d";
-  } else {
-    btn.classList.add("wrong"); wrongs.push(q);
-    $("fb").textContent = "Not quite. The answer is: " + q.a; $("fb").style.color = "#b91c1c";
-  }
-  $("next").textContent = (i === TOTAL-1) ? "See my score 🏆" : "Next ➜";
-  $("next").classList.remove("hidden");
-}
-
-function nextQ(){ i++; if (i >= TOTAL) return finish(); render(); }
-
-function finish(){
-  show("result");
-  $("rname").textContent = "Well done, " + name + "!";
-  $("rsub").textContent = "Giggles Montessori School · " + BANKS[level].label + " ICT";
-  $("rscore").textContent = score;
-  const arc = $("arc"); arc.style.strokeDashoffset = CIRC;
-  setTimeout(()=>{ arc.style.strokeDashoffset = CIRC * (1 - score/TOTAL); }, 80);
-  const pct = score / TOTAL;
-  const stars = pct >= .9 ? 3 : pct >= .6 ? 2 : pct >= .3 ? 1 : 0;
-  $("stars").textContent = "⭐".repeat(stars) + "☆".repeat(3-stars);
-  $("rmsg").textContent = pct >= .9 ? "Amazing! You are an ICT Star! 🌟"
-    : pct >= .6 ? "Very good! Keep practising! 👏"
-    : "Good try! Let's learn more and try again! 💪";
-  const r = $("review");
-  if (wrongs.length){
-    r.classList.remove("hidden");
-    r.innerHTML = "<h3>Let's remember these answers</h3>" +
-      wrongs.map(q=>'<div class="row"><span>'+q.e+'</span><span>'+q.q+'<i>'+q.a+'</i></span></div>').join("");
-  } else r.classList.add("hidden");
-}
-
-$("name").addEventListener("keydown", e => { if (e.key === "Enter") startQuiz(); });
+var rows="<tr><th>Worksheet</th><th>#</th><th>Answer</th></tr>";
+W1.forEach(function(q){rows+="<tr><td>1</td><td>"+q.n+"</td><td>"+q.ans+"</td></tr>"});
+W2.forEach(function(q){rows+="<tr><td>2</td><td>"+q.n+"</td><td>"+q.ans+"</td></tr>"});
+document.getElementById("key").innerHTML=rows;
 </script>
 </body>
 </html>
