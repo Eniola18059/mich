@@ -2,110 +2,109 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Math Homework Solutions</title>
-<meta name="claude:search" content="Worked solutions to a 5th grade math homework set due December 11: place value, decimals, division with remainders, multi-step word problems and an area model. Each problem shows the correct choice and step-by-step working with an answer reveal toggle. Looks like a graded worksheet answer key.">
+<title>Math Quiz</title>
+<meta name="claude:search" content="A 50-question multiple choice maths quiz for young learners covering addition, subtraction, times tables, division, place value, fractions, time, money, perimeter, area and word problems. One question at a time with instant feedback, a score at the end and a review of mistakes. Questions are freshly generated each attempt.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#eef4fb;--card:#fff;--ink:#14263d;--mute:#52657d;--line:#c9d8ea;--accent:#1f5fbf;--ok:#12794a;--okbg:#e2f5ea;--hl:#fff3c4;
+:root{--bg:#fff8e7;--card:#fff;--ink:#2b2340;--mute:#6b6285;--line:#e6dcc3;--acc:#6c3ce0;--ok:#118a55;--okbg:#dcf5e8;--bad:#c0262d;--badbg:#fde4e4;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1824;--card:#18263a;--ink:#e6eefb;--mute:#9db0c9;--line:#2c3f59;--accent:#6aa5ff;--ok:#5fd59a;--okbg:#14382a;--hl:#4a4017}}
-:root[data-theme="dark"]{--bg:#0f1824;--card:#18263a;--ink:#e6eefb;--mute:#9db0c9;--line:#2c3f59;--accent:#6aa5ff;--ok:#5fd59a;--okbg:#14382a;--hl:#4a4017}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17122a;--card:#241d3e;--ink:#f1ecff;--mute:#a79fc7;--line:#3a3160;--acc:#a98bff;--ok:#5fd59a;--okbg:#12382a;--bad:#ff8b90;--badbg:#431c22}}
+:root[data-theme="dark"]{--bg:#17122a;--card:#241d3e;--ink:#f1ecff;--mute:#a79fc7;--line:#3a3160;--acc:#a98bff;--ok:#5fd59a;--okbg:#12382a;--bad:#ff8b90;--badbg:#431c22}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,"Times New Roman",serif}
-main{max-width:760px;margin:0 auto;padding:24px 16px 56px}
-h1{font-size:2rem;margin:0 0 4px}
-.sub{color:var(--mute);margin:0 0 16px;font-family:system-ui,sans-serif}
-.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;font-family:system-ui,sans-serif}
-button{font:inherit;cursor:pointer;border:1px solid var(--accent);background:var(--card);color:var(--accent);border-radius:8px;padding:8px 14px}
-button:hover{background:var(--accent);color:var(--bg)}
-button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
-h2{font-size:1.3rem;margin:32px 0 12px;border-bottom:2px solid var(--line);padding-bottom:6px}
-.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
-.q h3{margin:0 0 8px;font-size:1.05rem;font-weight:600}
-.q p{margin:0 0 10px}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:0 0 10px;padding:0;list-style:none;font-family:system-ui,sans-serif}
-.opts li{border:1px solid var(--line);border-radius:6px;padding:6px 10px}
-.opts li.right.show{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
-.sol{display:none;border-top:1px dashed var(--line);padding-top:10px;margin-top:6px}
-.sol.show{display:block}
-.final{font-family:system-ui,sans-serif;font-weight:700;color:var(--ok)}
-.sol ul{margin:6px 0;padding-left:20px}
-code{background:var(--hl);padding:1px 5px;border-radius:4px;font-family:ui-monospace,Menlo,monospace;font-size:.92em}
-.note{background:var(--hl);padding:8px 10px;border-radius:6px;font-family:system-ui,sans-serif;font-size:.9rem}
-.sum{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-family:system-ui,sans-serif;font-size:.95rem}
-td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Trebuchet MS",system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:22px}
+h1{margin:0 0 8px;font-size:2.2rem}
+.mute{color:var(--mute)}
+button{font:inherit;cursor:pointer;border-radius:12px;border:2px solid var(--acc);background:var(--acc);color:#fff;padding:12px 22px;font-weight:700}
+button.ghost{background:transparent;color:var(--acc)}
+button:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700}
+.bar{height:12px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.tag{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.q{font-size:1.4rem;font-weight:700;margin:6px 0 16px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{background:var(--card);color:var(--ink);border:2px solid var(--line);text-align:center;font-size:1.2rem}
+.opts button:hover:not(:disabled){border-color:var(--acc)}
+.opts button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.opts button.no{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.fb{min-height:1.8em;margin:14px 0 6px;font-weight:700}
+.big{font-size:3rem;font-weight:800;margin:6px 0}
+.rev{margin:10px 0;padding:10px 12px;border-radius:10px;background:var(--badbg);font-size:1rem}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+@media(max-width:420px){.opts{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <main>
-<h1>Math Homework: Solutions</h1>
-<p class="sub">Due December 11. Two worksheets, 11 problems. Tap a problem to reveal its working.</p>
-<div class="bar">
-<button id="all">Show all answers</button>
-<button id="none">Hide all</button>
-<button id="theme">Toggle dark mode</button>
-</div>
-
-<h2>Worksheet 1: Math Homework</h2>
-<div id="w1"></div>
-
-<h2>Worksheet 2: Extra problems</h2>
-<div id="w2"></div>
-
-<h2>Answer key</h2>
-<div class="q sum"><table id="key"></table></div>
+<div class="card" id="app"></div>
+<div class="row"><button class="ghost" id="th">Dark / light</button></div>
 </main>
-
 <script>
-var W1=[
-{n:"1",t:"A rancher gets 85 sacks of cattle feed. A bin holds at most 6 sacks. How many bins are needed for all the sacks?",o:["F 15","G 13","H 12","J 17"],a:0,ans:"15 bins",s:["Divide: <code>85 ÷ 6 = 14 remainder 1</code>.","14 full bins hold 84 sacks. 1 sack is left over.","The leftover sack needs its own bin, so round up: <code>14 + 1 = 15</code>."]},
-{n:"2",t:"The population of the United States is 332,643,210. What is the value of the digit 6?",o:["F 6,000","G 600,000","H 6,000,000","J 60,000"],a:1,ans:"600,000",s:["Read the places from the right: 0 ones, 1 ten, 2 hundreds, 3 thousands, 4 ten-thousands, <b>6 hundred-thousands</b>.","The 6 sits in the hundred-thousands place, so its value is <code>6 × 100,000 = 600,000</code>."]},
-{n:"3",t:"In which number is the value of the digit in the hundreds place 10 times the value of the digit in the tens place?",o:["A 770","B 522","C 646","D 101"],a:0,ans:"770",s:["Compare the <b>values</b>, not just the digits.","A 770: hundreds = 700, tens = 70. <code>700 ÷ 70 = 10</code> ✔","B 522: 500 vs 20 → 25 times. ✘","C 646: 600 vs 40 → 15 times. ✘","D 101: 100 vs 0 → not 10 times. ✘"]},
-{n:"4",t:"Jakira's scooter runs 4.5 hours when fully charged. Renato's runs 3.75 hours. What is the difference?",o:[],a:-1,ans:"0.75 hours",s:["Line up the decimals: <code>4.50 − 3.75</code>.","<code>4.50 − 3.75 = 0.75</code>.","Check: <code>3.75 + 0.75 = 4.50</code> ✔. That is 45 minutes."]},
-{n:"5",t:"Mr. Pham bought 6 large pizzas at $24 each and 4 medium pizzas at $16 each. Which set of equations finds p, the total paid?",o:["A 24 × 6 = 144; 16 × 4 = 64; 144 + 64 = p","B 24 ÷ 6 = 4; 16 ÷ 4 = 4; 4 + 4 = p","C 24 × 4 = 96; 16 × 6 = 96; 96 + 96 = p","D 24 × 6 = 144; 16 × 4 = 64; 144 − 64 = p"],a:0,ans:"A (p = $208)",s:["Large pizzas: 6 × $24 = <code>24 × 6 = 144</code>.","Medium pizzas: 4 × $16 = <code>16 × 4 = 64</code>.","Total paid means add: <code>144 + 64 = p</code>, so p = 208.","B divides, C swaps the quantities, D subtracts. All wrong."]},
-{n:"6",t:"Ganesh bought 5 packs of bubblegum with 9 pieces each. He put an equal number into each of 7 treat bags. How many pieces were left over?",o:["A 2","B 0","C 5","D 3"],a:3,ans:"3 pieces",s:["Total pieces: <code>5 × 9 = 45</code>.","Share among 7 bags: <code>45 ÷ 7 = 6 remainder 3</code>.","Each bag gets 6 pieces (42 used). <b>3 are left over.</b>"]}
-];
-var W2=[
-{n:"1",t:"The population of the United States in 2019 was 329,064,917. What is the value of the 2 in this number?",o:["F 20","G 20,000","H 2,000,000","J 20,000,000"],a:3,ans:"20,000,000",s:["Places from the left: 3 hundred-millions, <b>2 ten-millions</b>, 9 millions, 0 hundred-thousands, 6 ten-thousands…","The 2 is in the ten-millions place: <code>2 × 10,000,000 = 20,000,000</code>."]},
-{n:"2",t:"Ms. Ramirez has $2,435.25 in savings and withdraws $150.70. How much is left?",o:["F $2,284.55","G $2,325.55","H $2,294.50","J $2,585.95"],a:0,ans:"$2,284.55",s:["Subtract: <code>2,435.25 − 150.70</code>.","<code>= 2,284.55</code>.","Check: <code>2,284.55 + 150.70 = 2,435.25</code> ✔. J is wrong because it adds."]},
-{n:"3",t:"A chef made 27 salads each hour for 5 hours. She put 2 cups of greens in each salad. How many cups of greens in total?",o:[],a:-1,ans:"270 cups",s:["Salads: <code>27 × 5 = 135</code>.","Cups of greens: <code>135 × 2 = 270</code>.","Check another way: 27 × 2 = 54 cups per hour, and <code>54 × 5 = 270</code> ✔."]},
-{n:"4",t:"Ms. Tran bought two vases at $13.60 each and a sack of silk flowers at $9.99. What was the total cost?",o:["F $23.59","G $37.19","H $33.58","J $39.99"],a:1,ans:"$37.19",s:["Vases: <code>2 × 13.60 = 27.20</code>.","Add flowers: <code>27.20 + 9.99 = 37.19</code>.","F forgets the second vase. H and J are arithmetic slips."]},
-{n:"5",t:"Which model represents 12 × 14 = 168?",o:["A","B","C","D"],a:2,ans:"C",s:["Split 12 and 14 by place value: 12 = 10 + 2 and 14 = 10 + 4.","The four parts: <code>10×10 = 100</code>, <code>10×4 = 40</code>, <code>2×10 = 20</code>, <code>2×4 = 8</code>. Total <code>100+40+20+8 = 168</code>.","<b>C</b> is a 12-by-14 rectangle with sides split into 10 + 4 across and 10 + 2 down. That matches.","A has only 4 on the side (12 × 4 = 48). B is not a rectangle, so it can't be an area model."],note:"Check against your paper: D is also a 12-by-14 rectangle, but it is not split into 10 + 2 and 10 + 4. If your teacher accepts D, the photo is the thing to double check. C is the best match."}
-];
-function build(id,arr,pre){
- var h="";
- arr.forEach(function(q,i){
-  var k=pre+i;
-  h+='<section class="q"><h3>Problem '+q.n+'</h3><p>'+q.t+'</p>';
-  if(q.o.length){h+='<ul class="opts">';q.o.forEach(function(o,j){h+='<li class="'+(j===q.a?'right':'')+'" data-k="'+k+'">'+o+'</li>'});h+='</ul>'}
-  h+='<button data-k="'+k+'" class="t" aria-expanded="false">Show answer</button>';
-  h+='<div class="sol" id="s'+k+'"><p class="final">Answer: '+q.ans+'</p><ul>'+q.s.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'+(q.note?'<p class="note">'+q.note+'</p>':'')+'</div></section>';
- });
- document.getElementById(id).innerHTML=h;
+var R=function(a,b){return Math.floor(Math.random()*(b-a+1))+a};
+var sh=function(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=R(0,i),t=a[i];a[i]=a[j];a[j]=t}return a};
+var f=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,",")};
+function mk(t,q,ans,wrong,fmt){
+ fmt=fmt||function(x){return String(x)};
+ var set=[ans];wrong.forEach(function(w){if(set.indexOf(w)<0)set.push(w)});
+ var d=[1,2,10,5,3,20,4,100],k=0;
+ while(set.length<4&&k<40){var c=ans+(k%2?1:-1)*d[k%d.length];k++;if(c>=0&&set.indexOf(c)<0)set.push(c)}
+ set=set.slice(0,4);
+ return{t:t,q:q,a:fmt(ans),o:sh(set.map(fmt))};
 }
-build("w1",W1,"a");build("w2",W2,"b");
-function setK(k,on){
- document.getElementById("s"+k).classList.toggle("show",on);
- document.querySelectorAll('li.right[data-k="'+k+'"]').forEach(function(e){e.classList.toggle("show",on)});
- var b=document.querySelector('button.t[data-k="'+k+'"]');b.textContent=on?"Hide answer":"Show answer";b.setAttribute("aria-expanded",on);
-}
-document.addEventListener("click",function(e){
- var b=e.target.closest("button.t");
- if(b){var k=b.dataset.k;setK(k,!document.getElementById("s"+k).classList.contains("show"))}
-});
-function all(on){document.querySelectorAll("button.t").forEach(function(b){setK(b.dataset.k,on)})}
-document.getElementById("all").onclick=function(){all(true)};
-document.getElementById("none").onclick=function(){all(false)};
-document.getElementById("theme").onclick=function(){
- var r=document.documentElement,d=getComputedStyle(r).getPropertyValue("--bg").trim()==="#0f1824";
- r.setAttribute("data-theme",d?"light":"dark");
+var G={
+add:function(){var a=R(120,650),b=R(110,340);return mk("Addition",a+" + "+b+" = ?",a+b,[a+b+10,a+b-10,a+b+100,a+b-1])},
+sub:function(){var a=R(400,950),b=R(120,390);return mk("Subtraction",a+" − "+b+" = ?",a-b,[a-b+10,a-b-10,a-b+100,a+b])},
+mul:function(){var a=R(2,10),b=R(2,10);return mk("Times tables",a+" × "+b+" = ?",a*b,[a*b+a,a*b-a,a*b+b,a*b-b])},
+div:function(){var b=R(2,10),a=R(2,10);return mk("Division",(a*b)+" ÷ "+b+" = ?",a,[a+1,a-1,a+2,b])},
+pv:function(){var ds=sh([1,2,3,4,5,6,7,8,9]).slice(0,4),n=ds.join(""),p=R(0,3),pl=[1000,100,10,1],nm=["thousands","hundreds","tens","ones"];
+ var v=ds[p]*pl[p],w=[];for(var i=0;i<4;i++)if(i!==p)w.push(ds[p]*pl[i]);
+ return mk("Place value","What is the value of the digit "+ds[p]+" in "+f(n)+"?",v,w,f)},
+fr:function(){var n=R(2,5),k=R(2,9),m=n*k,nm={2:"1/2",3:"1/3",4:"1/4",5:"1/5"};return mk("Fractions","What is "+nm[n]+" of "+m+"?",k,[k+1,k-1,m-k,n])},
+tm:function(){var h=R(1,10),m=[0,15,30,45][R(0,3)],d=[15,30,45,60,75][R(0,4)],tot=h*60+m+d,ev=function(x){var H=Math.floor(x/60)%12||12,M=x%60;return H+":"+(M<10?"0":"")+M};
+ var ans=tot,s=ev(tot),w=[tot+15,tot-15,tot+30,tot-30].map(ev);
+ var o=[s];w.forEach(function(x){if(o.indexOf(x)<0&&o.length<4)o.push(x)});
+ return{t:"Time",q:"A lesson starts at "+ev(h*60+m)+" and lasts "+d+" minutes. What time does it end?",a:s,o:sh(o)}},
+mn:function(){var p=R(2,9),k=R(3,9);return mk("Money","One pen costs $"+p+". How much do "+k+" pens cost?",p*k,[p+k,p*k+p,p*k-p],function(x){return "$"+x})},
+pe:function(){var l=R(4,12),w=R(2,l-1),type=R(0,2);
+ if(type===0)return mk("Perimeter","A rectangle is "+l+" cm long and "+w+" cm wide. What is its perimeter?",2*(l+w),[l*w,l+w,2*l+w],function(x){return x+" cm"});
+ if(type===1)return mk("Area","A rectangle is "+l+" cm long and "+w+" cm wide. What is its area?",l*w,[2*(l+w),l+w,l*w+l],function(x){return x+" cm²"});
+ return mk("Perimeter","A square has sides of "+l+" cm. What is its perimeter?",4*l,[l*l,2*l,l+4],function(x){return x+" cm"})},
+wp:function(){var t=R(0,2);
+ if(t===0){var a=R(3,9),b=R(3,9);return mk("Word problem","There are "+a+" bags. Each bag has "+b+" marbles. How many marbles in all?",a*b,[a+b,a*b+b,a*b-a])}
+ if(t===1){var k=R(3,8),e=R(3,9);return mk("Word problem",k*e+" sweets are shared equally among "+k+" children. How many sweets does each child get?",e,[e+1,e-1,k*e-k])}
+ var a=R(120,300),b=R(30,100);return mk("Word problem","A shop had "+a+" books. It sold "+b+" books. How many books are left?",a-b,[a+b,a-b+10,a-b-10])}
 };
-var rows="<tr><th>Worksheet</th><th>#</th><th>Answer</th></tr>";
-W1.forEach(function(q){rows+="<tr><td>1</td><td>"+q.n+"</td><td>"+q.ans+"</td></tr>"});
-W2.forEach(function(q){rows+="<tr><td>2</td><td>"+q.n+"</td><td>"+q.ans+"</td></tr>"});
-document.getElementById("key").innerHTML=rows;
+var PLAN=[["add",8],["sub",8],["mul",8],["div",6],["pv",4],["fr",4],["tm",3],["mn",3],["pe",3],["wp",3]];
+function gen(){var L=[];PLAN.forEach(function(p){for(var i=0;i<p[1];i++)L.push(G[p[0]]())});return sh(L)}
+var S,app=document.getElementById("app");
+function home(){app.innerHTML='<h1>Math Quiz</h1><p class="mute">50 questions on sums, times tables, shapes, time, money and more. Pick an answer to see if you got it right.</p><button id="go">Start quiz</button>';
+ document.getElementById("go").onclick=start}
+function start(){S={q:gen(),i:0,s:0,wrong:[]};show()}
+function show(){
+ var q=S.q[S.i],n=S.q.length;
+ app.innerHTML='<div class="top"><span>Question '+(S.i+1)+' of '+n+'</span><span>Score: '+S.s+'</span></div><div class="bar"><i style="width:'+(S.i/n*100)+'%"></i></div><div class="tag">'+q.t+'</div><div class="q">'+q.q+'</div><div class="opts" id="o"></div><div class="fb" id="fb" aria-live="polite"></div><button id="nx" style="display:none"></button>';
+ var o=document.getElementById("o");
+ q.o.forEach(function(x){var b=document.createElement("button");b.textContent=x;b.onclick=function(){pick(b,x)};o.appendChild(b)});
+}
+function pick(b,x){
+ var q=S.q[S.i],ok=x===q.a,fb=document.getElementById("fb");
+ [].forEach.call(document.querySelectorAll("#o button"),function(e){e.disabled=true;if(e.textContent===q.a)e.className="ok"});
+ if(ok){S.s++;fb.textContent="Correct! Well done."}else{b.className="no";S.wrong.push({q:q.q,mine:x,a:q.a});fb.textContent="Not quite. The answer is "+q.a+"."}
+ var nx=document.getElementById("nx");nx.style.display="inline-block";nx.textContent=S.i+1<S.q.length?"Next question":"See my score";
+ nx.onclick=function(){S.i++;S.i<S.q.length?show():end()};nx.focus();
+}
+function end(){
+ var n=S.q.length,p=Math.round(S.s/n*100),m=p>=90?"Amazing work!":p>=70?"Great job!":p>=50?"Good effort. Keep practising!":"Keep going. You will get better!";
+ var h='<h1>Quiz complete</h1><div class="big">'+S.s+' / '+n+'</div><p>'+p+'%. '+m+'</p>';
+ if(S.wrong.length){h+='<h3>Questions to review</h3>';S.wrong.forEach(function(w){h+='<div class="rev">'+w.q+'<br>You said <b>'+w.mine+'</b>. Correct: <b>'+w.a+'</b></div>'})}
+ h+='<div class="row"><button id="again">Try again (new questions)</button></div>';
+ app.innerHTML=h;document.getElementById("again").onclick=start;
+}
+document.getElementById("th").onclick=function(){var r=document.documentElement,d=getComputedStyle(r).getPropertyValue("--bg").trim()==="#17122a";r.setAttribute("data-theme",d?"light":"dark")};
+home();
 </script>
 </body>
 </html>
