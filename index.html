@@ -110,15 +110,14 @@ function next(){
   i++;show();
 }
 function finish(){
-  $("quiz").classList.add("hide");$("end").classList.remove("hide");
+  $("quiz").classList.add("hide");$("end").classList.remove("hide");window.scrollTo(0,0);
   $("final").textContent=`${score} / ${Q.length}`;
   const p=score/Q.length;
   $("msg").textContent=p>=.9?"Excellent work!":p>=.7?"Good job. Review the ones you missed.":p>=.5?"Getting there. Practise the topics below.":"Keep practising. Try the same question types again.";
   $("review").innerHTML=missed.length?"<p><b>Review these:</b></p><ul>"+missed.map(k=>`<li>${Q[k][1]} → x = ${Q[k][2]}</li>`).join("")+"</ul>":"<p>You got every question right.</p>";
 }
 $("check").onclick=check;$("next").onclick=next;
-$("a").addEventListener("keydown",e=>{if(e.key==="Enter")check()});
-document.addEventListener("keydown",e=>{if(e.key==="Enter"&&checked&&!$("end").offsetParent)next()});
+$("a").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();check()}});
 $("again").onclick=()=>{i=0;score=0;missed=[];$("end").classList.add("hide");$("quiz").classList.remove("hide");show()};
 show();
 </script>
