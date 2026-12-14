@@ -1,125 +1,476 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Find x: Grade 6 Equations Quiz</title>
+<title>Zion's Number Mission</title>
 <style>
-:root{--ink:#1b3a6b;--paper:#fbfdff;--grid:#d6e4f5;--hi:#ffe66d;--ok:#1f8a4c;--bad:#c63d2f}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:"Trebuchet MS",Verdana,sans-serif;color:var(--ink);background:var(--paper);
-background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;display:flex;justify-content:center;padding:20px}
-main{width:100%;max-width:560px;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:22px;box-shadow:6px 6px 0 var(--ink);align-self:flex-start}
-h1{margin:0 0 4px;font-size:1.5rem}
-.sub{margin:0 0 16px;font-size:.95rem}
-.bar{height:10px;background:var(--grid);border-radius:6px;overflow:hidden;margin:8px 0 4px}
-.bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}
-.meta{display:flex;justify-content:space-between;font-size:.9rem}
-.topic{margin:18px 0 6px;font-weight:bold}
-.q{font-size:2.1rem;margin:6px 0 16px;line-height:1.3;min-height:3.5rem}
-.q b{background:var(--hi);padding:0 6px;border-radius:4px}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-label{font-size:1.4rem;font-weight:bold}
-input{width:130px;font:inherit;font-size:1.4rem;padding:8px 10px;border:3px solid var(--ink);border-radius:8px;color:var(--ink)}
-button{font:inherit;font-size:1.05rem;font-weight:bold;padding:10px 18px;border:3px solid var(--ink);border-radius:8px;background:var(--ink);color:#fff;cursor:pointer}
-button.alt{background:#fff;color:var(--ink)}
-button:focus-visible,input:focus-visible{outline:4px solid var(--hi);outline-offset:2px}
-.fb{min-height:3rem;margin:14px 0 6px;font-size:1.1rem;font-weight:bold}
-.ok{color:var(--ok)}.bad{color:var(--bad)}
-.score{font-size:3rem;margin:8px 0}
-ul{padding-left:20px;line-height:1.7}
-.hide{display:none}
-@media(max-width:420px){.q{font-size:1.7rem}}
+html,body{margin:0;min-height:100%}
+body{font-family:"Trebuchet MS","Chalkboard SE","Comic Sans MS",system-ui,sans-serif;color:#1d1b4b;background:linear-gradient(160deg,#0b1030 0%,#231a63 55%,#3b1f7a 100%);background-attachment:fixed;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 90px 120px,#ffe66d,transparent),radial-gradient(1.5px 1.5px at 160px 60px,#fff,transparent),radial-gradient(2px 2px at 230px 170px,#fff,transparent),radial-gradient(1.5px 1.5px at 300px 90px,#a5f3fc,transparent);background-size:320px 220px;opacity:.7;animation:tw 4s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.35}to{opacity:.85}}
+#app{position:relative;max-width:860px;margin:0 auto;padding:16px 14px 40px}
+h1,h2,h3{margin:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#fff;margin-bottom:12px}
+.logo{font-size:1.25rem;font-weight:800}
+.iconbtn{border:none;background:rgba(255,255,255,.15);color:#fff;border-radius:999px;padding:8px 14px;font-size:1rem;cursor:pointer;font-family:inherit}
+.iconbtn:hover{background:rgba(255,255,255,.28)}
+.hero{text-align:center;color:#fff;padding:14px 8px 8px}
+.hero .rocket{font-size:4.2rem;display:inline-block;animation:fly 3s ease-in-out infinite}
+@keyframes fly{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-14px) rotate(6deg)}}
+.hero h1{font-size:2rem;margin-top:4px}
+.hero p{margin:8px auto 0;max-width:520px;font-size:1.1rem;opacity:.92}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:18px}
+.planet{border:none;border-radius:22px;padding:16px;text-align:left;cursor:pointer;color:#1d1b4b;font-family:inherit;box-shadow:0 6px 0 rgba(0,0,0,.25);transition:transform .15s;position:relative;overflow:hidden}
+.planet:hover{transform:translateY(-4px)}
+.planet:active{transform:translateY(2px)}
+.planet .em{font-size:2.6rem;display:block}
+.planet .nm{font-size:1.15rem;font-weight:800;margin-top:4px;display:block}
+.planet .ds{font-size:.92rem;opacity:.85;display:block;margin-top:2px}
+.planet .st{margin-top:8px;font-size:1.15rem;letter-spacing:2px;display:block;min-height:1.4em}
+.full{display:block;width:100%;margin-top:18px;border:none;border-radius:22px;padding:18px;font-family:inherit;font-size:1.35rem;font-weight:800;cursor:pointer;color:#1d1b4b;background:linear-gradient(90deg,#ffd166,#ff9f1c);box-shadow:0 6px 0 rgba(0,0,0,.3)}
+.full:hover{filter:brightness(1.06)}
+.card{background:#fff;border-radius:26px;padding:20px 18px;box-shadow:0 8px 0 rgba(0,0,0,.22)}
+.bar{display:flex;align-items:center;gap:12px;color:#fff;margin-bottom:12px;flex-wrap:wrap}
+.prog{flex:1;min-width:140px;height:16px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#06d6a0,#ffd166);border-radius:99px;transition:width .3s}
+.pill{background:rgba(255,255,255,.18);border-radius:99px;padding:6px 12px;font-weight:700;white-space:nowrap}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.tag{font-size:.9rem;font-weight:800;padding:4px 12px;border-radius:99px;color:#1d1b4b}
+.say{border:none;background:#e0f2fe;border-radius:99px;padding:8px 14px;font-size:1rem;cursor:pointer;font-family:inherit;font-weight:700;color:#075985}
+.say:hover{background:#bae6fd}
+.qtext{font-size:1.6rem;font-weight:800;line-height:1.3;margin:10px 0}
+.visual{display:flex;justify-content:center;margin:10px 0 14px;overflow-x:auto}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.opt{border:4px solid #c7d2fe;background:#eef2ff;border-radius:20px;padding:16px 10px;font-size:1.5rem;font-weight:800;font-family:inherit;color:#1d1b4b;cursor:pointer;transition:transform .12s;min-height:70px}
+.opt:hover:not(:disabled){transform:scale(1.03);background:#e0e7ff}
+.opt:disabled{cursor:default}
+.opt.right{background:#d1fae5;border-color:#10b981}
+.opt.wrong{background:#fee2e2;border-color:#ef4444;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{margin-top:14px;border-radius:18px;padding:14px 16px;font-size:1.15rem;line-height:1.45}
+.fb.good{background:#ecfdf5;border:3px solid #10b981}
+.fb.bad{background:#fff7ed;border:3px solid #fb923c}
+.fb b.big{display:block;font-size:1.35rem;margin-bottom:4px}
+.next{display:block;margin:14px 0 0 auto;border:none;border-radius:18px;padding:14px 28px;font-size:1.3rem;font-weight:800;font-family:inherit;background:#6c5ce7;color:#fff;cursor:pointer;box-shadow:0 5px 0 #4c3fb8}
+.next:hover{filter:brightness(1.08)}
+.res{text-align:center}
+.res .big{font-size:4rem}
+.res h2{font-size:1.9rem;margin:6px 0}
+.res .stars{font-size:3rem;letter-spacing:6px}
+.res .sc{font-size:1.5rem;font-weight:800;margin:8px 0}
+.brk{display:grid;gap:8px;margin:16px 0;text-align:left}
+.brk div{display:flex;justify-content:space-between;gap:8px;background:#f1f5f9;border-radius:14px;padding:10px 14px;font-size:1.05rem}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.btn{border:none;border-radius:18px;padding:14px 24px;font-size:1.15rem;font-weight:800;font-family:inherit;cursor:pointer;background:#6c5ce7;color:#fff;box-shadow:0 5px 0 #4c3fb8}
+.btn.alt{background:#ffd166;color:#1d1b4b;box-shadow:0 5px 0 #c99a2e}
+.foot{color:#c7d2fe;text-align:center;font-size:.9rem;margin-top:22px}
+/* visuals */
+.blocks{display:flex;gap:26px;align-items:flex-end;flex-wrap:wrap;justify-content:center}
+.tens{display:flex;gap:8px;align-items:flex-end}
+.rod{display:flex;flex-direction:column;border:2px solid #1d4ed8;border-radius:5px;overflow:hidden;background:#3b82f6}
+.rod i{display:block;width:16px;height:9px;border-top:1px solid #bfdbfe}
+.rod i:first-child{border-top:none}
+.ones{display:grid;grid-template-columns:repeat(3,18px);gap:4px}
+.ones b{display:block;width:18px;height:18px;border-radius:4px;background:#f59e0b;border:2px solid #b45309}
+.cap{width:100%;text-align:center;font-size:.95rem;color:#475569;margin-top:6px}
+.tallysvg{max-width:100%;height:auto}
+.tallysvg line{stroke:#312e81;stroke-width:5;stroke-linecap:round}
+.tallysvg line.d{stroke:#ef476f}
+.tfs{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.tf{display:grid;grid-template-columns:repeat(5,34px);grid-template-rows:repeat(2,34px);gap:0;border:3px solid #0f766e;background:#fff}
+.tf .cell{border:1px solid #0f766e;display:flex;align-items:center;justify-content:center}
+.tf i{display:block;width:24px;height:24px;border-radius:50%;background:#ef476f}
+.bond line{stroke:#6c5ce7;stroke-width:4}
+.bond circle{fill:#fff;stroke:#6c5ce7;stroke-width:4}
+.bond circle.q{fill:#ffe66d}
+.bond text{font-size:34px;font-weight:800;text-anchor:middle;fill:#1d1b4b;font-family:inherit}
+.items{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:2rem}
+.it{position:relative;display:inline-block}
+.it.gone{opacity:.35}
+.it.gone::after{content:"✖";position:absolute;inset:0;color:#ef4444;font-size:1.3rem;display:flex;align-items:center;justify-content:center;opacity:1}
+.dots{display:grid;grid-template-columns:repeat(2,34px);gap:8px 14px}
+.dots span{width:34px;height:34px;border-radius:50%;background:#06b6d4;display:block}
+.dots span.lone{background:#f97316}
+.conf{position:fixed;font-size:1.8rem;pointer-events:none;z-index:50;animation:up 1.2s ease-out forwards}
+@keyframes up{from{transform:translateY(0) scale(.6);opacity:1}to{transform:translateY(-240px) scale(1.3) rotate(40deg);opacity:0}}
+@media(max-width:520px){.qtext{font-size:1.35rem}.opt{font-size:1.3rem}.hero h1{font-size:1.6rem}.tf{grid-template-columns:repeat(5,28px);grid-template-rows:repeat(2,28px)}.tf i{width:20px;height:20px}}
 </style>
 </head>
 <body>
-<main>
-  <h1>Find x</h1>
-  <p class="sub">Grade 6 equations. Work out the value of x. Decimals are allowed where needed.</p>
-
-  <section id="quiz">
-    <div class="meta"><span id="count">Question 1 of 50</span><span id="pts">Score: 0</span></div>
-    <div class="bar"><i id="bar"></i></div>
-    <div class="topic" id="topic"></div>
-    <div class="q" id="q"></div>
-    <div class="row">
-      <label for="a">x =</label>
-      <input id="a" type="text" inputmode="decimal" autocomplete="off">
-      <button id="check">Check</button>
-      <button id="next" class="alt hide">Next</button>
-    </div>
-    <div class="fb" id="fb" aria-live="polite"></div>
-  </section>
-
-  <section id="end" class="hide">
-    <h1>Quiz complete</h1>
-    <div class="score" id="final"></div>
-    <p id="msg"></p>
-    <div id="review"></div>
-    <button id="again">Try again</button>
-  </section>
-</main>
-
+<div id="app"></div>
 <script>
-// [topic, equation shown, answer, working shown after checking]
-const T1="Add: undo the plus by subtracting",T2="Subtract: undo the minus by adding",
-T3="Multiply and divide: do the opposite",T4="Two steps: undo the add or subtract first, then multiply or divide",
-T5="Word problems and x on both sides";
-const Q=[
-[T1,"x + 7 = 15",8],[T1,"x + 12 = 30",18],[T1,"x + 25 = 60",35],[T1,"9 + x = 21",12],[T1,"x + 48 = 100",52],
-[T1,"x + 3.5 = 8",4.5],[T1,"15 + x = 42",27],[T1,"x + 66 = 90",24],[T1,"x + 130 = 200",70],[T1,"54 + x = 81",27],
-[T2,"x − 6 = 9",15],[T2,"x − 14 = 20",34],[T2,"x − 25 = 40",65],[T2,"x − 8 = 17",25],[T2,"x − 30 = 45",75],
-[T2,"x − 19 = 11",30],[T2,"x − 100 = 250",350],[T2,"x − 7.5 = 2.5",10],[T2,"x − 45 = 55",100],[T2,"x − 63 = 27",90],
-[T3,"4x = 28",7],[T3,"6x = 54",9],[T3,"5x = 45",9],[T3,"8x = 96",12],[T3,"12x = 60",5],
-[T3,"x ÷ 3 = 8",24],[T3,"x ÷ 5 = 11",55],[T3,"x ÷ 4 = 9",36],[T3,"x ÷ 7 = 6",42],[T3,"x ÷ 10 = 15",150],
-[T4,"2x + 3 = 11",4],[T4,"3x + 5 = 20",5],[T4,"4x − 2 = 18",5],[T4,"5x + 10 = 60",10],[T4,"2x − 7 = 9",8],
-[T4,"6x + 4 = 40",6],[T4,"3x − 9 = 15",8],[T4,"7x + 1 = 50",7],[T4,"10x − 20 = 80",10],[T4,"8x + 6 = 54",6],
-[T5,"Ade had x mangoes. He bought 9 more and now has 24. x + 9 = 24",15],
-[T5,"A book has x pages. After reading 35 pages, 65 are left. x − 35 = 65",100],
-[T5,"4 packs each hold x pencils. There are 48 pencils in all. 4x = 48",12],
-[T5,"x sweets are shared equally among 6 children. Each gets 7. x ÷ 6 = 7",42],
-[T5,"Tola buys 3 pens at x naira each and a ruler for 20 naira. Total: 140 naira. 3x + 20 = 140",40],
-[T5,"x + x = 26",13],[T5,"2x = x + 9",9],[T5,"5x = 3x + 14",7],[T5,"4x − 6 = 2x + 10",8],[T5,"3(x + 2) = 27",7]
+//GEN-START
+const R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[R(0,a.length-1)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;}
+function opts(correct,cands,n){
+  n=n||4;
+  const num=typeof correct==='number';
+  const out=[String(correct)];
+  for(const c of shuffle(cands)){
+    if(num&&(!Number.isInteger(c)||c<0||c>100))continue;
+    const s=String(c);
+    if(!out.includes(s))out.push(s);
+    if(out.length>=n)break;
+  }
+  let g=0;
+  while(num&&out.length<n&&g++<300){
+    const c=correct+R(-6,6);
+    if(c>=0&&c<=100&&!out.includes(String(c)))out.push(String(c));
+  }
+  return out;
+}
+function mk(text,visual,correct,options,explain){
+  const o=shuffle(options.map(String));
+  return {text:text,visual:visual||'',options:o,answer:o.indexOf(String(correct)),explain:explain,key:text+'|'+(visual||'')+'|'+correct};
+}
+/* ---------- visual helpers ---------- */
+function blocks(t,o){
+  let h='<div class="blocks"><div class="tens">';
+  for(let i=0;i<t;i++)h+='<div class="rod">'+'<i></i>'.repeat(10)+'</div>';
+  h+='</div><div class="ones">';
+  for(let i=0;i<o;i++)h+='<b></b>';
+  return h+'</div><div class="cap">A tall blue rod is 1 ten (10). A small orange cube is 1 one.</div></div>';
+}
+function tally(g,r){
+  const gw=64,w=(g+(r?1:0))*gw+10;
+  let s='<svg class="tallysvg" viewBox="0 0 '+w+' 70" width="'+w+'" height="70">';
+  let x=14;
+  for(let k=0;k<g;k++){
+    for(let j=0;j<4;j++)s+='<line x1="'+(x+j*11)+'" y1="8" x2="'+(x+j*11)+'" y2="62"/>';
+    s+='<line class="d" x1="'+(x-6)+'" y1="50" x2="'+(x+40)+'" y2="18"/>';
+    x+=gw;
+  }
+  for(let j=0;j<r;j++)s+='<line x1="'+(x+j*11)+'" y1="8" x2="'+(x+j*11)+'" y2="62"/>';
+  return s+'</svg>';
+}
+function frames(n){
+  let h='<div class="tfs">',left=n;
+  for(let f=0;f<Math.ceil(n/10);f++){
+    h+='<div class="tf">';
+    for(let c=0;c<10;c++)h+='<span class="cell">'+(c<Math.min(10,left)?'<i></i>':'')+'</span>';
+    h+='</div>';left-=10;
+  }
+  return h+'</div>';
+}
+function bond(w,a,b,miss){
+  const t=function(v,k){return miss===k?'?':v;};
+  const c=function(k){return miss===k?'q':'';};
+  return '<svg class="bond" viewBox="0 0 260 190" width="260" height="190"><line x1="116" y1="68" x2="76" y2="110"/><line x1="144" y1="68" x2="184" y2="110"/>'+
+  '<circle class="'+c('w')+'" cx="130" cy="38" r="34"/><circle class="'+c('a')+'" cx="62" cy="142" r="34"/><circle class="'+c('b')+'" cx="198" cy="142" r="34"/>'+
+  '<text x="130" y="49">'+t(w,'w')+'</text><text x="62" y="153">'+t(a,'a')+'</text><text x="198" y="153">'+t(b,'b')+'</text></svg>';
+}
+function crossRow(a,b,emo){
+  let h='<div class="items">';
+  for(let i=0;i<a;i++)h+='<span class="it'+(i>=a-b?' gone':'')+'">'+emo+'</span>';
+  return h+'</div>';
+}
+function pairDots(n){
+  let h='<div class="dots">';
+  for(let i=0;i<n;i++)h+='<span class="'+((n%2===1&&i===n-1)?'lone':'')+'"></span>';
+  return h+'</div>';
+}
+/* ---------- topic 1: place value ---------- */
+function genPlace(i){
+  const t=R(1,9);let o=R(1,9);while(o===t)o=R(1,9);
+  const n=t*10+o;
+  const ty=i%4;
+  if(ty===0)return mk('How many are there in all?',blocks(t,o),n,opts(n,[o*10+t,t+o,n+10,n-10,n+1,n-1]),t+' tens is '+(t*10)+'. Add '+o+' ones and you get '+n+'.');
+  if(ty===1)return mk(n+' = ___ tens and ___ ones','',t+' tens and '+o+' ones',opts(t+' tens and '+o+' ones',[o+' tens and '+t+' ones',(t+1)+' tens and '+o+' ones',t+' tens and '+Math.abs(o-1)+' ones',(t-1)+' tens and '+o+' ones']),'In '+n+', the first digit '+t+' is the tens and the second digit '+o+' is the ones.');
+  if(ty===2)return mk('In the number '+n+', what does the '+o+' stand for?','',o+' ones',opts(o+' ones',[o+' tens',t+' ones',t+' tens',n+' ones']),'The digit on the right is the ones place. So the '+o+' means '+o+' ones.');
+  return mk(t+' tens and '+o+' ones make which number?','',n,opts(n,[o*10+t,t+o,n+10,n-10,t*10]),t+' tens is '+(t*10)+', plus '+o+' ones makes '+n+'.');
+}
+/* ---------- topic 2: add / subtract 10 ---------- */
+function genTen(i){
+  const ty=i%6;
+  const nm=R(1,89),ns=R(11,99);
+  const names=[['stickers','⭐'],['marbles','🔵'],['stamps','🏷️'],['beads','🟣']];
+  const it=pick(names);
+  if(ty===0)return mk('What is 10 more than '+nm+'?','',nm+10,opts(nm+10,[nm+1,nm-1,nm+20,nm-10,nm+9]),'10 more means the tens digit goes up by 1. '+nm+' → '+(nm+10)+'.');
+  if(ty===1)return mk('What is 10 less than '+ns+'?','',ns-10,opts(ns-10,[ns-1,ns+1,ns-20,ns+10,ns-9]),'10 less means the tens digit goes down by 1. '+ns+' → '+(ns-10)+'.');
+  if(ty===2)return mk(nm+' + 10 = ?','',nm+10,opts(nm+10,[nm+1,nm+20,nm-10,nm+11,nm+9]),'Adding 10 adds one more ten. '+nm+' + 10 = '+(nm+10)+'.');
+  if(ty===3)return mk(ns+' − 10 = ?','',ns-10,opts(ns-10,[ns-1,ns-20,ns+10,ns-11,ns+1]),'Taking away 10 takes away one ten. '+ns+' − 10 = '+(ns-10)+'.');
+  if(ty===4)return mk('Zion has '+nm+' '+it[0]+' '+it[1]+'. He gets 10 more. How many does he have now?','',nm+10,opts(nm+10,[nm+1,nm-10,nm+20,nm+11,nm+9]),nm+' + 10 = '+(nm+10)+'. The tens digit goes up by 1.');
+  return mk('Zion has '+ns+' '+it[0]+' '+it[1]+'. He gives away 10. How many are left?','',ns-10,opts(ns-10,[ns-1,ns+10,ns-20,ns-11,ns+1]),ns+' − 10 = '+(ns-10)+'. The tens digit goes down by 1.');
+}
+/* ---------- topic 3: counting and tallying by 5 ---------- */
+function genTally(i){
+  const ty=[0,1,0,2,0,1,0,2,0,1][i%10];
+  if(ty===0){
+    const g=R(1,4),r=R(0,4),tot=5*g+r;
+    return mk('How many tally marks are there?',tally(g,r),tot,opts(tot,[4*g+r,g+r,tot+1,tot-1,5*g+r+5,5*g-1+r]),'Each group with the red line is 5. '+g+' group'+(g>1?'s':'')+' = '+(5*g)+(r?', plus '+r+' more = '+tot:'')+'.');
+  }
+  if(ty===1){
+    if(R(0,1)){
+      const a=5*R(1,6),ans=a+15;
+      return mk('Count by 5s: '+a+', '+(a+5)+', '+(a+10)+', ___','',ans,opts(ans,[ans-4,ans+1,ans+5,ans-5,ans+10,ans-1]),'Each number is 5 more. '+(a+10)+' + 5 = '+ans+'.');
+    }
+    const a=5*R(5,9),ans=a-15;
+    return mk('Count back by 5s: '+a+', '+(a-5)+', '+(a-10)+', ___','',ans,opts(ans,[ans-1,ans+1,ans+5,ans-5,ans+4,ans-4]),'Each number is 5 less. '+(a-10)+' − 5 = '+ans+'.');
+  }
+  if(R(0,1)){
+    const k=R(2,6);
+    return mk('One tally group shows 5. How many marks are in '+k+' tally groups?','',5*k,opts(5*k,[4*k,k+5,5*k+5,5*k-5,10*k,5*k+1]),k+' groups of 5 is '+(5*k)+'. Count by 5s '+k+' times.');
+  }
+  const k=R(2,6);
+  return mk('How many groups of 5 are in '+(5*k)+'?','',k,opts(k,[k+1,k-1,k+2,5,k*2]),'Count by 5s: '+Array.from({length:k},function(_,j){return 5*(j+1);}).join(', ')+'. That is '+k+' groups.');
+}
+/* ---------- topic 4: even and odd ---------- */
+function threeOdd(){const s=new Set();while(s.size<3)s.add(2*R(0,24)+1);return Array.from(s);}
+function threeEven(){const s=new Set();while(s.size<3)s.add(2*R(1,25));return Array.from(s);}
+function genEO(i){
+  const ty=[0,2,4,1,5,0,2,3,4,5][i%10];
+  if(ty===0){
+    const e=2*R(1,25),o=threeOdd();
+    return mk('Which number is EVEN?','',e,opts(e,o),'Even numbers end in 0, 2, 4, 6 or 8. '+e+' ends in '+(e%10)+'.');
+  }
+  if(ty===2){
+    const od=2*R(0,24)+1,ev=threeEven();
+    return mk('Which number is ODD?','',od,opts(od,ev),'Odd numbers end in 1, 3, 5, 7 or 9. '+od+' ends in '+(od%10)+'.');
+  }
+  if(ty===1){
+    const n=R(10,49);
+    const right=n%2===0?'Even':'Odd';
+    return mk('Is '+n+' an even number or an odd number?','',right,['Even','Odd'],n+' ends in '+(n%10)+', so it is '+right.toLowerCase()+'.');
+  }
+  if(ty===3){
+    const n=R(3,13);
+    const right=n%2===0?'Even':'Odd';
+    return mk('Put the dots in pairs. Is the number of dots even or odd?',pairDots(n),right,['Even','Odd'],n%2===0?'Every dot has a partner, so '+n+' is even.':'One dot is left without a partner, so '+n+' is odd.');
+  }
+  if(ty===4){
+    if(R(0,1)){
+      const a=2*R(1,10),ans=a+6;
+      return mk('What comes next? '+a+', '+(a+2)+', '+(a+4)+', ___','',ans,opts(ans,[ans+1,ans-1,ans+2,ans+3,ans-2]),'These are even numbers. They go up by 2 each time. '+(a+4)+' + 2 = '+ans+'.');
+    }
+    const a=2*R(0,9)+1,ans=a+6;
+    return mk('What comes next? '+a+', '+(a+2)+', '+(a+4)+', ___','',ans,opts(ans,[ans+1,ans-1,ans+2,ans+3,ans-2]),'These are odd numbers. They go up by 2 each time. '+(a+4)+' + 2 = '+ans+'.');
+  }
+  const mkList=function(arr){return arr.slice().sort(function(x,y){return x-y;}).join(', ');};
+  const good=threeEven();
+  const badS=new Set();let gg=0;
+  while(badS.size<3&&gg++<200){const e=threeEven();e[R(0,2)]=2*R(0,24)+1;const s=mkList(e);if(s!==mkList(good))badS.add(s);}
+  return mk('Which group has ONLY even numbers?','',mkList(good),[mkList(good)].concat(Array.from(badS)),'Every number in the right group ends in 0, 2, 4, 6 or 8.');
+}
+/* ---------- topic 5: number bonds & fact families ---------- */
+function genBond(i){
+  const ty=[0,1,2,3,4,5,0,2,3,4][i%10];
+  const w=R(4,10),a=R(1,w-1),b=w-a;
+  if(ty===0){
+    const m=R(0,1)?'a':'b';
+    const ans=m==='a'?a:b,shown=m==='a'?b:a;
+    return mk('Finish the number bond. What is the missing part?',bond(w,a,b,m),ans,opts(ans,[w,shown,ans+1,ans-1,w+shown]),'The two parts make the whole. '+shown+' + ? = '+w+'. The missing part is '+ans+'.');
+  }
+  if(ty===1)return mk('Finish the number bond. What is the whole?',bond(w,a,b,'w'),w,opts(w,[Math.abs(a-b),w+1,w-1,a,b+a+1]),'Put the parts together. '+a+' + '+b+' = '+w+'.');
+  if(ty===2)return mk(a+' + ___ = '+w,'',b,opts(b,[w,a,b+1,b-1,w+a]),'Think: what goes with '+a+' to make '+w+'? '+a+' + '+b+' = '+w+'.');
+  if(ty===3){
+    let x=R(1,8),y=R(1,9-x);while(x===y){x=R(1,8);y=R(1,9-x);}
+    const z=x+y;
+    return mk('Fact family: '+x+', '+y+', '+z+'.   '+x+' + '+y+' = '+z+'   '+y+' + '+x+' = '+z+'   '+z+' − '+x+' = '+y+'   '+z+' − '+y+' = ___','',x,opts(x,[y,z,x+1,x-1,z+x]),'The whole '+z+' take away '+y+' leaves the other part, '+x+'.');
+  }
+  if(ty===4){
+    let x=R(1,8),y=R(1,9-x);while(x===y){x=R(1,8);y=R(1,9-x);}
+    const z=x+y,mx=Math.max(x,y),mn=Math.min(x,y);
+    const right=z+' − '+x+' = '+y;
+    return mk('Which number sentence is in the same fact family as '+x+' + '+y+' = '+z+'?','',right,[right,z+' + '+x+' = '+(z+x),mx+' − '+mn+' = '+(mx-mn),x+' + '+(y+1)+' = '+(z+1)],'A fact family uses the same three numbers: '+x+', '+y+' and '+z+'. The big number '+z+' is the whole.');
+  }
+  const x=R(1,9),right=x+' and '+(10-x);
+  const wrongSums=shuffle([9,11,12,8]);
+  const wr=[];
+  wrongSums.forEach(function(s){const p=R(Math.max(1,s-9),Math.min(9,s-1));wr.push(p+' and '+(s-p));});
+  return mk('Which pair of numbers makes 10?','',right,[right].concat(wr.slice(0,3)),x+' + '+(10-x)+' = 10.');
+}
+/* ---------- topic 6: counting to 100 & ten frames ---------- */
+function genHundred(i){
+  const ty=[0,1,0,3,4,5,0,2,3,1][i%10];
+  if(ty===0){
+    const n=R(3,20);
+    return mk('How many dots are in the ten frame'+(n>10?'s':'')+'?',frames(n),n,opts(n,[n+1,n-1,n+10,n-10,10,n+2]),n>10?'One frame is full (10). The next frame has '+(n-10)+'. 10 + '+(n-10)+' = '+n+'.':'Count the red dots: '+n+'.');
+  }
+  if(ty===1){
+    const n=R(10,98);
+    return mk('What number comes right AFTER '+n+'?','',n+1,opts(n+1,[n+10,n-1,n+2,n-10,n+11]),'Count on by 1. After '+n+' comes '+(n+1)+'.');
+  }
+  if(ty===2){
+    const n=R(12,100);
+    return mk('What number comes right BEFORE '+n+'?','',n-1,opts(n-1,[n+1,n-10,n-2,n+10,n-11]),'Count back by 1. Before '+n+' comes '+(n-1)+'.');
+  }
+  if(ty===3){
+    const a=10*R(1,8)+R(5,8),ans=a+3;
+    return mk('Count on: '+a+', '+(a+1)+', '+(a+2)+', ___','',ans,opts(ans,[ans-10,ans+1,ans-1,ans+10,ans+2]),'Keep counting on by 1. '+(a+2)+' is followed by '+ans+'.');
+  }
+  if(ty===4){
+    const n=R(1,9);
+    return mk('How many EMPTY spaces are in this ten frame?',frames(n),10-n,opts(10-n,[n,10,10-n+1,10-n-1,n+1]),'The frame holds 10. There are '+n+' dots, so 10 − '+n+' = '+(10-n)+' empty spaces.');
+  }
+  if(R(0,1)){
+    const s=10*R(1,5),ans=s+30;
+    return mk('Count by 10s: '+s+', '+(s+10)+', '+(s+20)+', ___','',ans,opts(ans,[ans+1,ans+5,ans+10,ans-1,ans-5,ans+11]),'Each number is 10 more. '+(s+20)+' + 10 = '+ans+'.');
+  }
+  const s=10*R(5,9),ans=s-30;
+  return mk('Count back by 10s: '+s+', '+(s-10)+', '+(s-20)+', ___','',ans,opts(ans,[ans+1,ans+5,ans-10,ans-1,ans+10,ans-5]),'Each number is 10 less. '+(s-20)+' − 10 = '+ans+'.');
+}
+/* ---------- topic 7: Chapter 4 subtraction to 10 ---------- */
+function genSub(i){
+  const ty=[0,1,2,3,4,5,6,1,2,0][i%10];
+  const a=R(3,10),b=R(1,a-1),c=a-b;
+  const things=[['apples','🍎'],['stars','⭐'],['fish','🐟'],['balloons','🎈'],['cookies','🍪'],['ducks','🦆']];
+  const th=pick(things);
+  if(ty===0)return mk(a+' − '+b+' = ?','',c,opts(c,[a+b,c+1,c-1,b,a]),'Start with '+a+' and take away '+b+'. '+a+' − '+b+' = '+c+'.');
+  if(ty===1)return mk('There are '+a+' '+th[0]+'. '+b+' have a cross on them. How many do NOT have a cross?',crossRow(a,b,th[1]),c,opts(c,[a+b,c+1,c-1,b,a]),a+' − '+b+' = '+c+'. Count the ones with no cross.');
+  if(ty===2){
+    const w=[['balloons','🎈','float away'],['cookies','🍪','are eaten'],['toy cars','🚗','roll away'],['stickers','⭐','are given to a friend'],['ducks','🦆','swim away']];
+    const q=pick(w);
+    return mk('Zion has '+a+' '+q[0]+' '+q[1]+'. '+b+' '+q[2]+'. How many are left?','',c,opts(c,[a+b,c+1,c-1,b,a]),'Taking away means subtract. '+a+' − '+b+' = '+c+'.');
+  }
+  if(ty===3)return mk(a+' − ___ = '+c,'',b,opts(b,[a,c,b+1,b-1,a+c]),'Think: '+a+' take away what leaves '+c+'? '+a+' − '+b+' = '+c+'.');
+  if(ty===4)return mk('To solve '+a+' − '+b+', think addition: '+b+' + ___ = '+a,'',c,opts(c,[a,b,c+1,c-1,a+b]),'Subtraction and addition are friends. '+b+' + '+c+' = '+a+', so '+a+' − '+b+' = '+c+'.');
+  if(ty===5){
+    const steps=[];for(let k=1;k<=b;k++)steps.push(a-k);
+    return mk('Start at '+a+' and count back '+b+'. Where do you land?','',c,opts(c,[c+1,c-1,a+b,b,c+2]),'Count back one at a time: '+a+', '+steps.join(', ')+'. You land on '+c+'.');
+  }
+  const n=R(2,10);
+  if(R(0,1))return mk(n+' − 0 = ?','',n,opts(n,[0,n-1,n+1,1,2*n]),'Taking away nothing leaves the same number. '+n+' − 0 = '+n+'.');
+  return mk(n+' − '+n+' = ?','',0,opts(0,[n,1,n-1,n+1,2*n]),'Taking away everything leaves nothing. '+n+' − '+n+' = 0.');
+}
+const TOPICS=[
+ {id:'place',name:'Tens & Ones Planet',emoji:'🪐',desc:'Place value: tens and ones',color:'#ffb347',gen:genPlace},
+ {id:'ten',name:'Ten More Moon',emoji:'🌕',desc:'Add and subtract 10',color:'#fde68a',gen:genTen},
+ {id:'tally',name:'Tally Star',emoji:'⭐',desc:'Count and tally in 5s',color:'#fca5a5',gen:genTally},
+ {id:'eo',name:'Even-Odd Earth',emoji:'🌍',desc:'Even and odd numbers',color:'#86efac',gen:genEO},
+ {id:'bond',name:'Bond Comet',emoji:'☄️',desc:'Number bonds and fact families',color:'#c4b5fd',gen:genBond},
+ {id:'hundred',name:'Hundred Station',emoji:'🛰️',desc:'Count to 100 and ten frames',color:'#7dd3fc',gen:genHundred},
+ {id:'sub',name:'Subtraction Rocket',emoji:'🚀',desc:'Chapter 4: Subtraction to 10',color:'#f9a8d4',gen:genSub}
 ];
-const $=id=>document.getElementById(id);
-let i=0,score=0,missed=[],checked=false;
+function build(ti){
+  const T=TOPICS[ti],seen=new Set(),out=[];let g=0;
+  while(out.length<10&&g++<800){
+    const q=T.gen(out.length);
+    if(seen.has(q.key))continue;
+    seen.add(q.key);q.topic=ti;out.push(q);
+  }
+  return out;
+}
+//GEN-END
 
-function show(){
-  const [t,e]=Q[i];checked=false;
-  $("count").textContent=`Question ${i+1} of ${Q.length}`;
-  $("pts").textContent=`Score: ${score}`;
-  $("bar").style.width=(i/Q.length*100)+"%";
-  $("topic").textContent=t;
-  $("q").innerHTML=e.length>14?`<span style="font-size:1.15rem">${e.replace(/([^.]*)$/,m=>`</span><br><b>${m.trim()}</b>`)}`:`<b>${e}</b>`;
-  $("a").value="";$("a").disabled=false;$("fb").textContent="";$("fb").className="fb";
-  $("check").classList.remove("hide");$("next").classList.add("hide");$("a").focus();
+/* ---------- app ---------- */
+let S=null,soundOn=true,AC=null;
+const app=document.getElementById('app');
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+function beep(freqs){
+  if(!soundOn)return;
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    const d=.13;let t=AC.currentTime;
+    freqs.forEach(function(f,k){
+      const o=AC.createOscillator(),g=AC.createGain();
+      o.type='triangle';o.frequency.value=f;
+      g.gain.setValueAtTime(.16,t+k*d);g.gain.exponentialRampToValueAtTime(.001,t+(k+1)*d);
+      o.connect(g);g.connect(AC.destination);o.start(t+k*d);o.stop(t+(k+1)*d);
+    });
+  }catch(e){}
 }
-function check(){
-  if(checked)return;
-  const raw=$("a").value.trim().replace(",",".");
-  if(raw===""||isNaN(Number(raw))){$("fb").className="fb bad";$("fb").textContent="Type a number for x.";return}
-  checked=true;$("a").disabled=true;
-  const right=Math.abs(Number(raw)-Q[i][2])<1e-9;
-  if(right){score++;$("fb").className="fb ok";$("fb").textContent="Correct!"}
-  else{missed.push(i);$("fb").className="fb bad";$("fb").textContent=`Not quite. The answer is x = ${Q[i][2]}.`}
-  $("pts").textContent=`Score: ${score}`;
-  $("check").classList.add("hide");$("next").classList.remove("hide");$("next").textContent=i===Q.length-1?"See results":"Next";$("next").focus();
+function speak(t){
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(t.replace(/−/g,' minus ').replace(/\+/g,' plus ').replace(/=/g,' equals ').replace(/_+/g,' blank '));
+    u.rate=.85;speechSynthesis.speak(u);
+  }catch(e){}
 }
-function next(){
-  if(i===Q.length-1){finish();return}
-  i++;show();
+function burst(){
+  const em=['⭐','✨','🎉','🌟','🚀'];
+  for(let i=0;i<18;i++){
+    const s=document.createElement('span');
+    s.className='conf';s.textContent=pick(em);
+    s.style.left=(15+Math.random()*70)+'vw';
+    s.style.top=(55+Math.random()*25)+'vh';
+    s.style.animationDelay=(Math.random()*.25)+'s';
+    document.body.appendChild(s);
+    setTimeout(function(){s.remove();},1700);
+  }
 }
-function finish(){
-  $("quiz").classList.add("hide");$("end").classList.remove("hide");window.scrollTo(0,0);
-  $("final").textContent=`${score} / ${Q.length}`;
-  const p=score/Q.length;
-  $("msg").textContent=p>=.9?"Excellent work!":p>=.7?"Good job. Review the ones you missed.":p>=.5?"Getting there. Practise the topics below.":"Keep practising. Try the same question types again.";
-  $("review").innerHTML=missed.length?"<p><b>Review these:</b></p><ul>"+missed.map(k=>`<li>${Q[k][1]} → x = ${Q[k][2]}</li>`).join("")+"</ul>":"<p>You got every question right.</p>";
+function starsFor(p){return p>=90?3:p>=70?2:p>=40?1:0;}
+function starStr(n){return '⭐'.repeat(n)+'☆'.repeat(3-n);}
+function topBar(){
+  return '<div class="top"><div class="logo">🚀 Zion\'s Number Mission</div><button class="iconbtn" id="snd">'+(soundOn?'🔊 Sound on':'🔇 Sound off')+'</button></div>';
 }
-$("check").onclick=check;$("next").onclick=next;
-$("a").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();check()}});
-$("again").onclick=()=>{i=0;score=0;missed=[];$("end").classList.add("hide");$("quiz").classList.remove("hide");show()};
-show();
+function bindSound(){
+  const b=document.getElementById('snd');
+  if(b)b.onclick=function(){soundOn=!soundOn;b.textContent=soundOn?'🔊 Sound on':'🔇 Sound off';};
+}
+function home(){
+  S=null;
+  let h=topBar()+'<div class="hero"><span class="rocket">🚀</span><h1>Hi Zion! Ready for blast off?</h1><p>Visit each planet and answer 10 number questions. Collect all the stars!</p></div><div class="grid">';
+  TOPICS.forEach(function(T,i){
+    const best=store('zion_best_'+T.id);
+    const st=best===null?'☆☆☆':starStr(starsFor(Number(best)*10));
+    h+='<button class="planet" style="background:'+T.color+'" data-i="'+i+'"><span class="em">'+T.emoji+'</span><span class="nm">'+T.name+'</span><span class="ds">'+T.desc+'</span><span class="st">'+st+'</span></button>';
+  });
+  h+='</div><button class="full" id="fullbtn">🌌 Full Mission: all 70 questions</button><div class="foot">Tip: tap 🔊 Read to me on any question to hear it.</div>';
+  app.innerHTML=h;bindSound();
+  app.querySelectorAll('.planet').forEach(function(b){b.onclick=function(){start('topic',Number(b.dataset.i));};});
+  document.getElementById('fullbtn').onclick=function(){start('full');};
+  window.scrollTo(0,0);
+}
+function start(mode,ti){
+  let qs=[];
+  if(mode==='topic')qs=build(ti);
+  else TOPICS.forEach(function(_,k){qs=qs.concat(build(k));});
+  S={mode:mode,ti:ti,qs:qs,i:0,score:0,done:false,by:TOPICS.map(function(){return [0,0];})};
+  showQ();
+}
+function showQ(){
+  const q=S.qs[S.i],T=TOPICS[q.topic];
+  const pct=Math.round(S.i/S.qs.length*100);
+  let h=topBar()+'<div class="bar"><button class="iconbtn" id="back">⬅ Home</button><div class="prog"><i style="width:'+pct+'%"></i></div><div class="pill">'+(S.i+1)+' / '+S.qs.length+'</div><div class="pill">⭐ '+S.score+'</div></div>';
+  h+='<div class="card"><div class="qhead"><span class="tag" style="background:'+T.color+'">'+T.emoji+' '+T.name+'</span><button class="say" id="say">🔊 Read to me</button></div>';
+  h+='<div class="qtext">'+q.text+'</div>'+(q.visual?'<div class="visual">'+q.visual+'</div>':'')+'<div class="opts">';
+  q.options.forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+o+'</button>';});
+  h+='</div><div id="fb"></div></div>';
+  app.innerHTML=h;bindSound();
+  document.getElementById('back').onclick=function(){if(confirm('Go back home? Your answers in this round will be lost.'))home();};
+  document.getElementById('say').onclick=function(){speak(q.text);};
+  app.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){answer(Number(b.dataset.k));};});
+  window.scrollTo(0,0);
+}
+function answer(k){
+  if(S.done)return;
+  S.done=true;
+  const q=S.qs[S.i],ok=k===q.answer;
+  const btns=app.querySelectorAll('.opt');
+  btns.forEach(function(b,j){b.disabled=true;if(j===q.answer)b.classList.add('right');else if(j===k)b.classList.add('wrong');});
+  S.by[q.topic][1]++;
+  if(ok){S.score++;S.by[q.topic][0]++;burst();beep([523,659,784]);}else beep([262,196]);
+  const praise=['Awesome!','Great job, Zion!','You got it!','Super!','Brilliant!'];
+  const last=S.i===S.qs.length-1;
+  document.getElementById('fb').innerHTML='<div class="fb '+(ok?'good':'bad')+'">'+(ok?'<b class="big">✅ '+pick(praise)+'</b>':'<b class="big">Not quite. The answer is '+q.options[q.answer]+'.</b>')+q.explain+'</div><button class="next" id="nx">'+(last?'See my stars ⭐':'Next ➜')+'</button>';
+  const nx=document.getElementById('nx');
+  nx.onclick=function(){S.done=false;if(last)results();else{S.i++;showQ();}};
+  nx.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function results(){
+  const tot=S.qs.length,p=Math.round(S.score/tot*100),n=starsFor(p);
+  const msg=p>=90?'Super Space Captain! 🧑‍🚀':p>=70?'Great Astronaut! 🌟':p>=40?'Good try, keep practising! 🚀':'Let\'s try again, you can do it! 💪';
+  if(S.mode==='topic'){
+    const id=TOPICS[S.ti].id,old=Number(store('zion_best_'+id)||0);
+    if(S.score>old)store('zion_best_'+id,String(S.score));
+  }
+  let h=topBar()+'<div class="card res"><div class="big">'+(n>=2?'🏆':'🚀')+'</div><h2>'+msg+'</h2><div class="stars">'+starStr(n)+'</div><div class="sc">'+S.score+' out of '+tot+' correct</div>';
+  if(S.mode==='full'){
+    h+='<div class="brk">';
+    TOPICS.forEach(function(T,k){h+='<div><span>'+T.emoji+' '+T.name+'</span><b>'+S.by[k][0]+' / '+S.by[k][1]+'</b></div>';});
+    h+='</div>';
+  }
+  h+='<div class="btns"><button class="btn" id="again">Play again 🔁</button><button class="btn alt" id="hm">Choose a planet 🪐</button></div></div>';
+  app.innerHTML=h;bindSound();
+  if(n>=2){burst();beep([523,659,784,1047]);}
+  document.getElementById('again').onclick=function(){S.mode==='topic'?start('topic',S.ti):start('full');};
+  document.getElementById('hm').onclick=home;
+  window.scrollTo(0,0);
+}
+home();
 </script>
 </body>
 </html>
