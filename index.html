@@ -335,6 +335,93 @@ function genSub(i){
   if(R(0,1))return mk(n+' − 0 = ?','',n,opts(n,[0,n-1,n+1,1,2*n]),'Taking away nothing leaves the same number. '+n+' − 0 = '+n+'.');
   return mk(n+' − '+n+' = ?','',0,opts(0,[n,1,n-1,n+1,2*n]),'Taking away everything leaves nothing. '+n+' − '+n+' = 0.');
 }
+/* ================= SET B: new question styles ================= */
+var EDITION=1;
+const TF=['True','False'];
+function tfq(stmt,truth,why){return mk('True or False?  '+stmt,'',truth?'True':'False',TF,why);}
+function distinctNums(n,lo,hi,minGap){const s=[];let g=0;while(s.length<n&&g++<300){const v=R(lo,hi);if(s.every(function(x){return Math.abs(x-v)>=(minGap||1);}))s.push(v);}return s;}
+function genPlace2(i){
+  const ty=i%8;
+  const t=R(1,9);let o=R(1,9);while(o===t)o=R(1,9);const n=t*10+o;
+  if(ty===0){const t2=t+R(1,2)<=9?t+R(1,2):t-1;const m=t2*10+R(0,9);if(m===n||t2===t)return genPlace2(i+1);
+    return mk('Which number has MORE tens: '+n+' or '+m+'?','',t>t2?n:m,[n,m],'Look at the tens digit. '+t+' tens and '+t2+' tens: the bigger one wins.');}
+  if(ty===1)return mk('How many tens are in '+n+'?','',t,opts(t,[o,t+1,t-1,n,t+o]),'The digit in the tens place is '+t+'. So '+n+' has '+t+' tens.');
+  if(ty===2)return mk((t*10)+' + '+o+' = ?','',n,opts(n,[t+o,o*10+t,n+10,n-10,n+1]),(t*10)+' is '+t+' tens. Add '+o+' ones to get '+n+'.');
+  if(ty===3)return mk('Look at the blocks. How many are there in all?',blocks(t,0),t*10,opts(t*10,[t,t*10+1,t*10-10,t*10+10,t*10+t]),t+' tens rods. Each rod is 10. So '+t+' tens is '+(t*10)+'.');
+  if(ty===4)return mk('Which number has '+o+' ones and '+t+' tens?','',n,opts(n,[o*10+t,t+o,n+10,n-1]),'Tens digit first ('+t+'), then ones digit ('+o+'): '+n+'.');
+  if(ty===5)return tfq(n+' is '+t+' tens and '+o+' ones.',true,'Yes. The '+t+' is tens and the '+o+' is ones.');
+  if(ty===6)return tfq(n+' is '+o+' tens and '+t+' ones.',false,'It is the other way round. '+n+' is '+t+' tens and '+o+' ones.');
+  const k=t*10+R(0,9),tw=(t+1)*10;
+  return mk('Which number is the same as '+t+' tens and 0 ones?','',t*10,opts(t*10,[t,t*10+t,t+10,t*10+1,tw]),t+' tens and no ones is '+(t*10)+'.');
+}
+function genTen2(i){
+  const ty=i%8,n=R(11,79);
+  if(ty===0){const s=R(1,6)*10+R(0,9);return mk('Fill the gap: '+s+', '+(s+10)+', ___, '+(s+30),'',s+20,opts(s+20,[s+11,s+21,s+10,s+19,s+30]),'We add 10 each time. '+(s+10)+' + 10 = '+(s+20)+'.');}
+  if(ty===1)return mk('___ + 10 = '+(n+10),'',n,opts(n,[n+10,n+1,n-1,n+20,n+9]),'Take away 10 from '+(n+10)+' to find the missing number. '+n);
+  if(ty===2)return mk('10 + '+n+' = ?','',n+10,opts(n+10,[n+1,n+20,n-10,n+11,n+9]),'Order does not matter. '+n+' + 10 = '+(n+10)+'.');
+  if(ty===3)return mk(n+' − ___ = '+(n-10),'',10,opts(10,[1,9,11,20,n-10]),n+' − 10 = '+(n-10)+'. We took away 10.');
+  if(ty===4)return tfq(n+' + 10 = '+(n+10),true,'Yes! Adding 10 makes the tens digit go up by 1.');
+  if(ty===5){const wrong=n+R(1,2)===n+10?n+1:n+R(1,2);return tfq(n+' − 10 = '+(n-1),false,n+' − 10 = '+(n-10)+', not '+(n-1)+'. Taking away 10 changes the tens digit, not the ones digit.');}
+  if(ty===6)return mk('Which number is 10 more than '+n+'?','',n+10,opts(n+10,[n+1,n+9,n-10,n+11,n+20]),n+' + 10 = '+(n+10)+'. Only the tens digit changes.');
+  return mk('Which number is 10 less than '+n+'?','',n-10,opts(n-10,[n-1,n-9,n+10,n-11,n-20]),n+' − 10 = '+(n-10)+'. Only the tens digit changes.');
+}
+function genTally2(i){
+  const ty=i%8;
+  if(ty===0){const a=5*R(1,6);return mk('Count by 5s: '+a+', '+(a+5)+', ___, '+(a+15),'',a+10,opts(a+10,[a+9,a+11,a+6,a+14,a+5]),'Each number is 5 more. '+(a+5)+' + 5 = '+(a+10)+'.');}
+  if(ty===1){const k=R(2,8);return mk('Zion has '+k+' hands. Each hand has 5 fingers. How many fingers in all?','',5*k,opts(5*k,[k+5,5*k+5,5*k-5,4*k,5*k+1]),'Count by 5s '+k+' times. That is '+(5*k)+'.');}
+  if(ty===2){const g=R(1,4),r=R(1,4);return mk('How many more marks make one more group of 5?',tally(g,r),5-r,opts(5-r,[r,5,r+1,4-r+2,6-r]),'There are '+r+' marks in the last group. 5 − '+r+' = '+(5-r)+'.');}
+  if(ty===3){const g=R(2,5);return mk('How many full tally groups of 5 can you see?',tally(g,0),g,opts(g,[g+1,g-1,5*g,g+2,4*g]),'Each group with a red line is a full 5. There are '+g+' groups.');}
+  if(ty===4){const n=5*R(2,9);return mk('Count back by 5s: '+n+', '+(n-5)+', ___','',n-10,opts(n-10,[n-9,n-11,n-6,n-4,n-5]),'5 less each time. '+(n-5)+' − 5 = '+(n-10)+'.');}
+  if(ty===5){const k=R(2,8);return tfq('There are '+(5*k)+' marks in '+k+' tally groups.',true,k+' groups of 5 is '+(5*k)+'.');}
+  if(ty===6){const k=R(3,8);return tfq('There are '+(4*k)+' marks in '+k+' tally groups.',false,'Each group has 5 marks, not 4. '+k+' groups = '+(5*k)+'.');}
+  const g=R(1,4),r=R(1,4),tot=5*g+r;return mk('Is '+tot+' a number you say when counting by 5s?','',tot%5===0?'Yes':'No',['Yes','No'],'Counting by 5s: 5, 10, 15, 20, 25... '+tot+' ends in '+(tot%10)+', '+(tot%5===0?'so yes.':'so no.'));
+}
+function genEO2(i){
+  const ty=i%8,n=R(10,59);
+  if(ty===0){const o=2*R(1,25)+1,ev=threeEven();return mk('Which number is NOT even?','',o,opts(o,ev),o+' ends in '+(o%10)+', so it is odd, not even.');}
+  if(ty===1){const e=2*R(1,25),od=threeOdd();return mk('Which number is NOT odd?','',e,opts(e,od),e+' ends in '+(e%10)+', so it is even, not odd.');}
+  if(ty===2)return tfq(n+' is '+(n%2?'odd':'even')+'.',true,n+' ends in '+(n%10)+'.');
+  if(ty===3)return tfq(n+' is '+(n%2?'even':'odd')+'.',false,n+' ends in '+(n%10)+', so it is '+(n%2?'odd':'even')+'.');
+  if(ty===4){const e=2*R(2,24);return mk('What is the next EVEN number after '+e+'?','',e+2,opts(e+2,[e+1,e+3,e-2,e+4]),'Even numbers go up by 2. '+e+' + 2 = '+(e+2)+'.');}
+  if(ty===5){const o=2*R(1,24)+1;return mk('What is the next ODD number after '+o+'?','',o+2,opts(o+2,[o+1,o+3,o-2,o+4]),'Odd numbers go up by 2. '+o+' + 2 = '+(o+2)+'.');}
+  if(ty===6){const k=R(4,18);return mk('Zion shares '+k+' grapes 🍇 equally between 2 friends. Is there one grape left over?','',k%2?'Yes':'No',['Yes','No'],k%2?k+' is odd, so one is left over.':k+' is even, so both friends get the same and nothing is left.');}
+  const a=2*R(1,5);return mk('Which number is between '+a+' and '+(a+4)+' and is EVEN?','',a+2,opts(a+2,[a+1,a+3,a+4,a,a+5]),'The numbers in between are '+(a+1)+', '+(a+2)+', '+(a+3)+'. Only '+(a+2)+' is even.');
+}
+function genBond2(i){
+  const ty=i%8,w=R(5,10),a=R(1,w-1),b=w-a;
+  if(ty===0){const x=R(1,9);return mk(x+' and ___ make 10','',10-x,opts(10-x,[x,10,10-x+1,10-x-1,x+1]),x+' + '+(10-x)+' = 10.');}
+  if(ty===1)return mk('Zion has '+a+' red cars 🚗 and '+b+' blue cars 🚙. How many cars in all?','',w,opts(w,[a,b,w+1,w-1,Math.abs(a-b)]),'The parts '+a+' and '+b+' make the whole. '+a+' + '+b+' = '+w+'.');
+  if(ty===2)return mk('There are '+w+' birds 🐦. '+a+' are on a branch and the rest are on the ground. How many are on the ground?','',b,opts(b,[w,a,w+a,b+1,b-1]),'The whole is '+w+'. One part is '+a+'. '+w+' − '+a+' = '+b+'.');
+  if(ty===3)return mk(w+' = '+a+' + ___','',b,opts(b,[w,a,b+1,b-1,w+a]),a+' + '+b+' = '+w+'.');
+  if(ty===4)return mk(w+' = ___ + '+b,'',a,opts(a,[w,b,a+1,a-1,w+b]),a+' + '+b+' = '+w+'.');
+  if(ty===5)return mk(a+' + '+b+' = '+w+'. So '+b+' + '+a+' = ?','',w,opts(w,[Math.abs(a-b),w+1,w-1,a,b]),'We can add in any order. The answer is still '+w+'.');
+  if(ty===6)return mk(w+' − '+a+' = '+b+'. So '+w+' − '+b+' = ?','',a,opts(a,[w,b,a+1,a-1,w+a]),'The two parts swap. '+w+' − '+b+' = '+a+'.');
+  const x=R(1,4),y=R(5,9)-x>0?R(1,9-x):R(1,3);
+  return mk('The whole is '+w+'. One part is '+a+'. Which number sentence finds the other part?','',w+' − '+a,[w+' − '+a,w+' + '+a,a+' − '+w,a+' + '+a],'To find a missing part, take the part you know away from the whole: '+w+' − '+a+'.');
+}
+function genHundred2(i){
+  const ty=i%8;
+  if(ty===0){const a=R(11,98);let b=R(11,98);while(a===b)b=R(11,98);return mk('Which number is greater: '+a+' or '+b+'?','',Math.max(a,b),[a,b],'Compare the tens first, then the ones. '+Math.max(a,b)+' is greater.');}
+  if(ty===1){const a=R(11,98);let b=R(11,98);while(a===b)b=R(11,98);return mk('Which number is smaller: '+a+' or '+b+'?','',Math.min(a,b),[a,b],'Compare the tens first, then the ones. '+Math.min(a,b)+' is smaller.');}
+  if(ty===2){const t=R(1,8);const n=t*10+9;return mk('What number comes after '+n+'?','',n+1,opts(n+1,[n+10,n+2,n-1,t*10,n+11]),'After '+n+' we start a new ten: '+(n+1)+'.');}
+  if(ty===3){const n=R(1,8);return mk('How many more dots make this ten frame full?',frames(n),10-n,opts(10-n,[n,10,n+1,10-n+1,10-n-1]),'Full is 10. '+n+' are there. 10 − '+n+' = '+(10-n)+'.');}
+  if(ty===4){const a=R(21,95);return mk('Which number is between '+(a-1)+' and '+(a+1)+'?','',a,opts(a,[a-2,a+2,a+10,a-10,a+1]),'Count on: '+(a-1)+', '+a+', '+(a+1)+'.');}
+  if(ty===5){const s=R(2,10)*2;return mk('Count by 2s: '+s+', '+(s+2)+', '+(s+4)+', ___','',s+6,opts(s+6,[s+5,s+7,s+8,s+3,s+4]),'Each number is 2 more. '+(s+4)+' + 2 = '+(s+6)+'.');}
+  if(ty===6){const n=R(11,19);return mk('A ten frame is full and another has '+(n-10)+' dots. How many dots in all?',frames(n),n,opts(n,[n-10,n+1,n-1,n+10,10]),'10 + '+(n-10)+' = '+n+'.');}
+  const a=R(30,95);return tfq(a+' comes right after '+(a-1)+'.',true,'Counting on from '+(a-1)+' gives '+a+'.');
+}
+function genSub2(i){
+  const ty=i%9,a=R(4,10),b=R(1,a-1),c=a-b;
+  if(ty===0)return mk('Which subtraction sentence is the same as '+b+' + '+c+' = '+a+'?','',a+' − '+b+' = '+c,[a+' − '+b+' = '+c,a+' + '+b+' = '+(a+b),b+' − '+c+' = '+a,a+' − '+c+' = '+(a+c)],'The big number '+a+' goes first in the subtraction. '+a+' − '+b+' = '+c+'.');
+  if(ty===1){const x=R(2,9),y=R(1,x-1);return mk('Mia has '+x+' stickers ⭐. Zion has '+y+' stickers. How many MORE does Mia have?','',x-y,opts(x-y,[x+y,x,y,x-y+1,x-y-1]),'To find how many more, subtract. '+x+' − '+y+' = '+(x-y)+'.');}
+  if(ty===2)return tfq(a+' − '+b+' = '+c,true,a+' take away '+b+' leaves '+c+'.');
+  if(ty===3)return tfq(a+' − '+b+' = '+(c+1),false,a+' − '+b+' = '+c+', not '+(c+1)+'. Count back '+b+' from '+a+'.');
+  if(ty===4)return mk('Which number sentence has the answer '+c+'?','',a+' − '+b,[a+' − '+b,a+' − '+(b+1),(a+1)+' − '+b,a+' + '+b],a+' − '+b+' = '+c+'.');
+  if(ty===5)return mk(a+' − '+c+' = ?','',b,opts(b,[a,c,b+1,b-1,a+c]),'Take '+c+' away from '+a+' and '+b+' are left.');
+  if(ty===6){const th=pick([['birds','🐦'],['frogs','🐸'],['candies','🍬'],['crayons','🖍️'],['leaves','🍃']]);return mk('There are '+a+' '+th[0]+' '+th[1]+'. '+b+' fly, hop or go away. How many are left?','',c,opts(c,[a+b,c+1,c-1,b,a]),a+' − '+b+' = '+c+'.');}
+  if(ty===7)return mk('What is '+a+' take away '+b+'?','',c,opts(c,[a+b,c+1,c-1,b,a]),a+' − '+b+' = '+c+'.');
+  return mk('Start at '+a+' and jump back '+b+'. Where do you land?','',c,opts(c,[a+b,c+1,c-1,b,a]),a+' − '+b+' = '+c+'.');
+}
 const TOPICS=[
  {id:'place',name:'Tens & Ones Planet',emoji:'🪐',desc:'Place value: tens and ones',color:'#ffb347',gen:genPlace},
  {id:'ten',name:'Ten More Moon',emoji:'🌕',desc:'Add and subtract 10',color:'#fde68a',gen:genTen},
@@ -344,10 +431,11 @@ const TOPICS=[
  {id:'hundred',name:'Hundred Station',emoji:'🛰️',desc:'Count to 100 and ten frames',color:'#7dd3fc',gen:genHundred},
  {id:'sub',name:'Subtraction Rocket',emoji:'🚀',desc:'Chapter 4: Subtraction to 10',color:'#f9a8d4',gen:genSub}
 ];
+TOPICS.forEach(function(T,k){T.gen2=[genPlace2,genTen2,genTally2,genEO2,genBond2,genHundred2,genSub2][k];});
 function build(ti){
-  const T=TOPICS[ti],seen=new Set(),out=[];let g=0;
+  const T=TOPICS[ti],G=(EDITION===2?T.gen2:T.gen),seen=new Set(),out=[];let g=0;
   while(out.length<10&&g++<800){
-    const q=T.gen(out.length);
+    const q=G(out.length);
     if(seen.has(q.key))continue;
     seen.add(q.key);q.topic=ti;out.push(q);
   }
@@ -402,9 +490,9 @@ function bindSound(){
 }
 function home(){
   S=null;
-  let h=topBar()+'<div class="hero"><span class="rocket">🚀</span><h1>Hi Zion! Ready for blast off?</h1><p>Visit each planet and answer 10 number questions. Collect all the stars!</p></div><div class="grid">';
+  let h=topBar()+'<div class="hero"><span class="rocket">🚀</span><h1>Hi Zion! Ready for blast off?</h1><p>Visit each planet and answer 10 number questions. Collect all the stars!</p><div class="btns" style="margin-top:12px"><button class="iconbtn" id="setA" style="'+(EDITION===1?'background:#ffd166;color:#1d1b4b;font-weight:800':'')+'">Set A</button><button class="iconbtn" id="setB" style="'+(EDITION===2?'background:#ffd166;color:#1d1b4b;font-weight:800':'')+'">✨ Set B (new questions)</button></div></div><div class="grid">';
   TOPICS.forEach(function(T,i){
-    const best=store('zion_best_'+T.id);
+    const best=store('zion_best'+(EDITION===2?'B':'')+'_'+T.id);
     const st=best===null?'☆☆☆':starStr(starsFor(Number(best)*10));
     h+='<button class="planet" style="background:'+T.color+'" data-i="'+i+'"><span class="em">'+T.emoji+'</span><span class="nm">'+T.name+'</span><span class="ds">'+T.desc+'</span><span class="st">'+st+'</span></button>';
   });
@@ -412,6 +500,8 @@ function home(){
   app.innerHTML=h;bindSound();
   app.querySelectorAll('.planet').forEach(function(b){b.onclick=function(){start('topic',Number(b.dataset.i));};});
   document.getElementById('fullbtn').onclick=function(){start('full');};
+  document.getElementById('setA').onclick=function(){EDITION=1;store('zion_set','1');home();};
+  document.getElementById('setB').onclick=function(){EDITION=2;store('zion_set','2');home();};
   window.scrollTo(0,0);
 }
 function start(mode,ti){
@@ -454,8 +544,8 @@ function results(){
   const tot=S.qs.length,p=Math.round(S.score/tot*100),n=starsFor(p);
   const msg=p>=90?'Super Space Captain! 🧑‍🚀':p>=70?'Great Astronaut! 🌟':p>=40?'Good try, keep practising! 🚀':'Let\'s try again, you can do it! 💪';
   if(S.mode==='topic'){
-    const id=TOPICS[S.ti].id,old=Number(store('zion_best_'+id)||0);
-    if(S.score>old)store('zion_best_'+id,String(S.score));
+    const id=TOPICS[S.ti].id,old=Number(store('zion_best'+(EDITION===2?'B':'')+'_'+id)||0);
+    if(S.score>old)store('zion_best'+(EDITION===2?'B':'')+'_'+id,String(S.score));
   }
   let h=topBar()+'<div class="card res"><div class="big">'+(n>=2?'🏆':'🚀')+'</div><h2>'+msg+'</h2><div class="stars">'+starStr(n)+'</div><div class="sc">'+S.score+' out of '+tot+' correct</div>';
   if(S.mode==='full'){
@@ -470,6 +560,7 @@ function results(){
   document.getElementById('hm').onclick=home;
   window.scrollTo(0,0);
 }
+EDITION=store('zion_set')==='2'?2:1;
 home();
 </script>
 </body>
