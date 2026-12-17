@@ -1,236 +1,60 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Math Homework Solutions</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math Quest</title>
 <style>
-:root{--g:#1f9d55;--gd:#157a40;--bg:#eefaf2;--ink:#1c2b22;--card:#fff;--line:#cfe8d9;--y:#fff4c2}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
-header{background:var(--g);color:#fff;padding:28px 16px;text-align:center}
-header h1{margin:0 0 6px;font-size:1.9rem}
-header p{margin:0;opacity:.95}
-.wrap{max-width:860px;margin:0 auto;padding:18px 14px 50px}
-.summary{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px;margin:18px 0}
-.summary h2{margin:0 0 10px;font-size:1.1rem}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{background:var(--y);border:1px solid #e6d37a;border-radius:20px;padding:5px 12px;font-size:.9rem;text-decoration:none;color:var(--ink)}
-.chip b{color:var(--gd)}
-h2.sheet{margin:30px 0 8px;color:var(--gd);border-bottom:3px solid var(--g);padding-bottom:4px}
-.q{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
-.q h3{margin:0 0 8px;font-size:1.05rem}
-.q h3 span{background:var(--g);color:#fff;border-radius:8px;padding:2px 9px;margin-right:6px;font-size:.9rem}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
-.opt{border:2px solid var(--line);border-radius:10px;padding:8px 10px;background:#fafafa}
-.opt.right{border-color:var(--g);background:#dcf5e5;font-weight:700}
-.opt.right::after{content:" ✔";color:var(--g)}
-.opt.wrong{opacity:.75}
-.ans{background:#dcf5e5;border-left:6px solid var(--g);padding:8px 12px;border-radius:8px;margin:10px 0;font-weight:700}
-.grid{display:flex;gap:6px;align-items:center;margin:8px 0}
-.grid i{width:34px;height:42px;border:2px solid #333;border-radius:4px;background:#fff;font-style:normal;font-weight:800;font-size:1.4rem;display:flex;align-items:center;justify-content:center}
-.grid em{font-size:1.6rem;font-weight:900}
-.steps{margin:6px 0 0;padding-left:20px}
-.steps li{margin:3px 0}
-.note{font-size:.9rem;color:#4b5f54}
-table{border-collapse:collapse;margin:8px 0}
-td,th{border:1px solid var(--line);padding:5px 10px;text-align:center}
-th{background:#f1fbf5}
-button{background:var(--g);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-size:1rem;cursor:pointer}
-@media(max-width:520px){.opts{grid-template-columns:1fr}}
-@media print{header{background:#fff;color:#000}button{display:none}}
-</style>
-</head>
-<body>
-<header>
-<h1>📗 Math Homework Solutions</h1>
-<p>Due Thursday, December 18th &bull; 11 problems with answers and steps</p>
-</header>
-<div class="wrap">
-
-<div class="summary">
-<h2>Answer key at a glance (tap to jump)</h2>
-<div class="chips">
-<a class="chip" href="#a1">Sheet 1 · Q3 <b>C (10)</b></a>
-<a class="chip" href="#a2">Sheet 1 · Q2 <b>G (1,400)</b></a>
-<a class="chip" href="#a3">Sheet 1 · Q5 <b>F (186.9)</b></a>
-<a class="chip" href="#a4">Sheet 1 · Q3 grid-in <b>420</b></a>
-<a class="chip" href="#a5">Sheet 1 · Q2 grid-in <b>0.85</b></a>
-<a class="chip" href="#a6">Sheet 1 · Q6 <b>A</b></a>
-<a class="chip" href="#b1">Sheet 2 · Q2 <b>G</b></a>
-<a class="chip" href="#b2">Sheet 2 · Q3 grid-in <b>120</b></a>
-<a class="chip" href="#b3">Sheet 2 · Q3 <b>D ($10.71)</b></a>
-<a class="chip" href="#b4">Sheet 2 · Q6 <b>F</b></a>
-<a class="chip" href="#b5">Sheet 2 · Q5 <b>G</b></a>
-</div>
-<p class="note" style="margin:10px 0 0">Question numbers are as printed on each sheet. Sheet 1 is the page with the apple crates; Sheet 2 is the page headed “Math Homework – Due on December 18th”.</p>
-</div>
-
-<h2 class="sheet">Sheet 1</h2>
-
-<div class="q" id="a1">
-<h3><span>Q3</span>Place value: 3,366</h3>
-<p>A 4-digit number is shown: <b>3,366</b>. The value of the 3 in the thousands place is how many times greater than the value of the 3 in the hundreds place?</p>
-<div class="opts"><div class="opt wrong">A &nbsp;100</div><div class="opt wrong">B &nbsp;1,000</div><div class="opt right">C &nbsp;10</div><div class="opt wrong">D &nbsp;1</div></div>
-<div class="ans">Answer: C — 10</div>
-<ol class="steps">
-<li>The 3 in the thousands place is worth <b>3,000</b>.</li>
-<li>The 3 in the hundreds place is worth <b>300</b>.</li>
-<li>3,000 ÷ 300 = <b>10</b>. Each place is 10 times the one to its right.</li>
-</ol>
-</div>
-
-<div class="q" id="a2">
-<h3><span>Q2</span>Apple crates</h3>
-<p>Mr. Walker’s truck can transport 140 apple crates. Mr. Herrera’s truck can transport 10 times as many. How many apple crates can Mr. Herrera’s truck transport?</p>
-<div class="opts"><div class="opt wrong">F &nbsp;150</div><div class="opt wrong">H &nbsp;1,040</div><div class="opt right">G &nbsp;1,400</div><div class="opt wrong">J &nbsp;14,000</div></div>
-<div class="ans">Answer: G — 1,400</div>
-<ol class="steps">
-<li>“10 times as many” means multiply: 140 × 10.</li>
-<li>Multiplying by 10 moves every digit one place left: 140 → <b>1,400</b>.</li>
-</ol>
-</div>
-
-<div class="q" id="a3">
-<h3><span>Q5</span>Mr. Porter’s weight</h3>
-<p>Mr. Porter weighs 217.4 pounds. If he loses 30.5 pounds by dieting, how much will he weigh?</p>
-<div class="opts"><div class="opt right">F &nbsp;186.9 pounds</div><div class="opt wrong">H &nbsp;189.6 pounds</div><div class="opt wrong">G &nbsp;185.1 pounds</div><div class="opt wrong">J &nbsp;247.9 pounds</div></div>
-<div class="ans">Answer: F — 186.9 pounds</div>
-<ol class="steps">
-<li>Losing weight means subtract: 217.4 − 30.5.</li>
-<li>Line up the decimal points: 217.4 − 30.5 = <b>186.9</b>.</li>
-<li>Check: 186.9 + 30.5 = 217.4 ✔. (247.9 is what you get if you wrongly add.)</li>
-</ol>
-</div>
-
-<div class="q" id="a4">
-<h3><span>Q3</span>Picnic tables (grid-in)</h3>
-<p>There are 35 picnic tables in a park. There are 12 people sitting at each table. How many people are sitting at the tables in the park?</p>
-<div class="grid"><i></i><i>4</i><i>2</i><i>0</i><em>.</em><i></i><i></i></div>
-<div class="ans">Answer: 420 people</div>
-<ol class="steps">
-<li>Equal groups, so multiply: 35 × 12.</li>
-<li>35 × 10 = 350 and 35 × 2 = 70.</li>
-<li>350 + 70 = <b>420</b>.</li>
-</ol>
-<p class="note">Grid it as 420 (digits in the whole-number boxes, nothing after the decimal point).</p>
-</div>
-
-<div class="q" id="a5">
-<h3><span>Q2</span>Scooter hours (grid-in)</h3>
-<p>Jakira’s scooter operates for 5.75 hours when fully charged. Renato’s operates for 4.9 hours. What is the difference between the number of hours the two scooters can operate?</p>
-<div class="grid"><i></i><i>0</i><em>.</em><i>8</i><i>5</i></div>
-<div class="ans">Answer: 0.85 hours</div>
-<ol class="steps">
-<li>Difference means subtract: 5.75 − 4.9.</li>
-<li>Write 4.9 as 4.90 so both have two decimal places.</li>
-<li>5.75 − 4.90 = <b>0.85</b>.</li>
-<li>Check: 4.90 + 0.85 = 5.75 ✔.</li>
-</ol>
-</div>
-
-<div class="q" id="a6">
-<h3><span>Q6</span>Which model shows 15 × 15 = 225?</h3>
-<p>Each model is a rectangle split into parts. The correct one must be <b>15 units wide and 15 units tall</b>.</p>
-<table>
-<tr><th>Model</th><th>Width</th><th>Height</th><th>Area</th></tr>
-<tr style="background:#dcf5e5;font-weight:700"><td>A ✔</td><td>10 + 5 = 15</td><td>10 + 5 = 15</td><td>15 × 15 = 225</td></tr>
-<tr><td>B</td><td>10 + 5 = 15</td><td>5</td><td>15 × 5 = 75</td></tr>
-<tr><td>C</td><td>10 + 5 = 15</td><td>10</td><td>15 × 10 = 150</td></tr>
-<tr><td>D</td><td>10 + 5 = 15</td><td>only a thin strip (about 5 or less)</td><td>Much smaller than 225</td></tr>
-</table>
-<div class="ans">Answer: A</div>
-<ol class="steps">
-<li>15 × 15 = (10 + 5) × (10 + 5) = 100 + 50 + 50 + 25 = <b>225</b>.</li>
-<li>Model A is the one with a 10 by 10 block, two 10 by 5 strips and a 5 by 5 corner, labelled 10 and 5 on <b>both</b> the top and the left side.</li>
-</ol>
-</div>
-
-<h2 class="sheet">Sheet 2 — “Math Homework” (due Dec 18th)</h2>
-
-<div class="q" id="b1">
-<h3><span>Q2</span>Closest estimate for the truck’s load</h3>
-<p>A truck hauled 1,487 pounds of stone, 3,292 pounds of bricks and 4,437 pounds of lumber. The value of which expression is closest to the total weight?</p>
-<table>
-<tr><th>Choice</th><th>Expression</th><th>Sum</th><th>Distance from 9,216</th></tr>
-<tr><td>F</td><td>1,000 + 3,000 + 4,000</td><td>8,000</td><td>1,216</td></tr>
-<tr style="background:#dcf5e5;font-weight:700"><td>G ✔</td><td>1,500 + 3,300 + 4,400</td><td>9,200</td><td>16</td></tr>
-<tr><td>H</td><td>2,000 + 3,000 + 5,000</td><td>10,000</td><td>784</td></tr>
-<tr><td>J</td><td>1,400 + 3,200 + 4,400</td><td>9,000</td><td>216</td></tr>
-</table>
-<div class="ans">Answer: G — 1,500 + 3,300 + 4,400</div>
-<ol class="steps">
-<li>Exact total: 1,487 + 3,292 + 4,437 = <b>9,216</b>.</li>
-<li>Find which expression’s sum is nearest to 9,216. G gives 9,200, only 16 away.</li>
-<li>G rounds each number to the nearest hundred (1,487→1,500; 3,292→3,300; 4,437→4,400).</li>
-</ol>
-</div>
-
-<div class="q" id="b2">
-<h3><span>Q3</span>Books on carts (grid-in)</h3>
-<p>There are 32 stacks of books, with 15 books in each stack. A librarian uses 4 carts and puts the same number of books on each. How many books will be on each cart?</p>
-<div class="grid"><i></i><i>1</i><i>2</i><i>0</i><em>.</em><i></i><i></i></div>
-<div class="ans">Answer: 120 books on each cart</div>
-<ol class="steps">
-<li>Total books: 32 × 15 = (32 × 10) + (32 × 5) = 320 + 160 = <b>480</b>.</li>
-<li>Share equally among 4 carts: 480 ÷ 4 = <b>120</b>.</li>
-<li>Check: 120 × 4 = 480 ✔.</li>
-</ol>
-</div>
-
-<div class="q" id="b3">
-<h3><span>Q3</span>Xavier’s change</h3>
-<p>Xavier bought a sandwich that cost $6.74 and a drink that cost $2.55. He paid with a 20-dollar bill. How much change did he receive?</p>
-<div class="opts"><div class="opt wrong">A &nbsp;$9.79</div><div class="opt wrong">C &nbsp;$15.81</div><div class="opt wrong">B &nbsp;$9.29</div><div class="opt right">D &nbsp;$10.71</div></div>
-<div class="ans">Answer: D — $10.71</div>
-<ol class="steps">
-<li>Total spent: $6.74 + $2.55 = <b>$9.29</b>.</li>
-<li>Change: $20.00 − $9.29 = <b>$10.71</b>.</li>
-<li>Check: $9.29 + $10.71 = $20.00 ✔. ($9.29 is only the total cost, not the change.)</li>
-</ol>
-</div>
-
-<div class="q" id="b4">
-<h3><span>Q6</span>The 4 in 1,409,019</h3>
-<p>The population of San Antonio, Texas is 1,409,019. Which shows a way to express the value of the 4 in this number?</p>
-<table>
-<tr><th>Digit</th><td>1</td><td>,</td><td style="background:#dcf5e5;font-weight:700">4</td><td>0</td><td>9</td><td>,</td><td>0</td><td>1</td><td>9</td></tr>
-<tr><th>Place</th><td>millions</td><td></td><td style="background:#dcf5e5">hundred thousands</td><td>ten thousands</td><td>thousands</td><td></td><td>hundreds</td><td>tens</td><td>ones</td></tr>
-</table>
-<div class="opts"><div class="opt right">F &nbsp;4 × 100,000</div><div class="opt wrong">G &nbsp;4 × 1,000,000</div><div class="opt wrong">H &nbsp;4 × 1,000</div><div class="opt wrong">J &nbsp;4 × 10,000</div></div>
-<div class="ans">Answer: F — 4 × 100,000 (= 400,000)</div>
-<ol class="steps">
-<li>The 4 sits in the <b>hundred thousands</b> place, right after the 1 in the millions place.</li>
-<li>So its value is 4 × 100,000 = 400,000.</li>
-</ol>
-</div>
-
-<div class="q" id="b5">
-<h3><span>Q5</span>Expanded form of 25,302.06</h3>
-<p>Which expression has the same value as the number 25,302.06?</p>
-<table>
-<tr><th>2</th><th>5</th><th>3</th><th>0</th><th>2</th><th>.</th><th>0</th><th>6</th></tr>
-<tr><td>ten thousands</td><td>thousands</td><td>hundreds</td><td>tens</td><td>ones</td><td></td><td>tenths</td><td>hundredths</td></tr>
-</table>
-<div class="opts" style="grid-template-columns:1fr">
-<div class="opt wrong">F &nbsp;(2 × 1,000) + (5 × 100) + (3 × 10) + (2 × 1) + (6 × 0.01)</div>
-<div class="opt right">G &nbsp;(2 × 10,000) + (5 × 1,000) + (3 × 100) + (2 × 1) + (6 × 0.01)</div>
-<div class="opt wrong">H &nbsp;(2 × 100,000) + (5 × 10,000) + (3 × 100) + (2 × 1) + (6 × 0.01)</div>
-<div class="opt wrong">J &nbsp;(2 × 10,000) + (5 × 1,000) + (3 × 10) + (2 × 1) + (6 × 0.1)</div>
-</div>
-<div class="ans">Answer: G</div>
-<ol class="steps">
-<li>2 in the ten thousands place → 2 × 10,000</li>
-<li>5 in the thousands place → 5 × 1,000</li>
-<li>3 in the hundreds place → 3 × 100</li>
-<li>0 in the tens place → nothing to add</li>
-<li>2 in the ones place → 2 × 1</li>
-<li>6 in the hundredths place → 6 × 0.01</li>
-<li>Only G matches every place. F is one place too small, H is one place too big, and J uses 3 × 10 and 6 × 0.1.</li>
-</ol>
-</div>
-
-<div style="text-align:center;margin-top:30px"><button onclick="window.print()">🖨️ Print the answers</button></div>
-</div>
-</body>
-</html>
+*{box-sizing:border-box}body{margin:0;font-family:"Trebuchet MS",Arial,sans-serif;background:linear-gradient(160deg,#fff4d6,#d9f0ff);min-height:100vh;color:#23304a;display:flex;align-items:center;justify-content:center;padding:16px}
+.card{background:#fff;border-radius:24px;box-shadow:0 10px 30px #0002;max-width:640px;width:100%;padding:28px;text-align:center}
+h1{margin:0 0 6px;font-size:2.2rem}p{font-size:1.1rem}
+.btn{display:block;width:100%;margin:10px 0;padding:16px;font-size:1.2rem;border:3px solid #4a7bd0;background:#fff;color:#23304a;border-radius:16px;cursor:pointer;font-family:inherit}
+.btn:hover{background:#eaf2ff}.go{background:#4a7bd0;color:#fff}.go:hover{background:#3866b8}
+.bar{height:12px;background:#e6ecf5;border-radius:8px;overflow:hidden;margin:10px 0 18px}.bar i{display:block;height:100%;background:#2ec27e;width:0;transition:width .3s}
+.q{font-size:1.4rem;font-weight:bold;margin:12px 0 18px;min-height:60px}.meta{display:flex;justify-content:space-between;font-size:.95rem;color:#5b6b88}
+.ok{background:#c9f4dc!important;border-color:#2ec27e!important}.no{background:#ffd6d6!important;border-color:#e05252!important}
+.big{font-size:3rem}.rev{text-align:left;background:#f6f8fc;border-radius:12px;padding:10px 14px;margin:8px 0;font-size:1rem}
+</style></head><body><div class="card" id="app"></div>
+<script>
+// Format: "question|correct|wrong|wrong|wrong"
+const SETS={
+Michael:[
+"7 × 8 = ?|56|54|63|48","125 + 237 = ?|362|352|372|462","500 − 168 = ?|332|342|432|338","9 × 6 = ?|54|56|45|63","36 ÷ 4 = ?|9|8|7|6",
+"Which fraction is the biggest?|1/2|1/4|1/8|1/3","How many sides does a hexagon have?|6|5|7|8","A square has sides of 5 cm. What is its perimeter?|20 cm|10 cm|15 cm|25 cm",
+"What time is 30 minutes after 2:45?|3:15|3:00|3:30|2:75","Round 47 to the nearest ten.|50|40|45|60","6 × 7 = ?|42|36|48|49","100 − 45 = ?|55|65|45|56",
+"Which number is even?|38|17|23|45","How many minutes are in one hour?|60|30|100|120","8 × 5 = ?|40|35|45|48","64 ÷ 8 = ?|8|6|7|9",
+"How many months are in a year?|12|10|11|13","250 + 150 = ?|400|300|350|410","In the number 482, the digit 8 is in the ___ place.|tens|ones|hundreds|thousands","12 × 3 = ?|36|32|33|39",
+"4 × 9 = ?|36|32|40|45","72 ÷ 9 = ?|8|7|9|6","346 + 125 = ?|471|461|481|371","700 − 250 = ?|450|550|350|460","5 × 10 = ?|50|15|60|500",
+"Which number is the greatest?|620|602|260|206","How many corners does a rectangle have?|4|2|3|5","What is half of 24?|12|6|10|14",
+"A pizza is cut into 8 equal slices. You eat 3. What fraction did you eat?|3/8|3/5|5/8|8/3","3 × 11 = ?|33|31|30|36","Round 76 to the nearest ten.|80|70|75|90","81 ÷ 9 = ?|9|8|7|10",
+"A rectangle is 6 cm long and 3 cm wide. What is its perimeter?|18 cm|9 cm|12 cm|24 cm","How many days are in 2 weeks?|14|12|10|21","Sara has 15 sweets and gives away 7. How many are left?|8|7|9|22","9 + 8 + 3 = ?|20|19|21|18",
+"10 × 10 = ?|100|20|110|1000","What comes next? 5, 10, 15, 20, __|25|30|22|24","1000 − 1 = ?|999|990|1001|900","A bag has 4 oranges. How many oranges are in 6 bags?|24|10|20|28",
+"3 groups of 8 make…|24|11|21|32","Which shape has 4 equal sides?|square|triangle|circle|pentagon","How many seconds are in one minute?|60|100|30|120","45 + 38 = ?|83|73|82|93",
+"Which number is odd?|27|18|34|50","8 × 8 = ?|64|56|72|62","Quarter past 4 is written as…|4:15|4:45|4:30|3:45","3/6 is equal to…|1/2|1/3|2/3|1/6",
+"90 + 70 = ?|160|150|170|140","Which number is between 40 and 50?|45|39|51|60"],
+Michelle:[
+"48 × 12 = ?|576|566|586|496","945 ÷ 5 = ?|189|179|199|185","2/5 + 1/5 = ?|3/5|3/10|2/5|1/5","0.5 + 0.25 = ?|0.75|0.30|0.55|0.70",
+"A rectangle is 9 m by 6 m. What is its area?|54 m²|15 m²|30 m²|45 m²","Round 3,462 to the nearest hundred.|3,500|3,400|3,460|3,000","What is 2/3 of 12?|8|6|9|4","A rectangle is 8 cm by 5 cm. What is its perimeter?|26 cm|13 cm|40 cm|18 cm",
+"7 × 9 + 6 = ?|69|63|72|75","Which number is prime?|29|21|27|33","What is 25% of 80?|20|10|25|40","1,000 − 387 = ?|613|623|713|633",
+"Which is equal to 0.5?|1/2|1/5|5/100|1/4","The angles inside a triangle add up to…|180°|90°|270°|360°","15 × 15 = ?|225|200|215|250","3.5 × 2 = ?|7|5.5|6|7.5",
+"What is the mean of 4, 6 and 8?|6|5|7|8","What is the volume of a cube with sides of 3 cm?|27 cm³|9 cm³|18 cm³|36 cm³","2 km is how many metres?|2,000|20|200|20,000","What comes next? 2, 4, 8, 16, __|32|24|30|34",
+"Which is the greatest?|0.71|0.7|0.07|0.17","What is the square root of 49?|7|6|8|9","What is 6 squared (6²)?|36|12|26|66","6/8 simplified is…|3/4|2/3|1/2|4/6",
+"36 × 25 = ?|900|850|950|800","7.5 − 2.8 = ?|4.7|5.3|4.3|5.7","5/8 − 1/8 = ?|1/2|4/16|5/8|3/8","1/2 + 1/3 = ?|5/6|2/5|2/6|3/5",
+"4.5 ÷ 3 = ?|1.5|1.2|15|2.5","What is the greatest common factor of 12 and 18?|6|3|9|2","2,340 ÷ 10 = ?|234|23.4|2,340|23,400","0.6 × 10 = ?|6|0.06|60|0.6",
+"A car travels 60 km each hour. How far does it go in 4 hours?|240 km|64 km|120 km|180 km","How many sides does an octagon have?|8|6|7|10","3 × (4 + 5) = ?|27|17|23|32","3.5 kg is how many grams?|3,500 g|350 g|35 g|35,000 g",
+"A shirt costs ₦2,000 and has 10% off. What is the new price?|₦1,800|₦1,900|₦200|₦1,600","1/5 as a decimal is…|0.2|0.5|0.15|0.02","What is the median of 3, 9, 5, 7, 1?|5|7|3|9","Which number is a multiple of 7?|56|54|58|60",
+"8 × 125 = ?|1,000|900|1,200|800","How many degrees are in a right angle?|90°|45°|180°|60°","5,000 − 2,678 = ?|2,322|2,422|2,332|3,322","A square has sides of 12 cm. What is its perimeter?|48 cm|24 cm|144 cm|36 cm",
+"2³ = ?|8|6|9|5","Which fraction is equivalent to 2/5?|4/10|2/10|5/2|4/5","A triangle has a base of 10 cm and a height of 6 cm. What is its area?|30 cm²|60 cm²|16 cm²|36 cm²","0.8 + 0.45 = ?|1.25|1.35|1.12|1.05",
+"450 ÷ 15 = ?|30|35|25|40","Which decimal is the smallest?|0.09|0.9|0.19|0.1"]
+};
+const $=id=>document.getElementById(id),app=$("app");
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let name,qs,i,score,wrong;
+function home(){app.innerHTML=`<div class="big">➕✖️</div><h1>Math Quest</h1><p>50 fun maths questions. Take your time and do your best!</p><p><b>Who is playing?</b></p><button class="btn go" onclick="start('Michael')">I'm Michael</button><button class="btn go" onclick="start('Michelle')">I'm Michelle</button>`}
+function start(n){name=n;qs=shuf(SETS[n]).map(s=>{const p=s.split("|");return{q:p[0],a:p[1],o:shuf(p.slice(1))}});i=0;score=0;wrong=[];show()}
+function show(){const x=qs[i];app.innerHTML=`<div class="meta"><span>${name}</span><span>Question ${i+1} of ${qs.length}</span><span>⭐ ${score}</span></div><div class="bar"><i style="width:${i/qs.length*100}%"></i></div><div class="q">${x.q}</div>${x.o.map((o,k)=>`<button class="btn" data-k="${k}">${o}</button>`).join("")}`;
+app.querySelectorAll("button").forEach(b=>b.onclick=()=>pick(b))}
+function pick(b){const x=qs[i],c=b.textContent===x.a;app.querySelectorAll("button").forEach(z=>{z.disabled=true;if(z.textContent===x.a)z.classList.add("ok")});
+if(c)score++;else{b.classList.add("no");wrong.push(x)}
+setTimeout(()=>{i++;i<qs.length?show():end()},c?600:1400)}
+function end(){const p=Math.round(score/qs.length*100),m=p>=90?"Superstar! 🌟":p>=70?"Great job! 🎉":p>=50?"Good effort! 👍":"Keep practising, you'll get there! 💪";
+app.innerHTML=`<div class="big">🏆</div><h1>${m}</h1><p>${name}, you got <b>${score} out of ${qs.length}</b> (${p}%).</p><button class="btn go" onclick="start(name)">Try again</button><button class="btn" onclick="home()">Back to start</button>${wrong.length?`<h3>Let's review</h3>`+wrong.map(w=>`<div class="rev">${w.q}<br>✅ <b>${w.a}</b></div>`).join(""):"<p>Perfect score! 🎊</p>"}`}
+home();
+</script></body></html>
