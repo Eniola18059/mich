@@ -1,108 +1,138 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Times &amp; Share: 100-question math quiz</title>
-<meta name="claude:search" content="A 100-question math quiz on multiplication, division, unknown numbers, properties, word problems and patterns. Pick a topic or take all questions, get instant explanations and a score. Graph-paper style.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Word Explorers Quiz</title>
 <style>
-:root{--bg:#eef5fb;--grid:#d5e5f3;--card:#fff;--ink:#132a4a;--blue:#1f5fbf;--sun:#ffc43d;--ok:#d7f3df;--no:#ffdcd6;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1b2e;--grid:#1a2d48;--card:#172942;--ink:#eaf2ff;--blue:#7db2ff;--ok:#1d4a32;--no:#5a2a2a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0e1b2e;--grid:#1a2d48;--card:#172942;--ink:#eaf2ff;--blue:#7db2ff;--ok:#1d4a32;--no:#5a2a2a;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font:18px/1.5 ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:var(--bg) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px)}
-main{max-width:640px;margin:auto;padding:24px 16px}
-h1{font-size:2.6rem;line-height:1.05;margin:8px 0 12px}
-h2{font-size:1.4rem;margin:16px 0}
-button{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--blue);border-radius:10px;padding:12px 16px;cursor:pointer}
-button:focus-visible{outline:4px solid var(--sun)}
-.list{display:grid;gap:10px}
-.list button{text-align:left}
-.main{background:var(--sun);color:#132a4a;border-color:#132a4a;font-weight:700}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
-.opts button:disabled{cursor:default;color:var(--ink)}
-.opts .ok{background:var(--ok)}.opts .no{background:var(--no)}
-progress{width:100%;height:10px;accent-color:var(--blue)}
-.bar{display:flex;justify-content:space-between;gap:8px;align-items:center}
+body{margin:0;font-family:"Trebuchet MS",Verdana,sans-serif;background:#eef4f1;color:#1d2b2a;line-height:1.55}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{margin:0 0 6px;color:#0f6b5c}
+.card{background:#fff;border-radius:16px;padding:22px;box-shadow:0 4px 18px rgba(20,70,60,.1);margin-top:14px}
+.tag{display:inline-block;background:#ffe9b8;border-radius:20px;padding:2px 12px;font-size:.85rem;font-weight:bold}
+.bar{height:10px;background:#d5e5df;border-radius:6px;overflow:hidden;margin-top:8px}
+.bar div{height:100%;background:#0f6b5c}
+.passage{background:#f4f8ff;border-left:5px solid #4a78c2;border-radius:8px;padding:12px 16px;margin:14px 0}
+.passage h3{margin:0 0 6px}
+.passage p{margin:8px 0}
+button{font:inherit;cursor:pointer;border-radius:10px;border:2px solid #cddbd6;background:#fff;color:inherit;padding:11px 14px}
+.opt{display:block;width:100%;text-align:left;margin-top:10px}
+.opt:hover:not(:disabled){border-color:#0f6b5c}
+.opt:disabled{cursor:default}
+.opt.right{background:#dcf5e3;border-color:#2c9a54}
+.opt.wrong{background:#fde2e0;border-color:#d0483e}
+.go{background:#0f6b5c;border-color:#0f6b5c;color:#fff;font-weight:bold;margin-top:16px}
+input{font:inherit;padding:11px;border-radius:10px;border:2px solid #cddbd6;width:100%}
+.note{margin-top:14px;padding:12px;border-radius:10px;background:#f3f3ee}
+.row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse}td{padding:6px 0;border-bottom:1px solid #e3ebe8}td:last-child{text-align:right;font-weight:bold}
 </style>
 </head>
 <body>
-<main id="app"></main>
+<main>
+<h1>Word Explorers Quiz</h1>
+<div id="app"></div>
+</main>
 <script>
-const T=["Meaning of × and ÷","Multiplication and division facts","Find the unknown number","Properties of multiplication","Word problems","Number patterns"];
-const Q=[];
-const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-function add(t,q,ans,why,wrong){
- if(!wrong){const n=+ans;wrong=[...new Set([n+1,n-1,n+2,n+10,n+5])].filter(x=>x>0).slice(0,3)}
- Q.push({t,q,a:String(ans),o:[ans,...wrong].map(String),why});
-}
-const pair=(i,k)=>[2+(i*3+k)%8,2+(i*5+k)%9];
-for(let i=0;i<17;i++){
- const[a,b]=pair(i,1),p=a*b;
- if(i%3==0)add(0,`There are ${a} bags with ${b} apples in each bag. Which shows the total number of apples?`,`${a} × ${b}`,`${a} equal groups of ${b} is ${a} × ${b} = ${p}.`,[`${a} + ${b}`,`${p} − ${b}`,`${p} ÷ ${a}`]);
- else if(i%3==1)add(0,`An array has ${a} rows with ${b} dots in each row. How many dots are there?`,p,`${a} rows of ${b} is ${a} × ${b} = ${p}.`);
- else add(0,`${p} stickers are shared equally among ${a} children. How many does each child get?`,b,`${p} ÷ ${a} = ${b}, because ${a} × ${b} = ${p}.`);
-}
-for(let i=0;i<17;i++){
- const[a,b]=pair(i,4),p=a*b;
- if(i%2)add(1,`What is ${p} ÷ ${a}?`,b,`${a} × ${b} = ${p}, so ${p} ÷ ${a} = ${b}.`);
- else add(1,`What is ${a} × ${b}?`,p,`${a} groups of ${b} make ${p}.`);
-}
-for(let i=0;i<17;i++){
- const[a,b]=pair(i,6),p=a*b;
- if(i%3==0)add(2,`${a} × ? = ${p}`,b,`Think ${p} ÷ ${a} = ${b}.`);
- else if(i%3==1)add(2,`? ÷ ${a} = ${b}`,p,`Multiply back: ${a} × ${b} = ${p}.`);
- else add(2,`${p} ÷ ? = ${b}`,a,`${p} ÷ ${b} = ${a}.`);
-}
-for(let i=0;i<17;i++){
- const a=2+i%8,b=3+(i*3)%7,c=2+i%3;
- const k=i%4;
- if(k==0)add(3,`Which is equal to ${a} × ${b+c}?`,`${b+c} × ${a}`,"Commutative property: changing the order does not change the product.",[`${a} + ${b+c}`,`${b+c} − ${a}`,`${a} × ${b}`]);
- else if(k==1)add(3,`(${a} × ${c}) × ${b} = ${a} × (${c} × ?)`,b,"Associative property: changing the grouping does not change the product.");
- else if(k==2)add(3,`${a} × ${b+c} = (${a} × ${b}) + (${a} × ?)`,c,`Distributive property: ${b+c} splits into ${b} + ${c}.`);
- else if(i%8==3)add(3,`What is ${a*13+i} × 1?`,a*13+i,"Any number times 1 stays the same.");
- else add(3,`What is ${a*11+i} × 0?`,0,"Any number times 0 is 0.",[a*11+i,1,10]);
-}
-const W=[
-(a,b)=>[`A baker fills ${a} trays with ${b} buns each. How many buns are there?`,a*b,`${a} × ${b} = ${a*b}`],
-(a,b)=>[`${a*b} books are placed equally on ${a} shelves. How many books are on each shelf?`,b,`${a*b} ÷ ${a} = ${b}`],
-(a,b)=>[`Maya buys ${a} packs of ${b} pencils and gives away 3 pencils. How many are left?`,a*b-3,`${a} × ${b} = ${a*b}, then ${a*b} − 3 = ${a*b-3}`],
-(a,b)=>[`Leo has ${a*b} marbles. He puts ${b} in each jar. How many jars does he fill?`,a,`${a*b} ÷ ${b} = ${a}`],
-(a,b)=>[`A class makes ${a} rows of ${b} chairs, then adds 5 more chairs. How many chairs are there?`,a*b+5,`${a} × ${b} = ${a*b}, then ${a*b} + 5 = ${a*b+5}`],
-(a,b)=>[`Sam had ${a*b+4} shells. He lost 4 and shared the rest equally among ${a} friends. How many did each friend get?`,b,`${a*b+4} − 4 = ${a*b}, then ${a*b} ÷ ${a} = ${b}`],
-(a,b)=>[`There are ${a*10} red balloons and ${b} blue balloons. How many balloons are there in all?`,a*10+b,`${a*10} + ${b} = ${a*10+b}`],
-(a,b)=>[`A rope is ${a*10+b} meters long. ${b} meters are cut off. How many meters remain?`,a*10,`${a*10+b} − ${b} = ${a*10}`]];
-for(let i=0;i<16;i++){const[q,n,w]=W[i%8](...pair(i,2));add(4,q,n,w+".")}
-for(let i=0;i<16;i++){
- const s=i+2,st=2+i%5;
- if(i%4==0){const v=[0,1,2,3].map(n=>s+n*st);add(5,`What comes next? ${v.join(", ")}, ?`,s+4*st,`Add ${st} each time.`)}
- else if(i%4==1){const top=90-i*2,v=[0,1,2,3].map(n=>top-n*st);add(5,`What comes next? ${v.join(", ")}, ?`,top-4*st,`Subtract ${st} each time.`)}
- else if(i%4==2){const m=3+(i-2)/4;add(5,`Which number is missing? ${m}, ${m*2}, ?, ${m*4}, ${m*5}`,m*3,`These are multiples of ${m}.`)}
- else{const e=2*(2+(i-3)/4),odd=3+(i-3)/4*2;add(5,`${e} times ${odd} is always which kind of number?`,"Even",`Any number times an even number is even. ${e} × ${odd} = ${e*odd}.`,["Odd","Zero","It cannot be known"])}
-}
+const P={
+lighthouse:["The Keeper's Lamp",["The storm arrived sooner than anyone had predicted. By six o'clock the sky over Gull Point had turned the colour of wet slate, and Nia's grandfather was still in the village with the truck.","Nia stared at the lighthouse stairs. She had watched Grandpa light the old backup lamp many times, but she had never done it herself. Out on the water, a small fishing boat rocked, its own light blinking weakly.","Her hands trembled as she climbed. She said each step of the job aloud, just as Grandpa always did. When the lamp finally flared and swept across the waves, the little boat slowly turned toward the harbour. Nia sat down on the top step and discovered that her knees would not stop shaking. She was smiling anyway."]],
+octopus:["Masters of Disguise",["An octopus has no shell and no bones, so hiding is one of its best defences. Its skin contains thousands of tiny sacs of colour called chromatophores. Muscles around each sac can stretch it wide or squeeze it small, changing the animal's colour in less than a second.","Colour is only part of the trick. An octopus can also raise small bumps on its skin to copy the texture of coral or rock. Some kinds even imitate other animals. The mimic octopus, for example, can arrange its arms to look like a venomous sea snake.","When disguise fails, an octopus may squirt a cloud of dark ink and jet away while the predator is confused."]],
+garden:["A Garden on the Roof",["Our school should build a garden on the flat roof of the library. First, students would see science happen in front of them instead of only reading about it. They could measure how fast beans grow and watch bees visit flowers.","Second, plants on a roof help keep the rooms below cooler, which could lower the cost of running fans. Third, the vegetables could be shared in the school kitchen.","Some people argue that a garden is too much work. However, if each class cared for it for just one week each term, no one would carry the whole load. A roof that now collects only dust could become the most useful classroom we have."]],
+bridge:["The Bridge Builders",["Tunde wanted their model bridge to look impressive. He sketched tall towers and painted flags. Amara wanted to test shapes first. \"Flags won't hold up coins,\" she said.","Their first bridge, a flat strip of card, sagged after only nine coins. Tunde frowned, then folded a scrap of card back and forth like a paper fan. \"What if the road looked like this?\" he asked.","The folded bridge held sixty-two coins. Amara grinned and handed him the paint. \"Now,\" she said, \"you may add your flags.\""]]
+};
+/* [section, question, [correct, wrong, wrong, wrong], explanation, passage] */
+const Q=[
+["Reading","Why does Nia have to light the lamp herself?",["Her grandfather has not returned from the village","Her grandfather has asked her to practise the job","The main lamp was broken by the people on the boat","The villagers cannot see the harbour in the dark"],"The first paragraph says Grandpa was still in the village with the truck.","lighthouse"],
+["Reading","What does the phrase \"the colour of wet slate\" tell you about the sky?",["It was a dark, heavy grey","It was a pale, shiny silver","It was a deep, clear blue","It was a soft, warm orange"],"Slate is a grey rock, and it looks darker when wet.","lighthouse"],
+["Reading","Which detail best shows that Nia was nervous?",["Her hands trembled as she climbed","She had watched Grandpa many times","She said each step of the job aloud","The boat's light was blinking weakly"],"Trembling hands show fear. Saying the steps aloud was how she followed Grandpa's method.","lighthouse"],
+["Reading","What is the main theme of the story?",["Courage means acting even when you feel afraid","Storms are usually stronger than people expect","Old equipment is more reliable than new equipment","Children should always wait for an adult to help"],"Nia is frightened but does what is needed.","lighthouse"],
+["Reading","Why did the little boat turn toward the harbour?",["The people on board could use the lamp to find their way","The people on board saw Grandpa driving along the shore","The storm had ended and the sea had become calm again","The boat's own light had stopped working completely"],"The boat turned after the lamp swept across the waves.","lighthouse"],
+["Reading","What are chromatophores?",["Tiny sacs of colour in the skin","Small bumps that copy rough rock","Muscles that push out clouds of ink","Soft bones that let the arms bend"],"The first paragraph defines them.","octopus"],
+["Reading","What is the main idea of the passage?",["Octopuses have several ways to avoid predators","Octopuses change colour faster than other animals","The mimic octopus looks like a venomous snake","Animals without shells live mostly near coral"],"Colour, texture, imitation and ink are all defences. The other choices are small details or not stated.","octopus"],
+["Reading","What does the word \"imitate\" mean in the second paragraph?",["To copy","To attack","To avoid","To study"],"The example shows the octopus copying the look of a sea snake.","octopus"],
+["Reading","According to the passage, when might an octopus squirt ink?",["When its disguise has not worked","Before it begins to change colour","While it is raising bumps on its skin","When it wants to attract a sea snake"],"The last paragraph begins \"When disguise fails\".","octopus"],
+["Reading","How is the second paragraph connected to the first?",["It adds more ways that an octopus can disguise itself","It argues against the facts given about colour sacs","It lists the events of one octopus's day in order","It explains a problem and then offers a solution"],"It opens with \"Colour is only part of the trick\".","octopus"],
+["Reading","What is the author's main purpose?",["To persuade readers that a roof garden is a good idea","To explain the steps for planting beans on a rooftop","To entertain readers with a story about a school garden","To describe how bees help vegetables grow in cities"],"The author argues for something and answers an objection.","garden"],
+["Reading","Which sentence from the passage gives an opinion?",["Our school should build a garden on the flat roof","Plants on a roof help keep the rooms below cooler","They could measure how fast the beans grow","Bees would be able to visit the flowers there"],"The word \"should\" signals what the writer believes.","garden"],
+["Reading","How does the author answer people who say a garden is too much work?",["By suggesting that classes take turns looking after it","By saying that the plants will not need any care at all","By asking the kitchen workers to water the vegetables","By explaining that the work is part of science lessons"],"Each class would care for it for one week each term.","garden"],
+["Reading","Which benefit is NOT mentioned in the passage?",["Earning money by selling vegetables","Keeping the rooms underneath cooler","Sharing food with the school kitchen","Watching science happen in real life"],"Selling vegetables is never mentioned.","garden"],
+["Reading","What does \"carry the whole load\" mean here?",["Do all of the work alone","Lift the heavy bags of soil","Pay for everything needed","Take the vegetables indoors"],"It is a figure of speech about responsibility.","garden"],
+["Reading","How are Tunde and Amara different at the start?",["He cares about looks, while she cares about testing","He wants to work alone, while she wants a partner","He likes using coins, while she likes using paint","He wants a flat road, while she wants a folded one"],"Tunde draws towers and flags. Amara wants to test shapes.","bridge"],
+["Reading","What caused the second bridge to be stronger?",["The card was folded like a fan","Tall towers were added to the ends","The coins were spread more slowly","A second flat strip was glued on top"],"The folded shape held 62 coins instead of 9.","bridge"],
+["Reading","What does \"sagged\" mean in the second paragraph?",["Bent downward","Snapped apart","Slid sideways","Lifted upward"],"A weak strip droops in the middle under weight.","bridge"],
+["Reading","Why does Amara hand Tunde the paint at the end?",["The bridge is now strong, so it can be decorated","She is tired of the project and wants him to finish","The paint will help the card hold even more coins","She wants him to cover up the mistakes they made"],"She wanted strength first and decoration second.","bridge"],
+["Reading","What lesson does this story mainly teach?",["Different strengths can work well together","The first idea is usually the strongest one","Decoration matters more than careful testing","It is better to build a project by yourself"],"Amara's testing and Tunde's folding idea both helped.","bridge"],
+["Vocabulary","Choose the synonym for \"reluctant\".",["unwilling","unable","careless","curious"],"A reluctant person does not want to do something."],
+["Vocabulary","Choose the antonym for \"scarce\".",["plentiful","precious","distant","fragile"],"Scarce means in short supply, so the opposite is plentiful."],
+["Vocabulary","The hikers were <u>exhausted</u>, so they collapsed onto their sleeping bags. What does \"exhausted\" mean?",["extremely tired","very excited","rather hungry","badly lost"],"Collapsing onto a bed is a clue to tiredness."],
+["Vocabulary","What does the prefix in \"misunderstand\" mean?",["wrongly","before","again","not enough"],"Mis- means wrongly or badly."],
+["Vocabulary","The root \"port\" in \"transport\" and \"portable\" means:",["carry","send","open","build"],"Portable means able to be carried."],
+["Vocabulary","Which word means \"able to be seen\"?",["visible","audible","flexible","edible"],"The root vis means see. Audible is about hearing."],
+["Vocabulary","Which word best completes the sentence? The scientist made a careful ___ of the insect's behaviour.",["observation","obligation","obstruction","obedience"],"An observation is something noticed by watching."],
+["Grammar","Which sentence has correct subject-verb agreement?",["The box of crayons is on the desk.","The box of crayons are on the desk.","The boxes of crayons is on the desk.","The boxes of crayon was on the desk."],"The subject is \"box\", which is singular."],
+["Grammar","Choose the correct words: By the time we arrived, the film ___.",["had started","has started","have started","will start"],"The past perfect shows one past action happened before another."],
+["Grammar","Which word is the adverb? \"The cat crept silently across the narrow ledge.\"",["silently","crept","narrow","across"],"It tells how the cat crept."],
+["Grammar","Which word is a conjunction? \"I wanted to swim, but the pool was closed.\"",["but","wanted","closed","the"],"\"But\" joins two clauses."],
+["Grammar","What is the preposition in this sentence? \"The keys slid under the sofa.\"",["under","slid","keys","sofa"],"\"Under\" shows where the keys went in relation to the sofa."],
+["Grammar","Choose the correct pronoun: Grandma baked a cake for Sam and ___.",["me","I","myself","mine"],"Remove \"Sam and\": Grandma baked a cake for me."],
+["Grammar","Choose the correct word: Of the two routes, this one is ___.",["shorter","shortest","more shorter","most short"],"Use the comparative form for two things."],
+["Grammar","Which group of words is a complete sentence?",["The lights flickered.","Because the lights flickered.","The lights flickering all night.","When the lights in the hall flickered."],"It has a subject and verb and expresses a complete thought."],
+["Grammar","Choose the correct words: ___ going to leave ___ bags over ___.",["They're, their, there","Their, they're, there","There, their, they're","They're, there, their"],"They're = they are, their shows ownership, there is a place."],
+["Grammar","Which word completes the sentence? Yesterday, the dog ___ its bone under the porch.",["buried","buries","will bury","burying"],"\"Yesterday\" shows the action is in the past."],
+["Punctuation","Which sentence uses commas correctly?",["We packed apples, bread, and cheese.","We packed, apples bread, and cheese.","We packed apples bread, and, cheese.","We, packed apples, bread and, cheese."],"Commas separate items in a list."],
+["Punctuation","Which shows that several dogs share one kennel?",["the dogs' kennel","the dog's kennel","the dogs kennel's","the dogs kennel"],"For a plural ending in s, put the apostrophe after the s."],
+["Punctuation","Which sentence is punctuated correctly?",["\"Can we go now?\" asked Lila.","\"Can we go now\"? asked Lila.","\"Can we go now,\" asked Lila?","Can we go now? \"asked Lila.\""],"The question mark stays inside the quotation marks."],
+["Punctuation","Which sentence uses capital letters correctly?",["We visit Aunt Rose every April.","We visit aunt Rose every April.","We visit Aunt Rose every april.","We Visit Aunt Rose every April."],"Names, titles used with names, and months take capitals."],
+["Punctuation","Where does the comma belong? \"After the long race Ben drank some water.\"",["after \"race\"","after \"After\"","after \"Ben\"","after \"drank\""],"A comma follows an introductory phrase."],
+["Figurative language","\"The classroom was a zoo.\" This is an example of:",["a metaphor","a simile","personification","alliteration"],"It says one thing is another without using like or as."],
+["Figurative language","Which sentence contains a simile?",["Her smile was like sunshine.","Her smile was pure sunshine.","The sunshine smiled at her.","She smiled in the sunshine."],"A simile compares using like or as."],
+["Figurative language","\"The wind whispered through the trees.\" Which technique is used?",["personification","hyperbole","simile","idiom"],"The wind is given a human action."],
+["Figurative language","What does the idiom \"break the ice\" mean?",["to help people feel relaxed together","to ruin something that was going well","to reveal a secret by accident","to begin a very difficult journey"],"It means easing shyness when people first meet."],
+["Figurative language","Which sentence is an example of hyperbole?",["I have told you a million times.","I have told you about it twice.","The bag felt like a small rock.","The old clock groaned at noon."],"Hyperbole is deliberate exaggeration."],
+["Writing","Which is the best topic sentence for a paragraph about why exercise is healthy?",["Regular exercise helps the body in several ways.","My cousin goes running in the park on Saturdays.","Some running shoes cost much more than others.","After exercising, I usually drink cold water."],"A topic sentence introduces the whole paragraph's main idea."],
+["Writing","Choose the best linking word: It rained all morning; ___, the match was cancelled.",["therefore","however","meanwhile","instead"],"The cancellation is a result of the rain."],
+["Writing","A story told by a character who uses \"I\" and \"we\" is written in:",["first person","second person","third person limited","third person all-knowing"],"First person uses I, me and we."]
+];
 const app=document.getElementById("app");
-let set,n,score,missed;
+let order,i,score,missed,stats,who="";
+const shuffle=a=>{for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function home(){
- app.innerHTML=`<h1>Times &amp; Share</h1><p>100 questions on multiplying, dividing and patterns.</p><div class="list"><button class="main" id="all">Take all 100 questions</button><button id="ten">Quick round of 10</button></div><h2>Practice one topic</h2><div class="list" id="t"></div>`;
- all.onclick=()=>start(Q);ten.onclick=()=>start(mix([...Q]).slice(0,10));
- T.forEach((name,i)=>{const b=document.createElement("button"),l=Q.filter(q=>q.t==i);b.textContent=`${name} (${l.length})`;b.onclick=()=>start(l);document.getElementById("t").append(b)});
+ app.innerHTML=`<div class="card"><p>50 questions: reading passages, vocabulary, grammar, punctuation, figurative language and writing. Read carefully, then pick the best answer.</p><label for="n">Your name</label><input id="n" maxlength="30" value="${esc(who)}"><button class="go" id="s">Start quiz</button></div>`;
+ document.getElementById("s").onclick=()=>{who=document.getElementById("n").value.trim();start()};
 }
-function start(list){set=mix([...list]);n=0;score=0;missed=[];show()}
+function start(){
+ /* passages stay together; language questions are mixed */
+ const groups=shuffle(Object.keys(P)).flatMap(k=>Q.filter(q=>q[4]===k));
+ order=groups.concat(shuffle(Q.filter(q=>!q[4])));
+ i=0;score=0;missed=[];stats={};show();
+}
+function passage(k){return `<div class="passage"><h3>${P[k][0]}</h3>${P[k][1].map(t=>`<p>${t}</p>`).join("")}</div>`}
 function show(){
- const q=set[n];
- app.innerHTML=`<div class="bar"><button id="quit">Home</button><span>Question ${n+1} of ${set.length}</span><span>Score ${score}</span></div><p><progress max="${set.length}" value="${n}"></progress></p><p>${T[q.t]}</p><h2>${q.q}</h2><div class="opts" id="o"></div><p id="f" aria-live="polite"></p>`;
- quit.onclick=home;
- mix([...q.o]).forEach(v=>{const b=document.createElement("button");b.textContent=v;b.onclick=()=>pick(b,v,q);o.append(b)});
+ const [sec,q,opts,why,p]=order[i];
+ app.innerHTML=`<div class="row"><span>Question ${i+1} of ${order.length}</span><span>Score: <b id="sc">${score}</b></span></div><div class="bar"><div style="width:${i/order.length*100}%"></div></div><div class="card"><span class="tag">${sec}</span>${p?passage(p):""}<p><b>${q}</b></p><div id="o"></div><div id="f" aria-live="polite"></div></div>`;
+ shuffle([...opts]).forEach(text=>{
+  const b=document.createElement("button");b.className="opt";b.textContent=text;
+  b.onclick=()=>answer(b,text);document.getElementById("o").appendChild(b);
+ });
+ scrollTo(0,0);
 }
-function pick(btn,v,q){
- for(const b of o.children){b.disabled=true;if(b.textContent==q.a){b.className="ok";b.textContent+=" ✓"}}
- if(v==q.a)score++;else{btn.className="no";btn.textContent+=" ✗";missed.push(q)}
- f.innerHTML=`<b>${v==q.a?"Correct!":"Not quite."}</b> ${q.why}<br><br><button class="main" id="next">${n+1<set.length?"Next question":"See my score"}</button>`;
- next.onclick=()=>{++n<set.length?show():end()};next.focus();
+function answer(btn,text){
+ const [sec,q,opts,why]=order[i],ok=text===opts[0];
+ stats[sec]=stats[sec]||[0,0];stats[sec][1]++;
+ if(ok){score++;stats[sec][0]++}else missed.push([q,text,opts[0],why]);
+ document.querySelectorAll(".opt").forEach(b=>{b.disabled=true;if(b.textContent===opts[0])b.classList.add("right")});
+ if(!ok)btn.classList.add("wrong");
+ document.getElementById("sc").textContent=score;
+ document.getElementById("f").innerHTML=`<div class="note"><b>${ok?"Correct!":"Not quite."}</b> ${why}</div><button class="go" id="nx">${i===order.length-1?"See my results":"Next question"}</button>`;
+ document.getElementById("nx").onclick=()=>{i++;i<order.length?show():end()};
 }
 function end(){
- app.innerHTML=`<h1>${score} out of ${set.length}</h1><p>${Math.round(score/set.length*100)}% correct</p><div class="list">${missed.length?'<button class="main" id="re">Retry missed questions</button>':""}<button id="hm">Back to home</button></div>`;
- if(missed.length)re.onclick=()=>start(missed);hm.onclick=home;
+ const pct=Math.round(score/order.length*100);
+ const msg=pct>=90?"Outstanding work!":pct>=70?"Great job!":pct>=50?"Good effort. Check the ones you missed.":"Keep practising. Review the answers below and try again.";
+ app.innerHTML=`<div class="card"><h2>${who?esc(who)+", y":"Y"}ou scored ${score} out of ${order.length} (${pct}%)</h2><p>${msg}</p><table>${Object.entries(stats).map(([k,v])=>`<tr><td>${k}</td><td>${v[0]} / ${v[1]}</td></tr>`).join("")}</table><button class="go" id="r">Try again</button></div>${missed.length?`<div class="card"><h2>Review</h2>${missed.map(m=>`<div class="note"><b>${m[0]}</b><br>Your answer: ${esc(m[1])}<br>Correct answer: ${esc(m[2])}<br><i>${m[3]}</i></div>`).join("")}</div>`:""}`;
+ document.getElementById("r").onclick=start;scrollTo(0,0);
 }
 home();
 </script>
