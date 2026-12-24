@@ -29,66 +29,106 @@ td+td{text-align:right;font-weight:700}
 <script>
 const TOPICS=["Number line and ordering","Adding","Subtracting","Multiplying","Dividing","Mixed and word problems"];
 const DATA=[
-`Which number is the greatest?|-2|-9|-5|-12|On a number line, the number furthest to the right is greatest. -2 is closest to zero here.
-Which number is the smallest?|-15|-6|0|4|-15 is furthest to the left on the number line.
-Which symbol makes this true?  -8 __ -3|<|>|=|≥|-8 is to the left of -3, so -8 is less than -3.
-Which list is in order from smallest to largest?|-7, -4, 0, 2, 5|-4, -7, 0, 2, 5|0, 2, -4, 5, -7|5, 2, 0, -4, -7|Read the number line from left to right.
-What is the opposite of -11?|11|-11|0|1/11|Opposites are the same distance from zero, on different sides.
-Start at -3 on a number line and move 7 places right. Where do you land?|4|-10|10|-4|Moving right adds: -3 + 7 = 4.
-Start at 2 on a number line and move 9 places left. Where do you land?|-7|11|7|-11|Moving left subtracts: 2 - 9 = -7.
-How far apart are -6 and 5 on a number line?|11|1|-1|10|6 steps to reach zero, then 5 more steps.
-Which temperature is the coldest?|-13°C|-1°C|0°C|8°C|The lowest number is the coldest temperature.
-Which integer lies exactly halfway between -10 and 4?|-3|-7|3|-6|The gap is 14, half is 7, and -10 + 7 = -3.`,
-`Work out: -7 + 12|5|-19|-5|19|The signs differ: 12 - 7 = 5, and the larger size is positive.
-Work out: 8 + (-13)|-5|5|21|-21|The signs differ: 13 - 8 = 5, and the larger size is negative.
-Work out: -6 + (-9)|-15|15|3|-3|Both are negative: add the sizes and keep the negative sign.
-Work out: -14 + 6|-8|-20|8|20|14 - 6 = 8, and -14 has the larger size.
-Work out: 15 + (-15)|0|30|-30|-15|A number plus its opposite is zero.
-Work out: -5 + 11 + (-8)|-2|2|-24|14|First -5 + 11 = 6, then 6 - 8 = -2.
-Work out: -25 + (-17)|-42|-8|42|8|25 + 17 = 42, and both numbers are negative.
-What number goes in the box?  -9 + □ = 4|13|-5|5|-13|Count from -9 up to 4: 9 steps to zero, then 4 more.
-Work out: -3.5 + 1.2|-2.3|-4.7|2.3|4.7|3.5 - 1.2 = 2.3, and the negative number has the larger size.
-Work out: 19 + (-7) + (-20)|-8|8|32|-32|19 - 7 = 12, then 12 - 20 = -8.`,
-`Work out: 4 - 9|-5|5|13|-13|Start at 4 and move 9 places left.
-Work out: -6 - 8|-14|-2|2|14|Start at -6 and move 8 more places left.
-Work out: 7 - (-5)|12|2|-12|-2|Subtracting a negative is the same as adding: 7 + 5.
-Work out: -10 - (-3)|-7|-13|7|13|This becomes -10 + 3 = -7.
-Work out: -4 - (-11)|7|-15|-7|15|This becomes -4 + 11 = 7.
-Work out: 0 - (-16)|16|-16|0|1|This becomes 0 + 16 = 16.
-Which calculation has the same value as -2 - (-7)?|-2 + 7|-2 - 7|2 + 7|2 - 7|Subtracting -7 is the same as adding 7. The -2 does not change.
-What number goes in the box?  5 - □ = 12|-7|7|17|-17|5 - (-7) = 5 + 7 = 12.
-Work out: -20 - 15 - (-9)|-26|-44|-14|44|-20 - 15 = -35, then -35 + 9 = -26.
-Work out: 2.5 - 6|-3.5|3.5|-8.5|8.5|6 - 2.5 = 3.5, and the answer is below zero.`,
-`Work out: -6 × 7|-42|42|1|-13|Different signs give a negative product.
-Work out: -8 × (-9)|72|-72|-17|17|Same signs give a positive product.
-Work out: 5 × (-12)|-60|60|-7|-17|Different signs give a negative product.
-Work out: -11 × 0|0|-11|11|1|Any number multiplied by zero is zero.
-Work out: -1 × (-25)|25|-25|-26|24|Multiplying by -1 changes the sign.
-Work out: -2 × 3 × (-4)|24|-24|-10|10|-2 × 3 = -6, then -6 × (-4) = 24.
-Work out: -3 × (-3) × (-3)|-27|27|-9|9|Three negative factors: an odd number gives a negative answer.
-Work out: (-7)²|49|-49|-14|14|(-7)² means -7 × (-7), which is positive.
-What number goes in the box?  □ × (-4) = 36|-9|9|40|-32|-9 × (-4) = 36.
-Work out: -0.5 × 18|-9|9|-36|17.5|Half of 18 is 9, and the signs differ.`,
-`Work out: -36 ÷ 4|-9|9|-32|-40|Different signs give a negative answer.
-Work out: -45 ÷ (-5)|9|-9|-50|-40|Same signs give a positive answer.
-Work out: 56 ÷ (-8)|-7|7|48|64|Different signs give a negative answer.
-Work out: 0 ÷ (-13)|0|-13|13|1|Zero divided by any non-zero number is zero.
-Work out: -100 ÷ (-4)|25|-25|-96|400|Same signs give a positive answer.
-What number goes in the box?  □ ÷ (-6) = 7|-42|42|-1|13|-42 ÷ (-6) = 7.
-What number goes in the box?  -48 ÷ □ = -6|8|-8|-42|288|A negative divided by a positive is negative: -48 ÷ 8 = -6.
-Work out: -72 ÷ 9 ÷ (-2)|4|-4|-16|16|-72 ÷ 9 = -8, then -8 ÷ (-2) = 4.
-Work out: -7 ÷ 2|-3.5|3.5|-5|-14|7 ÷ 2 = 3.5, and the signs differ.
-Which calculation gives a negative answer?|-20 ÷ 5|-20 ÷ (-5)|20 ÷ 5|0 ÷ (-5)|Only different signs give a negative quotient.`,
-`Work out: -3 + 4 × (-5)|-23|-5|17|23|Multiply first: 4 × (-5) = -20, then -3 - 20.
-Work out: (-8 + 2) × (-3)|18|-18|-14|30|Brackets first: -6, then -6 × (-3).
-Work out: 10 - 12 ÷ (-4)|13|7|-13|0.5|Divide first: 12 ÷ (-4) = -3, then 10 - (-3).
-If a = -4 and b = 3, what is a - b?|-7|-1|7|1|-4 - 3 = -7.
-If x = -5, what is 2x + 9?|-1|19|1|-19|2 × (-5) = -10, and -10 + 9 = -1.
-The temperature is -4°C at night and rises by 11°C. What is it now?|7°C|-15°C|15°C|-7°C|-4 + 11 = 7.
-A town is 9°C at noon and -6°C at midnight. How many degrees did it fall?|15°C|3°C|-3°C|14°C|9 - (-6) = 15.
-A diver at -18 m goes down another 7 m. What is the new position?|-25 m|-11 m|11 m|25 m|Going down subtracts: -18 - 7 = -25.
-An account holds ₦2,000. ₦3,500 is taken out. What is the new balance?|-₦1,500|₦1,500|-₦5,500|₦5,500|2000 - 3500 = -1500, so the account is overdrawn.
-A quiz gives +5 for a correct answer and -2 for a wrong one. What is the score for 3 correct and 8 wrong?|-1|31|1|-31|3 × 5 = 15 and 8 × (-2) = -16. Then 15 - 16 = -1.`
+`Which number is the greatest?|-4|-7|-18|-10|-4 is furthest to the right on the number line.
+Which number is the smallest?|-21|-12|-2|9|-21 is furthest to the left.
+Which symbol makes this true?  -15 __ -19|>|<|=|≤|-15 is to the right of -19, so it is greater.
+Which list is in order from largest to smallest?|6, 1, -3, -8|6, 1, -8, -3|-8, -3, 1, 6|-8, 6, -3, 1|Read the number line from right to left.
+What is the opposite of 23?|-23|23|0|1/23|The opposite is the same distance from zero on the other side.
+Start at -5 on a number line and move 12 places right. Where do you land?|7|-17|17|-7|-5 + 12 = 7.
+Start at -1 on a number line and move 8 places left. Where do you land?|-9|7|9|-7|-1 - 8 = -9.
+How far apart are -14 and -3 on a number line?|11|17|-17|14|14 - 3 = 11. A distance is never negative.
+How far apart are -9 and 9 on a number line?|18|0|9|-18|9 steps to zero and 9 more.
+Which city is the warmest? Jos -2°C, Oslo -8°C, Cairo -1°C, Quebec -15°C|Cairo|Jos|Oslo|Quebec|-1 is the highest of these temperatures.
+Which integer lies exactly halfway between -13 and -5?|-9|-8|-4|9|The gap is 8, half is 4, and -13 + 4 = -9.
+Which number lies between -4 and -3?|-3.6|-4.2|-2.5|3.5|-3.6 is greater than -4 and less than -3.
+Which is greater than -0.5?|-0.05|-5|-0.55|-1.5|-0.05 is closer to zero than -0.5, on the negative side.
+What is the next number?  9, 5, 1, -3, __|-7|-1|7|-6|Each term goes down by 4.
+What is the next number?  -17, -11, -5, __|1|-1|-11|0|Each term goes up by 6.
+How many integers are greater than -4 and less than 3?|6|7|5|8|They are -3, -2, -1, 0, 1 and 2.`,
+`Work out: -9 + 16|7|-25|-7|25|16 - 9 = 7, and the larger size is positive.
+Work out: 12 + (-20)|-8|8|32|-32|20 - 12 = 8, and the larger size is negative.
+Work out: -13 + (-18)|-31|31|5|-5|Add the sizes and keep the negative sign.
+Work out: -27 + 19|-8|-46|8|46|27 - 19 = 8, and -27 has the larger size.
+Work out: 34 + (-51)|-17|17|85|-85|51 - 34 = 17, and the larger size is negative.
+Work out: -46 + 46|0|-92|92|1|A number plus its opposite is zero.
+Work out: -8 + (-7) + 20|5|35|-35|-5|-8 - 7 = -15, then -15 + 20 = 5.
+Work out: 14 + (-23) + 6|-3|43|15|3|14 - 23 = -9, then -9 + 6 = -3.
+Work out: -12 + (-12) + (-12)|-36|36|-12|12|Three lots of -12 added together.
+Work out: -4.8 + 7.3|2.5|-12.1|-2.5|12.1|7.3 - 4.8 = 2.5.
+Work out: -6.4 + (-2.9)|-9.3|-3.5|3.5|9.3|Add the sizes and keep the negative sign.
+Work out: -120 + 75|-45|-195|45|195|120 - 75 = 45, and the larger size is negative.
+What number goes in the box?  □ + 14 = -3|-17|11|17|-11|-3 - 14 = -17.
+What number goes in the box?  -16 + □ = -5|11|-21|-11|21|Count up from -16 to -5: 11 steps.
+Work out: -1/2 + 3/4|1/4|-5/4|-1/4|5/4|-2/4 + 3/4 = 1/4.
+Work out: -2/3 + (-1/3)|-1|-1/3|1|1/3|Two thirds and one third make one whole, and both are negative.
+Which sum gives a negative answer?|9 + (-14)|-9 + 14|14 + (-9)|-9 + 9|The negative number must have the larger size.`,
+`Work out: 6 - 17|-11|11|23|-23|Start at 6 and move 17 places left.
+Work out: -13 - 9|-22|-4|4|22|Start at -13 and move 9 further left.
+Work out: 15 - (-8)|23|7|-23|-7|This becomes 15 + 8.
+Work out: -21 - (-6)|-15|-27|15|27|This becomes -21 + 6.
+Work out: -5 - (-19)|14|-24|-14|24|This becomes -5 + 19.
+Work out: -30 - (-30)|0|-60|60|-30|This becomes -30 + 30.
+Work out: 0 - 27|-27|27|0|-72|Taking 27 from zero gives -27.
+Work out: -42 - 18|-60|-24|24|60|Both moves are to the left.
+Work out: 8 - (-3) - 15|-4|-10|26|4|8 + 3 = 11, then 11 - 15 = -4.
+Work out: -7 - (-12) - 9|-4|-28|14|4|-7 + 12 = 5, then 5 - 9 = -4.
+Work out: -3.2 - 4.5|-7.7|-1.3|1.3|7.7|Both moves are to the left.
+Work out: 1.8 - (-2.6)|4.4|-0.8|0.8|-4.4|This becomes 1.8 + 2.6.
+What number goes in the box?  □ - 8 = -20|-12|-28|12|28|-12 - 8 = -20.
+What number goes in the box?  -4 - □ = 9|-13|13|-5|5|-4 - (-13) = -4 + 13 = 9.
+Which calculation has the same value as 6 - (-10)?|6 + 10|6 - 10|-6 + 10|-6 - 10|Subtracting a negative is adding the positive.
+Subtract -14 from -5.|9|-9|-19|19|-5 - (-14) = -5 + 14 = 9.
+What is 25 less than 10?|-15|15|35|-35|10 - 25 = -15.`,
+`Work out: -9 × 8|-72|72|-1|-17|Different signs give a negative product.
+Work out: -12 × (-7)|84|-84|-19|19|Same signs give a positive product.
+Work out: 13 × (-4)|-52|52|9|-17|Different signs give a negative product.
+Work out: -15 × (-6)|90|-90|-21|21|Same signs give a positive product.
+Work out: -25 × 4|-100|100|-21|-29|25 × 4 = 100, and the signs differ.
+Work out: -5 × 2 × 7|-70|70|-4|4|-10 × 7 = -70.
+Work out: -4 × (-5) × (-3)|-60|60|-12|23|Three negative factors give a negative answer.
+Work out: -2 × (-2) × (-2) × (-2)|16|-16|-8|8|An even number of negative factors gives a positive answer.
+Work out: (-9)²|81|-81|-18|18|-9 × (-9) = 81.
+Work out: (-4)³|-64|64|-12|12|-4 × (-4) × (-4) = -64.
+Work out: -1.5 × (-6)|9|-9|-7.5|7.5|1.5 × 6 = 9, and the signs match.
+Work out: 0.3 × (-40)|-12|12|-1.2|-39.7|0.3 × 40 = 12, and the signs differ.
+What number goes in the box?  -7 × □ = -63|9|-9|56|-56|-7 × 9 = -63.
+What number goes in the box?  □ × (-8) = -96|12|-12|-88|88|12 × (-8) = -96.
+Which product is positive?|-3 × (-11)|-3 × 11|3 × (-11)|-3 × 0|Two numbers with the same sign give a positive product.
+Two integers add to -2 and multiply to -24. What are they?|-6 and 4|6 and -4|-12 and 2|-8 and 3|-6 + 4 = -2 and -6 × 4 = -24.
+Work out: -20 × (-20)|400|-400|-40|40|Same signs give a positive product.`,
+`Work out: -63 ÷ 7|-9|9|-56|-70|Different signs give a negative answer.
+Work out: -84 ÷ (-12)|7|-7|-72|-96|Same signs give a positive answer.
+Work out: 96 ÷ (-6)|-16|16|90|102|Different signs give a negative answer.
+Work out: -121 ÷ (-11)|11|-11|-110|-132|Same signs give a positive answer.
+Work out: -150 ÷ 25|-6|6|-125|-175|150 ÷ 25 = 6, and the signs differ.
+Work out: -18 ÷ (-18)|1|-1|0|-36|A non-zero number divided by itself is 1.
+Work out: 29 ÷ (-1)|-29|29|-1|28|Dividing by -1 changes the sign.
+Work out: -144 ÷ 12 ÷ (-3)|4|-4|-36|36|-144 ÷ 12 = -12, then -12 ÷ (-3) = 4.
+Work out: -200 ÷ (-5) ÷ (-8)|-5|5|-32|32|-200 ÷ (-5) = 40, then 40 ÷ (-8) = -5.
+Work out: -4.5 ÷ 9|-0.5|0.5|-2|-13.5|4.5 ÷ 9 = 0.5, and the signs differ.
+Work out: -7.2 ÷ (-0.8)|9|-9|0.9|-0.9|72 ÷ 8 = 9, and the signs match.
+What number goes in the box?  □ ÷ 9 = -8|-72|72|-1|17|-72 ÷ 9 = -8.
+What number goes in the box?  -54 ÷ □ = 6|-9|9|-48|-324|-54 ÷ (-9) = 6.
+What number goes in the box?  80 ÷ □ = -16|-5|5|96|-1280|80 ÷ (-5) = -16.
+Which calculation cannot be worked out?|-6 ÷ 0|0 ÷ (-6)|-6 ÷ (-6)|0 ÷ 6|Division by zero is undefined.
+Which calculation equals -8?|40 ÷ (-5)|-40 ÷ (-5)|-5 ÷ 40|-32 ÷ (-4)|40 ÷ 5 = 8, and the signs differ.
+The total of five equal temperature changes is -35°C. What is each change?|-7°C|7°C|-30°C|-40°C|-35 ÷ 5 = -7.`,
+`Work out: 5 - 3 × 6|-13|12|23|-23|Multiply first: 5 - 18 = -13.
+Work out: -18 ÷ 3 + (-4)|-10|18|-2|10|-6 + (-4) = -10.
+Work out: -5 × (4 - 9)|25|-25|-29|65|Brackets first: -5 × (-5) = 25.
+Work out: (-20 - 4) ÷ (-6)|4|-4|-30|18|-24 ÷ (-6) = 4.
+Work out: -2 × (-7) - 20|-6|34|54|6|14 - 20 = -6.
+Work out: -3² + 4|-5|13|-2|5|The square applies to 3 only: -9 + 4 = -5.
+If p = -6 and q = -2, what is p ÷ q?|3|-3|-4|12|-6 ÷ (-2) = 3.
+If m = -3 and n = 5, what is mn - m?|-12|-18|12|18|mn = -15, and -15 - (-3) = -12.
+If y = -4, what is y² + 3y?|4|-28|28|-4|16 + (-12) = 4.
+A lift starts on floor 3, goes down 8 floors, then up 2. Where is it? (Floor 0 is the ground floor.)|-3|-5|7|13|3 - 8 + 2 = -3.
+The temperature is -12°C in Moscow and 27°C in Lagos. What is the difference?|39°C|15°C|-15°C|-39°C|27 - (-12) = 39.
+The temperature falls 3°C every hour from 4°C. What is it after 5 hours?|-11°C|19°C|11°C|-19°C|4 + 5 × (-3) = -11.
+A trader makes a loss of ₦4,000, then a profit of ₦1,500. What is the overall result?|-₦2,500|₦2,500|-₦5,500|₦5,500|-4000 + 1500 = -2500, which is a loss.
+A submarine is at -240 m and rises 95 m. What is its new position?|-145 m|-335 m|145 m|335 m|-240 + 95 = -145.
+The average of -8, 2 and -6 is:|-4|4|-12|-16/3|The total is -12, and -12 ÷ 3 = -4.
+A test gives +4 for right and -1 for wrong. What is the score for 7 right and 9 wrong?|19|37|-19|-2|28 - 9 = 19.`
 ];
 const ALL=DATA.flatMap((block,t)=>block.split("\n").map(line=>{const p=line.split("|");return{t,q:p[0],a:p[1],o:p.slice(1,5),why:p[5]}}));
 const app=document.getElementById("app");
@@ -98,9 +138,9 @@ let list,i,score,missed;
 function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
 function button(text,fn,cls){const b=el("button",text,cls);b.onclick=fn;app.append(b);return b}
 function home(){
-  app.replaceChildren(el("h1","Working with Directed Numbers"),el("p","Positive and negative numbers. Choose all 60 questions or practise one topic."));
-  button("Start all 60 questions",()=>start(ALL),"main");
-  TOPICS.forEach((n,t)=>button(n+" (10 questions)",()=>start(ALL.filter(x=>x.t===t))));
+  app.replaceChildren(el("h1","Working with Directed Numbers"),el("p","Positive and negative numbers. Choose all 100 questions or practise one topic."));
+  button("Start all 100 questions",()=>start(ALL),"main");
+  TOPICS.forEach((n,t)=>button(`${n} (${ALL.filter(x=>x.t===t).length} questions)`,()=>start(ALL.filter(x=>x.t===t))));
 }
 function start(items){list=shuffle(items).sort((a,b)=>a.t-b.t);i=0;score=0;missed=[];ask()}
 function ask(){
