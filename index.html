@@ -1,57 +1,65 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Term 1 Math Quiz</title>
-<style>
-:root{--bg:#eaf4f4;--card:#fff;--ink:#17324d;--a:#0f7c80;--ok:#1f8a4c;--no:#c23b3b;--sun:#ffc83d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Trebuchet MS",system-ui,sans-serif}
-main{max-width:620px;margin:auto;padding:20px}h1{margin:8px 0}
-.c{background:var(--card);border:3px solid var(--ink);border-radius:16px;padding:20px}
-button{font:inherit;font-weight:bold;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:14px;width:100%;margin-top:10px;cursor:pointer}
-button:focus-visible{outline:4px solid var(--sun)}.go{background:var(--sun)}
-.ok{background:var(--ok);color:#fff}.no{background:var(--no);color:#fff}
-#bar{height:14px;border:2px solid var(--ink);border-radius:9px;background:#fff;margin:10px 0}#fill{height:100%;background:var(--a);border-radius:9px}
-.q{font-size:1.4rem;margin:0 0 8px}
-</style></head><body><main><h1>Term 1 Math Quiz</h1><div id="app"></div></main>
-<script>
-let s=7;const R=(a,b)=>{s=(s*16807)%2147483647;return a+s%(b-a+1)};
-const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const T=["Numbers to 1000","Adding and subtracting","Multiplying and dividing","Length, mass and volume"];
-const L=[13,12,13,12],Q=[[],[],[],[]],seen=new Set;
-function add(t,q,ans,wrong){if(seen.has(q))return;const o=[String(ans)];for(const w of wrong){if(o.length<4&&!o.includes(String(w))&&!(typeof w=="number"&&w<0))o.push(String(w))}if(o.length<4||Q[t].length>=L[t])return;seen.add(q);Q[t].push({t,q,o})}
-const near=n=>[n+10,n-10,n+1,n-1,n+100,n+2];
-const words=n=>{const u="zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" "),d=" x twenty thirty forty fifty sixty seventy eighty ninety".split(" ");const two=x=>x<20?u[x]:d[Math.floor(x/10)]+(x%10?"-"+u[x%10]:"");return u[Math.floor(n/100)]+" hundred"+(n%100?" and "+two(n%100):"")};
-for(let i=0;Q[0].length<L[0];i++){const h=R(1,9),t=R(0,9),o=R(0,9),n=100*h+10*t+o,k=i%5;
-if(k==0)add(0,`What number is ${h} hundreds, ${t} tens and ${o} ones?`,n,[100*h+10*o+t,...near(n)]);
-if(k==1)add(0,`Which number is ${words(n)}?`,n,[100*h+10*o+t,...near(n)]);
-if(k==2){const st=[2,5,10,100][R(0,3)],b=R(10,50)*10;add(0,`What comes next? ${b}, ${b+st}, ${b+2*st}, ___`,b+3*st,[b+4*st,b+3*st+1,b+2*st+1,b+3*st-1])}
-if(k==3){const a=[n];while(a.length<4){const x=R(100,999);if(!a.includes(x))a.push(x)}const big=R(0,1);const v=big?Math.max(...a):Math.min(...a);add(0,`Which is the ${big?"greatest":"smallest"}: ${a.join(", ")}?`,v,a)}
-if(k==4){const m=[10,100][R(0,1)],up=R(0,1),x=R(200,880);add(0,`What is ${m} ${up?"more":"less"} than ${x}?`,up?x+m:x-m,[up?x-m:x+m,...near(up?x+m:x-m)])}}
-const N=["Ada","Liam","Maya","Noah","Zoe","Ethan"];
-for(let i=0;Q[1].length<L[1];i++){const a=R(230,690),b=R(105,295),c=R(40,200),p=N[R(0,5)],k=i%5;
-if(k==0)add(1,`${a} + ${b} = ?`,a+b,near(a+b));
-if(k==1)add(1,`${a} − ${b} = ?`,a-b,near(a-b));
-if(k==2)add(1,`${p} has ${a} stickers and gets ${c} more. How many stickers now?`,a+c,[a-c,...near(a+c)]);
-if(k==3)add(1,`${p} had ${a} beads and used ${c}. How many are left?`,a-c,[a+c,...near(a-c)]);
-if(k==4)add(1,`___ + ${b} = ${a+b}. What is the missing number?`,a,[a+2*b,...near(a)])}
-for(let i=0;Q[2].length<L[2];i++){const m=[2,3,4,5,10][R(0,4)],n=R(1,10),p=m*n,k=i%5,w=[p+m,p-m,m+n,p+1,p+2,p+10];
-const u=[n+1,n-1,n+2,m,p-m,n+3];
-if(k==0)add(2,`${m} × ${n} = ?`,p,w);
-if(k==1)add(2,`${p} ÷ ${m} = ?`,n,u);
-if(k==2)add(2,`There are ${n} bags with ${m} apples in each. How many apples altogether?`,p,w);
-if(k==3)add(2,`Share ${p} cookies equally among ${m} children. How many does each child get?`,n,u);
-if(k==4)add(2,`${m} × ___ = ${p}. What is the missing number?`,n,u)}
-[["Which unit is best for the length of a pencil?","centimetres","metres","kilograms","litres"],["Which unit is best for the length of a school hallway?","metres","centimetres","grams","litres"],["Which unit is best for the mass of a bag of rice?","kilograms","grams","metres","litres"],["Which unit is best for the mass of a paper clip?","grams","kilograms","litres","metres"],["Which unit is best for the water in a bathtub?","litres","grams","centimetres","metres"],["Which tool measures length?","ruler","weighing scale","clock","measuring jug"],["Which tool measures mass?","weighing scale","ruler","thermometer","calendar"],["Which holds the most water?","bathtub","cup","spoon","bottle"],["How many centimetres are in 1 metre?","100","10","1000","50"]].forEach(x=>add(3,x[0],x[1],x.slice(2)));
-for(let i=0;Q[3].length<L[3];i++){const [u,thing]=[["cm","ribbon"],["m","rope"],["kg","box"],["g","packet"],["L","bucket"]][i%5],a=R(25,90),b=R(5,20),k=R(0,2),f=x=>x+" "+u;
-const verb=u=="kg"||u=="g"?["has a mass of","more mass"]:u=="L"?["holds","more water"]:["is","more length"];
-if(k==0)add(3,`One ${thing} ${verb[0]} ${f(a)}. Another ${verb[0]} ${f(b)}. What is the total?`,f(a+b),[f(a-b),f(a+b+10),f(a+b-1)]);
-if(k==1)add(3,`One ${thing} ${verb[0]} ${f(a)}. Another ${verb[0]} ${f(b)}. What is the difference?`,f(a-b),[f(a+b),f(a-b+10),f(a-b+1)]);
-if(k==2)add(3,`A ${thing} ${verb[0]} ${f(a)}. A second one has ${b} ${u} ${verb[1]}. What is the second one’s measure?`,f(a+b),[f(a-b),f(b),f(a+b+1)])}
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Directed Numbers Practice</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#10243e;color:#17212f;padding:16px;font-size:17px}
+main{max-width:640px;margin:0 auto;background:#fff;border-radius:16px;padding:22px}h1{margin:0 0 8px;font-size:1.5rem}
+input,button{font:inherit;width:100%;padding:12px;border-radius:10px;border:2px solid #c9d3e0;margin-top:10px}
+input{font-size:1.4rem}button{cursor:pointer;background:#1d5fd1;border-color:#1d5fd1;color:#fff;font-weight:700}
+button.alt{background:#fff;color:#17212f;border-color:#c9d3e0}
+.meta{display:flex;justify-content:space-between;color:#5a6779;font-size:.9rem;gap:8px}.q{font-size:1.3rem;font-weight:700}
+.fb{border-radius:10px;padding:12px;margin-top:12px}.right{background:#e3f6e8}.wrong{background:#fde8e8}
+</style></head><body><main id="app"></main><script>
+const TOPICS=["Number line and ordering", "Adding", "Subtracting", "Multiplying", "Dividing", "Mixed and word problems"],Q=[[0, "Which is greater: -6 or -11? Type the number.", "-6", "-6 is further right on the number line."], [0, "Which is smaller: -23 or -32? Type the number.", "-32", "-32 is further left."], [0, "Type < or > :  -4 __ 1", "<", "A negative number is less than a positive number."], [0, "What is the opposite of -37?", "37", "The same distance from zero, on the other side."], [0, "Start at -8 and move 13 places right. Where do you land?", "5", "-8 + 13 = 5."], [0, "Start at 4 and move 15 places left. Where do you land?", "-11", "4 - 15 = -11."], [0, "How far apart are -12 and 7?", "19", "12 steps to zero, then 7 more."], [0, "Which integer is halfway between -16 and -2?", "-9", "The gap is 14, and -16 + 7 = -9."], [0, "Write from smallest to largest, with commas: 3, -5, 0, -9", "-9,-5,0,3", "Read the number line from left to right."], [0, "What is the next number?  7, 3, -1, -5, __", "-9", "Each term goes down by 4."], [1, "Work out: -11 + 4", "-7", "Same signs: add and keep the sign. Different signs: subtract and keep the sign of the larger size."], [1, "Work out: 9 + (-17)", "-8", "Same signs: add and keep the sign. Different signs: subtract and keep the sign of the larger size."], [1, "Work out: -15 + (-8)", "-23", "Same signs: add and keep the sign. Different signs: subtract and keep the sign of the larger size."], [1, "Work out: -22 + 30", "8", "Same signs: add and keep the sign. Different signs: subtract and keep the sign of the larger size."], [1, "Work out: 46 + (-19)", "27", "Same signs: add and keep the sign. Different signs: subtract and keep the sign of the larger size."], [1, "Work out: -63 + 27", "-36", "Same signs: add and keep the sign. Different signs: subtract and keep the sign of the larger size."], [1, "Work out: -7 + (-5) + 18", "6", "Same signs: add and keep the sign. Different signs: subtract and keep the sign of the larger size."], [1, "Work out: 25 + (-40) + 9", "-6", "Same signs: add and keep the sign. Different signs: subtract and keep the sign of the larger size."], [1, "Work out: -2.7 + 5.2", "2.5", "Same signs: add and keep the sign. Different signs: subtract and keep the sign of the larger size."], [1, "Work out: -3.4 + (-4.8)", "-8.2", "Same signs: add and keep the sign. Different signs: subtract and keep the sign of the larger size."], [2, "Work out: 3 - 14", "-11", "Subtracting a number is the same as adding its opposite."], [2, "Work out: -8 - 7", "-15", "Subtracting a number is the same as adding its opposite."], [2, "Work out: 12 - (-9)", "21", "Subtracting a number is the same as adding its opposite."], [2, "Work out: -18 - (-5)", "-13", "Subtracting a number is the same as adding its opposite."], [2, "Work out: -6 - (-21)", "15", "Subtracting a number is the same as adding its opposite."], [2, "Work out: 0 - (-33)", "33", "Subtracting a number is the same as adding its opposite."], [2, "Work out: -45 - 28", "-73", "Subtracting a number is the same as adding its opposite."], [2, "Work out: 10 - (-4) - 20", "-6", "Subtracting a number is the same as adding its opposite."], [2, "Work out: -1.5 - 6.2", "-7.7", "Subtracting a number is the same as adding its opposite."], [2, "Work out: 4.3 - (-2.9)", "7.2", "Subtracting a number is the same as adding its opposite."], [3, "Work out: -8 × 7", "-56", "Same signs give a positive answer, different signs give a negative answer."], [3, "Work out: -11 × (-9)", "99", "Same signs give a positive answer, different signs give a negative answer."], [3, "Work out: 14 × (-5)", "-70", "Same signs give a positive answer, different signs give a negative answer."], [3, "Work out: -20 × (-12)", "240", "Same signs give a positive answer, different signs give a negative answer."], [3, "Work out: -6 × 0", "0", "Same signs give a positive answer, different signs give a negative answer."], [3, "Work out: -3 × 4 × (-5)", "60", "Same signs give a positive answer, different signs give a negative answer."], [3, "Work out: -2 × (-7) × (-3)", "-42", "Same signs give a positive answer, different signs give a negative answer."], [3, "Work out: (-12)²", "144", "Same signs give a positive answer, different signs give a negative answer."], [3, "Work out: (-5)³", "-125", "Same signs give a positive answer, different signs give a negative answer."], [3, "Work out: -0.4 × 25", "-10", "Same signs give a positive answer, different signs give a negative answer."], [4, "Work out: -54 ÷ 6", "-9", "Same signs give a positive answer, different signs give a negative answer."], [4, "Work out: -72 ÷ (-8)", "9", "Same signs give a positive answer, different signs give a negative answer."], [4, "Work out: 91 ÷ (-7)", "-13", "Same signs give a positive answer, different signs give a negative answer."], [4, "Work out: -132 ÷ (-12)", "11", "Same signs give a positive answer, different signs give a negative answer."], [4, "Work out: 0 ÷ (-25)", "0", "Same signs give a positive answer, different signs give a negative answer."], [4, "Work out: -48 ÷ (-48)", "1", "Same signs give a positive answer, different signs give a negative answer."], [4, "Work out: -180 ÷ 15", "-12", "Same signs give a positive answer, different signs give a negative answer."], [4, "Work out: -96 ÷ 8 ÷ (-4)", "3", "Same signs give a positive answer, different signs give a negative answer."], [4, "Work out: -9 ÷ 2", "-4.5", "Same signs give a positive answer, different signs give a negative answer."], [4, "Work out: -6.3 ÷ (-0.7)", "9", "Same signs give a positive answer, different signs give a negative answer."], [5, "Work out: -4 + 6 × (-3)", "-22", "Work out brackets and powers first, then × and ÷, then + and -."], [5, "Work out: (-9 + 3) × (-7)", "42", "Work out brackets and powers first, then × and ÷, then + and -."], [5, "Work out: 14 - 20 ÷ (-5)", "18", "Work out brackets and powers first, then × and ÷, then + and -."], [5, "Work out: -5² + 8", "-17", "Work out brackets and powers first, then × and ÷, then + and -."], [5, "If a = -7 and b = -2, find a - b.", "-5", "-7 - (-2) = -7 + 2 = -5."], [5, "If x = -6, find 3x + 10.", "-8", "3 × (-6) = -18, and -18 + 10 = -8."], [5, "The temperature is -9°C and rises by 15°C. What is it now? (°C)", "6", "-9 + 15 = 6."], [5, "It is 12°C by day and -7°C by night. By how many degrees does it fall?", "19", "12 - (-7) = 19."], [5, "A diver at -26 m rises 11 m. What is the new position? (m)", "-15", "-26 + 11 = -15."], [5, "An account has ₦5,000 and ₦8,500 is taken out. What is the balance? (₦)", "-3500", "5000 - 8500 = -3500."]];
 const app=document.getElementById("app");let list,i,score,missed;
-const el=(h)=>app.innerHTML=h;
-function home(){el(`<div class="c"><p>Pick a topic (12 or 13 questions each) or try all 50.</p>${T.map((t,n)=>`<button data-n="${n}">${t}</button>`).join("")}<button class="go" data-n="4">All 50 questions</button></div>`);app.querySelectorAll("button").forEach(b=>b.onclick=()=>start(b.dataset.n==4?Q.flat():Q[b.dataset.n]))}
-function start(l){list=mix(l);i=0;score=0;missed=[];show()}
-function show(){const x=list[i];el(`<div>Question ${i+1} of ${list.length} · Score ${score}</div><div id="bar"><div id="fill" style="width:${i/list.length*100}%"></div></div><div class="c"><p>${T[x.t]}</p><p class="q">${x.q}</p><div id="o">${mix(x.o).map(v=>`<button>${v}</button>`).join("")}</div><p id="m" aria-live="polite"></p><div id="n"></div></div><button id="h">Back to topics</button>`);
-app.querySelector("#h").onclick=home;const bs=[...app.querySelectorAll("#o button")];
-bs.forEach(b=>b.onclick=()=>{const good=b.textContent==x.o[0];bs.forEach(c=>{c.disabled=true;if(c.textContent==x.o[0])c.className="ok"});if(good)score++;else{b.className="no";missed.push(x)}
-app.querySelector("#m").textContent=good?"Correct! Great job.":"Not quite. The answer is "+x.o[0]+".";const n=document.createElement("button");n.className="go";n.textContent=i+1<list.length?"Next question":"See my score";n.onclick=()=>{++i<list.length?show():end()};app.querySelector("#n").append(n)})}
-function end(){el(`<div class="c"><p class="q">You scored ${score} out of ${list.length}</p>${missed.length?'<button class="go" id="r">Practise the ones I missed</button>':"<p>Every answer correct!</p>"}<button id="h">Back to topics</button></div>`);const r=app.querySelector("#r");if(r)r.onclick=()=>start(missed);app.querySelector("#h").onclick=home}
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;app.append(e);return e}
+const nice=s=>s.replace(/-(?=[\d(])/g,"−").replace(/ - /g," − ");
+const clean=s=>s.replace(/[−–—]/g,"-").replace(/[\s₦]|°c?/gi,"").replace(/m$/i,"");
+function check(typed,ans){
+  const t=clean(typed);
+  if(ans==="<"||ans===">")return t===ans;
+  if(ans.includes(","))return t.split(",").map(Number).join()===ans.split(",").map(Number).join()&&!t.split(",").includes("");
+  const v=t.replace(/,(?=\d{3}(\D|$))/g,"");
+  return /^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(v)&&Math.abs(Number(v)-Number(ans))<1e-9;
+}
+function home(){
+  app.replaceChildren();el("h1","Working with Directed Numbers");
+  el("p","Type each answer yourself. For a negative number, type the minus sign first, like -5.");
+  el("button","Start all 60 questions").onclick=()=>start(Q);
+  TOPICS.forEach((n,t)=>el("button",n+" (10 questions)","alt").onclick=()=>start(Q.filter(x=>x[0]===t)));
+}
+function start(items){list=items;i=0;score=0;missed=[];ask()}
+function ask(){
+  const [t,q,a,why]=list[i];app.replaceChildren();
+  const meta=el("div",undefined,"meta");
+  [`Question ${i+1} of ${list.length} · ${TOPICS[t]}`,`Score ${score}`].forEach(s=>{const x=document.createElement("span");x.textContent=s;meta.append(x)});
+  el("p",nice(q),"q");
+  const form=el("form"),box=document.createElement("input"),minus=document.createElement("button"),go=document.createElement("button");
+  box.placeholder="Type your answer";box.autocomplete="off";box.setAttribute("aria-label","Your answer");
+  minus.type="button";minus.className="alt";minus.textContent="Add or remove minus sign (−)";
+  minus.onclick=()=>{box.value=/^[-−]/.test(box.value)?box.value.slice(1):"-"+box.value;box.focus()};
+  go.textContent="Check answer";form.append(box);
+  if(a!=="<"&&!a.includes(","))box.inputMode="decimal";
+  if(a!=="<"&&a!==">"&&!a.includes(","))form.append(minus);
+  if(a==="<"||a===">"||a.includes(","))box.inputMode="text";
+  form.append(go);
+  let done=false;
+  form.onsubmit=e=>{
+    e.preventDefault();
+    if(done||!box.value.trim())return;
+    done=true;box.readOnly=true;minus.disabled=true;go.remove();
+    const ok=check(box.value,a);
+    if(ok){score++;meta.lastChild.textContent=`Score ${score}`}else missed.push([list[i],box.value]);
+    el("div",(ok?"Correct. ":`Not quite. The answer is ${nice(a)}. `)+nice(why),"fb "+(ok?"right":"wrong"));
+    const next=el("button",i+1<list.length?"Next question":"See my results");
+    next.onclick=()=>{i++;i<list.length?ask():end()};next.focus();
+  };
+  box.focus();
+}
+function end(){
+  app.replaceChildren();el("h1",`You scored ${score} out of ${list.length}`);
+  missed.forEach(([x,typed])=>el("div",`${nice(x[1])}  You typed: ${typed}. Answer: ${nice(x[2])}`,"fb wrong"));
+  if(missed.length)el("button","Retry the ones I missed").onclick=()=>start(missed.map(m=>m[0]));
+  el("button","Back to start","alt").onclick=home;
+}
 home();
 </script></body></html>
